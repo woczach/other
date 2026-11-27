@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "projekt": "Podnoszona podstawa klawiatury (szuflada) - koncept C: rownoleglobok",
+    "wersja": "0.1-koncept",
+    "data": "2026-11-27",
+    "status": "kierunek zatwierdzony, wymiary przykladowe, czeka na dane wejsciowe",
+    "jednostki": "mm, N, stopnie"
+  },
+  "mechanizm": {
+    "typ": "rownoleglobok (pantograf) - 2 ramiona rownolegle na strone",
+    "L_mm": 220,
+    "czop_bazy_A_mm": [0, 30],
+    "czop_bazy_B_mm": [180, 30],
+    "kat_dol_deg": 168,
+    "kat_gora_deg": 92,
+    "plaskownik": {
+      "przekroj_mm": [30, 8],
+      "dlugosc_mm": 256,
+      "wystep_za_czop_mm": 18,
+      "liczba_na_strone": 4,
+      "liczba_szt": 8
+    },
+    "platforma": {
+      "dlugosc_mm": 240,
+      "szerokosc_mm": 540,
+      "grubosc_mm": 18,
+      "dystans_nad_czopem_mm": 12,
+      "pianka_mm": 3
+    },
+    "baza": {
+      "szerokosc_mm": 640,
+      "glebokosc_mm": 560
+    },
+    "przeguby": {
+      "lozysko": "6x21x7",
+      "liczba_lozysk": 16,
+      "liczba_czopow_M6": 8,
+      "wspornik_miedzy_plaszczyznami_mm": 18,
+      "rozstaw_plaszczyzn_mm": 26,
+      "rozstaw_zewnetrzny_mm": 526
+    }
+  },
+  "naped": {
+    "rodzaj": "sruba poziomo w kanale bazy + nakretka + korbowod + dzwignia na osi ramienia",
+    "sruba": "M8x1.25",
+    "skok_mm": 1.25,
+    "sprawnosc": 0.30,
+    "sruba_z_mm": 20,
+    "dzwignia_mm": 110,
+    "korbowod_mm": 140,
+    "kanal_bazy": {
+      "dlugosc_mm": 245,
+      "wysokosc_mm": 44
+    },
+    "silnik": {
+      "typ": "N20 12 V",
+      "obroty_obr_min": 100,
+      "moment_kgcm": 0.5,
+      "moment_Nm": 0.049
+    }
+  },
+  "obciazenie": {
+    "Fv_N": 40,
+    "uwaga": "platforma ~2 kg + klawiatura ~1.5 kg + zapas; rece (10-15 kg) przenosza ramiona, nie silnik"
+  },
+  "otwarte_pytania": [
+    "Czy platforma ma sie wysuwac do przodu (~208 mm), czy tylko podnosic?",
+    "Gdzie montaz: szuflada / pod blatem / szafa? (glebokosc >= 560 mm)",
+    "Jaki skok jest potrzebny (60 / 100 / 150 / 174 mm)?",
+    "Obciazenie: klawiatura + rece (10-15 kg chwilowo)?",
+    "Lozysko 6x21x7 - potwierdzic (typowe 626 = 6x19x6)",
+    "Naped: wlasny uklad z N20 czy gotowy silownik liniowy?",
+    "Sterowanie: przyciski / pilot / czujnik?"
+  ]
+}
