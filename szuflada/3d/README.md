@@ -23,6 +23,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 - **Tuleja Ø56** — równa wysokości belki, więc jest z nią zlicowana od góry
   i dołu (belka przechodzi gładko w okrągłe końce). Symetryczna, ±80 mm.
   Po jednej stronie siedzi na niej zacisk dźwigni.
+- **Okno odchudzające** w belce: przelotowy otwór 66 × 34 mm o zaokrąglonych
+  końcach (stadium) — zdejmuje **20%** masy ramienia, a zostawia 11 mm
+  stopki górnej i dolnej (ramię przenosi głównie siłę osiową).
 - **Bez blatu** — osobna `Plyta_deski` z **4 otworami Ø5,5** pod deskę użytkownika.
 - 8 łożysk w ramionach (po 2 na każdy czop) + 1 w korbowodzie = **9 szt.**
 
@@ -56,7 +59,7 @@ dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 178 × 160 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1252 cm³ |
+| `Ramie_A/B` | 2 | 178 × 160 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1013 cm³ |
 | `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 315 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 69 cm³ |
@@ -66,7 +69,7 @@ dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
 | `Prowadnica_A/B` | 2 | 105/125 × 46 × 109 | dnem do stołu | 55/66 cm³ |
 | `Bolec` | 1 | Ø6 × 58 | — (stal) | — |
 
-Razem ok. **3,3 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
+Razem ok. **2,8 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
 wypełnienia (gyroid)** wychodzi **~0,7–0,9 kg** filamentu. Ramiona są pełne
 w środku tylko w modelu — slicer wypełni je siatką. Drukują się długo
 (po ok. 8–12 h na sztukę) — **wydrukuj najpierw jedno ramię**.
