@@ -140,6 +140,7 @@ def draw_scene(ax, P1, P2, title, note, down=False):
 
 
 fig = plt.figure(figsize=(16.54, 10.2))
+fig.text(0.5, 0.99, "ARCHIWUM — napęd śrubowy (zastąpiony przez 09_listwa_otwory.png)", ha="center", fontsize=8.2, color="#b03a2e")
 fig.text(0.02, 0.965, "SKRAJNE POZYCJE — „totalnie na dół / totalnie w górę” i gdzie jest śruba",
          fontsize=14.5, fontweight="bold")
 fig.text(0.02, 0.925, "Koncept C (równoległobok). Śruba leży poziomo w kanale bazy — nie zmienia długości ani położenia; jeździ po niej nakrętka i popycha dźwignię.",

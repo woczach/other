@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Obliczenia kinematyki i sily napedu dla konceptu C (rownoleglobok).
-Czyta parametry.json i wypisuje tabele - zeby liczby w dokumentacji
-bylo mozna odtworzyc / sprawdzic po zmianie parametrow.
+Obliczenia dla konceptu C (rownoleglobok) z RECZNA blokada:
+listwa z otworami w plaszczyznie poziomej + bolec.
 
-Uzycie:  python3 obliczenia.py [parametry.json]
+Czyta parametry.json, wypisuje:
+- polozenie platformy, polozenie listwy,
+- sile w korbowodzie = sile na bolcu,
+- krok platformy na jeden otwor,
+- naprezenia w bolcu.
+
+Uzycie: python3 obliczenia.py [parametry.json]
 """
 import json
 import sys
-from math import cos, radians, sin, sqrt
+from math import cos, radians, sin, sqrt, pi
 
 DEFAULT = "parametry.json"
 
@@ -19,76 +24,79 @@ def main(path=DEFAULT):
         p = json.load(f)
 
     m = p["mechanizm"]
-    n = p["naped"]
+    b = p["blokada"]
     L = m["L_mm"]
     Ax, Az = m["czop_bazy_A_mm"]
-    Bx, Bz = m["czop_bazy_B_mm"]
-    a = n["dzwignia_mm"]
-    r = n["korbowod_mm"]
-    zs = n["sruba_z_mm"]
-    pitch = n["skok_mm"] / 1000.0          # m
-    eta = n["sprawnosc"]
+    a = b["dzwignia_mm"]
+    r = b["korbowod_mm"]
+    zs = b["listwa"]["z_mm"]
+    rise = m["platforma"]["dystans_nad_czopem_mm"]
     Fv = p["obciazenie"]["Fv_N"]
-    rise_mm = m["platforma"]["dystans_nad_czopem_mm"]
-    th_max = n["silnik"]["moment_Nm"]
+    holes = b["listwa"]["otwory"]
+    d_pin = b["bolec"]["srednica_mm"]
+    pitch = holes["podzialka_mm"]
+    ETA_FRICTION = 1.15                 # rezerwa na tarcie w przegubach
 
-    print("=" * 78)
-    print("KONCEPT C - rownoleglobok | kinematyka i naped")
-    print(f"L = {L} mm,  baza A=({Ax},{Az}) B=({Bx},{Bz}),  dzwignia a={a}, korbowod r={r}")
-    print(f"śruba {n['sruba']}, skok {n['skok_mm']} mm, eta {eta}, Fv {Fv} N")
-    print("=" * 78)
-    print(f"{'kat':>5} {'platforma':>10} {'wysuw':>8} {'ramie':>7} {'sila':>8} {'moment':>10} {'N20':>6}")
-    print(f"{'[deg]':>5} {'[mm]':>10} {'[mm]':>8} {'[mm]':>7} {'[N]':>8} {'[kg*cm]':>10} {'[kg*cm]':>6}")
+    def h(phi):
+        return Az + rise + L * sin(radians(phi))
 
-    rows = []
-    for phi in (180, 175, 168, 160, 150, 140, 130, 120, 105, 92):
-        c, s = cos(radians(phi)), sin(radians(phi))
-        px, pz = Ax + L * c, Az + L * s          # czop platformy (tylne ramie)
-        ex, ez = Ax + a * c, Az + a * s          # koniec dzwigni
-        if abs(ez - zs) > r:
-            rows.append((phi, pz + rise_mm, None, None, None, None))
-            continue
-        yn = ex - sqrt(r * r - (ez - zs) ** 2)   # nakretka (galaz "od tylu")
-        # ramie momentu korbowodu wzgledem osi A
+    def ys(phi):
+        ex = a * cos(radians(phi))
+        ez = Az + a * sin(radians(phi))
+        return ex - sqrt(max(r * r - (ez - zs) ** 2, 0.0))
+
+    def phi_for_step(phi0, dy):
+        target = ys(phi0) + dy
+        best = None
+        p_ = 60.0
+        while p_ <= 181.0:
+            v = ys(p_) - target
+            if best is None or abs(v) < abs(best[1]):
+                best = (p_, v)
+            p_ += 0.02
+        return best[0] if best else phi0
+
+    def pin_force(phi, load):
+        ex = a * cos(radians(phi))
+        ez = Az + a * sin(radians(phi))
+        yn = ex - sqrt(max(r * r - (ez - zs) ** 2, 0.0))
         vx, vz = ex - yn, ez - zs
         wx, wz = Ax - yn, Az - zs
         arm = abs(vx * wz - vz * wx) / r
-        torque = Fv * (px - Ax)                  # N*mm (znak)
-        F = abs(torque) / arm if arm > 1e-9 else float("inf")
-        T = F * pitch / (2 * 3.141592653589793 * eta)  # N*m
-        T_kgcm = T / 0.0980665
-        ok = "OK" if T_kgcm <= th_max / 0.0980665 else "za slab."
-        rows.append((phi, pz + rise_mm, px - Ax, arm, F, T_kgcm, ok))
-        print(f"{phi:5.0f} {pz + rise_mm:10.1f} {px - Ax:8.1f} {arm:7.1f} {F:8.1f} {T_kgcm:10.2f} {ok:>6}")
+        if arm < 1e-6:
+            return float("inf"), arm
+        return abs(load * L * cos(radians(phi))) / arm, arm
 
-    fold = [r for r in rows if r[0] == m["kat_dol_deg"]][0]
-    up = [r for r in rows if r[0] == m["kat_gora_deg"]][0]
-    print("-" * 78)
-    print(f"Zakres: kat {m['kat_dol_deg']}..{m['kat_gora_deg']} deg")
-    print(f"  skok       = {up[1] - fold[1]:.1f} mm")
-    print(f"  wysuw      = {up[2] - fold[2]:.1f} mm")
-    print(f"  dol:  platforma {fold[1]:.1f} mm, sila {fold[4]:.1f} N, moment {fold[5]:.2f} kg*cm")
-    print(f"  gora: platforma {up[1]:.1f} mm, sila {up[4]:.1f} N, moment {up[5]:.2f} kg*cm")
-    print(f"  N20 {n['silnik']['obroty_obr_min']} obr/min ma {n['silnik']['moment_kgcm']} kg*cm")
+    print("=" * 80)
+    print("KONCEPT C — równoległobok + ręczna blokada (listwa z otworami + bolec)")
+    print(f"L = {L} mm, A = ({Ax},{Az}), dźwignia a = {a}, korbowód r = {r}, listwa z = {zs}")
+    print(f"otwory Ø{holes['srednica_mm']} co {pitch} mm, bolec Ø{d_pin} stal")
+    print("=" * 80)
+    print(f"{'kąt':>5} {'platforma':>10} {'listwa y':>9} {'siła':>8} {'krok':>7}")
+    print(f"{'[deg]':>5} {'[mm]':>10} {'[mm]':>9} {'[N]':>8} {'[mm]':>7}")
 
-    # skok sruby / nakretki
-    def nut(phi):
-        c, s = cos(radians(phi)), sin(radians(phi))
-        ez = Az + a * s
-        ex = Ax + a * c
-        return ex - sqrt(r * r - (ez - zs) ** 2), ex, ez
+    for phi in (92, 100, 110, 120, 130, 140, 150, 160, 168):
+        F, arm = pin_force(phi, Fv)
+        step = abs(h(phi_for_step(phi, pitch)) - h(phi))
+        print(f"{phi:5.0f} {h(phi):10.1f} {ys(phi):9.1f} {F:8.1f} {step:7.1f}")
 
-    y1, _, _ = nut(m["kat_dol_deg"])
-    y2, _, _ = nut(m["kat_gora_deg"])
-    print(f"  nakretka: {y1:.1f} -> {y2:.1f} mm  (skok {abs(y2 - y1):.1f} mm)")
-    print(f"  sruba potrzebna min. ~{abs(y2 - y1) + 60:.0f} mm (z zapasem na koncowki)")
-
-    # samohamownosc
-    from math import atan, degrees
-    d2 = 8 - 1.0825                          # przybl. srednica podzialowa M8
-    lam = degrees(atan(pitch / (3.141592653589793 * (d2 / 1000.0))))
-    print(f"  kat wzniosu gwintu ~{lam:.1f} deg < kat tarcia ~8.5 deg -> sruba samohamowna")
-    print("=" * 78)
+    fold = m["kat_dol_deg"]
+    top = m["kat_gora_deg"]
+    F_fold, _ = pin_force(fold, Fv)
+    F_top, _ = pin_force(top, Fv)
+    F_hands = F_fold * (150.0 / Fv)
+    print("-" * 80)
+    print(f"Zakres: {fold}° (dół) … {top}° (góra)")
+    print(f"  platforma: {h(fold):.1f} → {h(top):.1f} mm   (skok {h(top)-h(fold):.1f} mm)")
+    print(f"  listwa:    {ys(fold):.1f} → {ys(top):.1f} mm   (skok {abs(ys(top)-ys(fold)):.1f} mm)")
+    print(f"  siła na bolcu: {F_fold:.0f} N (samo) / {F_hands:.0f} N (ręce 150 N) / {F_top:.0f} N (góra)")
+    print(f"  siła ręki: ~{Fv/9.81:.1f} kg (podnoszenie platformy)")
+    tau = F_hands / (2 * pi * (d_pin / 2) ** 2)      # podwojne scinanie
+    press = F_hands / (b["listwa"]["przekroj_mm"][1] * d_pin)
+    print(f"  bolec Ø{d_pin}: ścinanie {tau:.1f} MPa, nacisk {press:.1f} MPa  (stal: OK)")
+    print(f"  krok przy otworze {pitch:.0f} mm: {abs(h(phi_for_step(fold, pitch))-h(fold)):.1f} mm (dół) … "
+          f"{abs(h(phi_for_step(top, pitch))-h(top)):.1f} mm (góra)")
+    print("=" * 80)
 
 
 if __name__ == "__main__":

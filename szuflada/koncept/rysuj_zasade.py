@@ -15,6 +15,7 @@ ACC = "#b03a2e"; BLUE = "#1f4e79"
 
 fig = plt.figure(figsize=(16.54, 9.6))
 
+fig.text(0.5, 0.99, "ARCHIWUM — zasada śruby (napęd zastąpiony listwą z otworami + bolcem)", ha="center", fontsize=8.2, color="#b03a2e")
 fig.text(0.025, 0.955, "ŚRUBA SIĘ NIE WYDŁUŻA — kręci się, a nakrętka po niej jedzie", fontsize=14.5, fontweight="bold")
 fig.text(0.025, 0.915, "To dlatego śruba 200 mm nie może „schować się” do 97 mm. Cały zespół ma zawsze min. śruba + silnik + końcówki.",
          fontsize=8.8, color="#333")

@@ -1,16 +1,16 @@
-# DOKUMENTACJA KONCEPCJI — podnoszona podstawa klawiatury
+# DOKUMENTACJA KONCEPCJI — podnoszona podstawa klawiatury (wersja ręczna)
 
-> **Status:** koncept kierunkowo zatwierdzony („idea dobra i słuszna”).
-> Wymiary są **przykładowe** — czekają na dane wejściowe użytkownika.
-> Dokument opisuje wersję **C: równoległobok + śruba poziomo w bazie + dźwignia**
-> (czyli ostatnią, poprawioną). Wersje 01/02 z siłownikiem teleskopowym są nieaktualne.
+> **Status:** koncept zatwierdzony kierunkowo. **Bez silnika i bez śruby** —
+> podnoszenie ręką, blokada **listwą z otworami + bolcem** w płaszczyźnie poziomej.
+> Wymiary przykładowe; czekają na dane wejściowe użytkownika.
+> Wersje z siłownikiem (01/02) i ze śrubą (03/04) są **archiwalne**.
 
 | | |
 |---|---|
 | Projekt | Podnoszona podstawa klawiatury (szuflada / pod blat) |
-| Wersja | 0.1-koncept, 2026-11-27 |
+| Wersja | 0.2-koncept (ręczna), 2026-11-28 |
 | Jednostki | mm, N, stopnie |
-| Plik parametrów | `parametry.json` |
+| Parametry | `parametry.json` |
 | Obliczenia | `obliczenia.py` (odtwarza wszystkie liczby z tego dokumentu) |
 
 ---
@@ -18,252 +18,204 @@
 ## 1. Cel i wymagania
 
 - podnoszenie i opuszczanie klawiatury z poziomu szuflady/biurka,
-- napęd **N20 12 V + śruba gwintowana**,
+- **napęd ręczny** — bez silnika, sterownika i zasilania,
 - **4 płaskowniki 30×8 na stronę** (2 płaszczyzny × 2 ramiona), razem 8 szt.,
 - przeguby na **łożyskach 6×21×7**,
-- platforma pozioma, mechanizm w miarę płaski po złożeniu.
+- platforma pozioma, mechanizm w miarę płaski po złożeniu,
+- blokada **w płaszczyźnie poziomej, w miejscu gdzie wcześniej była śruba**,
+  połączona z pantografem dźwignią + korbowodem.
 
-Założone obciążenie: **Fv = 40 N** (platforma ~2 kg + klawiatura ~1,5 kg + zapas).
-Ręce (10–15 kg) przenoszą ramiona i czopy — nie silnik (śruba samohamowna trzyma).
+Obciążenie: **Fv = 40 N** (platforma ~2 kg + klawiatura ~1,5 kg + zapas).
+Ręce (10–15 kg) przenoszą ramiona i bolec — nie ma silnika, więc nie ma problemu
+z momentem na dole.
 
 ---
 
-## 2. Wybór mechanizmu — historia decyzji
+## 2. Historia decyzji
 
 | Wariant | Ocena | Powód |
 |---|---|---|
-| **A. Nożyce (X)** | odrzucone | siła pozioma `F = Fv·d/h` rośnie do ∞ przy składaniu; duży skok, ale ogromne siły na dole |
-| **B. Trapez** (ramiona się nie krzyżują, platforma na czopach, wózki symetryczne) | odrzucone | asymetria napędu, platforma na 2 czopach, trudniejsze prowadzenie |
-| **C. Równoległobok (pantograf)** | **WYBRANE** | platforma pozostaje pozioma, ramiona przenoszą tylko siły osiowe, ruch „w górę i do przodu” jak winda TV |
-| Siłownik teleskopowy w osi baza–platforma | odrzucone | **śruba nie zmienia długości** — zespół ze śrubą 200 mm ma min. ~230 mm i nie mieści się przy złożeniu; dodatkowo siła → ∞ przy płaskim |
-| **Śruba poziomo w bazie + dźwignia** | **WYBRANE** | śruba nigdy się nie przesuwa (zawsze w bazie), dźwignia daje moment wprost na oś, mechanizm rusza nawet z 0° |
-
-**Kluczowy fakt techniczny (wyjaśniony w trakcie):** śruba się nie wydłuża.
-Kręcąc się, przesuwa po sobie **nakrętce**; wydłuża się zespół (nakrętka + korbowód).
-Śruba 200 mm + silnik + końcówki = zespół min. ~230 mm.
+| Nożyce (X) | odrzucone | siła pozioma rośnie do ∞ przy składaniu |
+| Trapez | odrzucone | asymetria, platforma na 2 czopach |
+| **Równoległobok** | **wybrany** | platforma pozioma, ramiona przenoszą tylko siły osiowe |
+| Siłownik teleskopowy | odrzucone | śruba nie zmienia długości; nie mieści się przy złożeniu |
+| Śruba poziomo + dźwignia + N20 | odrzucone | na dole N20 jest za słaby (1,2–7,6 kg·cm) |
+| Zawiasy zapadkowe (sofa) | odrzucone | za grube skoki, brak danych o obciążeniu |
+| Blokada na osi ramienia | odrzucone | użytkownik nie chce na osi ramienia |
+| **Listwa z otworami + bolec (poziomo)** | **WYBRANY** | prosta, mechaniczna, bez prądu, w miejscu śruby |
 
 ---
 
-## 3. Kinematyka
-
-### 3.1 Geometria (płaszczyzna Y–Z, jeden bok)
+## 3. Kinematyka (bez zmian)
 
 ```
 A = (0, 30)      czop bazy — ramię tylne
 B = (180, 30)    czop bazy — ramię przednie
-L = 220          długość ramienia (czop–czop)
-φ                kąt ramienia od poziomu (0° = poziomo, 90° = pion)
+L = 220          ramię (czop–czop)
+φ                kąt ramienia (0° = poziomo)
 P1 = A + L·(cosφ, sinφ)      czop platformy (tylne ramię)
 P2 = B + L·(cosφ, sinφ)      czop platformy (przednie ramię)
 ```
 
-Platforma jest równoległa do bazy → **zawsze pozioma**.
-Wysokość platformy: `z = 30 + L·sinφ + 12` (12 mm dystansu nad czopem).
-Wysuw: `y = L·cosφ` (maleje ze wzrostem φ → platforma jedzie do przodu).
-
-### 3.2 Zakres ruchu
+Platforma zawsze pozioma. Wysokość: `h = 30 + 220·sinφ + 12`.
 
 | parametr | wartość |
 |---|---|
-| kąt dolny | **168°** (12° nad poziomem) |
-| kąt górny | **92°** (2° od pionu) |
+| kąt dolny / górny | **168° / 92°** |
 | platforma nad bazą | **88 → 262 mm** |
 | skok | **174 mm** |
 | wysuw do przodu | **208 mm** |
-| baza | 640 × 560 mm |
-| platforma | 540 × 240 × 18 mm |
+| baza / platforma | 640×560 / 540×240 mm |
 
-### 3.3 Sprawdzenie wytrzymałości (szacunkowo)
-
-Ramiona to **dwusiłowniki** (przeguby na obu końcach) → przenoszą tylko siłę osiową,
-nie zginanie. Przy 15 kg (150 N) i 12°: `F_ramienia ≈ 150/(4·sin12°) ≈ 180 N`.
-Płaskownik 30×8 (Al) — naprężenie ~1 MPa. Czopy M6 — ścinanie ~5 MPa.
-**Struktura ma duży zapas**; wąskim gardłem jest napęd, nie ramiona.
+Ramiona to dwusiłowniki — przenoszą tylko siłę osiową (przy 150 N i 12° ~180 N),
+więc struktura ma duży zapas. Wąskim gardłem nie jest już silnik, tylko **bolec**.
 
 ---
 
-## 4. Napęd
+## 4. Blokada: listwa z otworami + bolec
 
 ### 4.1 Układ
 
 ```
-N20 ── sprzęgło 3→8 ── śruba M8×1,25 (poziomo, w kanale bazy)
-                              │
-                          nakrętka (jeździ 168 mm)
-                              │  korbowód r = 140
-                              │
-                     dźwignia a = 110 na osi ramienia (A)
+platforma → ramię → dźwignia 110 mm → korbowód 140 mm → listwa z otworami
+                                                              ↑
+                                                        bolec Ø6 w widelcu
 ```
 
-- Śruba leży **poziomo w kanale bazy** (245 × 44 mm), na wysokości `z = 20 mm`,
-  podpórki/łożyska na obu końcach. **Nie zmienia położenia** w żadnej pozycji.
-- Nakrętka POM/brąz jeździ **-244 → -76 mm** (skok 167,6 mm).
-- Korbowód łączy nakrętkę z końcem dźwigni (przeguby).
-- Dźwignia jest **w osi X = 0** (między płaszczyznami), na wspólnej osi z tylnym ramieniem
-  — na rysunku z boku pokrywa się z ramieniem.
-- Kanał można zabudować osłoną → śruba niewidoczna w obu położeniach.
+- Listwa **30×8×200 mm** leży **poziomo w prowadnicy bazy** (z = 20 mm),
+  w tym samym miejscu, gdzie wcześniej była śruba.
+- **17 otworów Ø6 co 10 mm**; skok listwy **167,6 mm**.
+- Bolec **Ø6 (stal)** wsuwany w widelec (2×6 mm) — sprężyna dociska, uchwyt wyciąga.
+- Dźwignia **110 mm** na osi tylnego ramienia, **w osi X = 0** (między płaszczyznami).
+- Korbowód **140 mm** z przegubami (łożyska 6×21×7).
 
-### 4.2 Wzory
+### 4.2 Obsługa
 
-```
-M_A      = Fv · L · cosφ                    moment od ciężaru na osi A
-E        = A + a·(cosφ, sinφ)               koniec dźwigni
-y_n      = E_x − √(r² − (E_z − z_s)²)       położenie nakrętki
-ramię    = |(E−N) × (A−N)| / r              ramię momentu korbowodu
-F_korb   = |M_A| / ramię                    siła w korbowodzie
-T_śruby  = F_korb · p / (2π·η)              moment na śrubie (η = 0,30)
-```
+1. Podnosisz platformę ręką (~**4 kg**) — dźwignia popycha korbowód, listwa jedzie.
+2. Puszczasz bolec / sprężyna wsuwa go w najbliższy otwór — **zablokowane**.
+3. Opuszczasz: ciągniesz uchwyt bolca, listwa wraca, puszczasz — bolec wpada w inny otwór.
+4. Wszystko w płaszczyźnie poziomej, bez prądu.
 
-### 4.3 Wyniki (`obliczenia.py`)
+### 4.3 Liczby (`obliczenia.py`)
 
-| kąt | platforma | moment śruby | N20 100 (~0,5) | N20 50 (~1,0) |
-|---|---|---|---|---|
-| 0° | 42 mm | 7,57 kg·cm | nie | nie |
-| 5° | 61 mm | 2,39 kg·cm | nie | nie |
-| 12° | 88 mm | 1,23 kg·cm | nie | granica |
-| 20° | 117 mm | 0,79 kg·cm | nie | OK |
-| 30° | 152 mm | 0,55 kg·cm | granica | OK |
-| 88° | 262 mm | 0,03 kg·cm | OK | OK |
+| kąt ramion | platforma | siła na bolcu | krok (10 mm) |
+|---|---|---|---|
+| 92° (pion) | 262 mm | 5 N | 0,2 mm |
+| 110° | 249 mm | 33 N | 4,5 mm |
+| 120° | 233 mm | 42 N | 6,6 mm |
+| 130° | 211 mm | 52 N | 9,0 mm |
+| 150° | 152 mm | 82 N | 16,6 mm |
+| 168° (dół) | 88 mm | **181 N** | 33,1 mm |
 
-**Wniosek:** N20 100 obr/min **sam nie podniesie z dołu** — potrzebna sprężyna
-wyrównująca (~30 N), mocniejszy silnik/przekładnia albo dłuższa dźwignia.
-N20 50 obr/min pracuje od ~20° (platforma ~117 mm).
-
-### 4.4 Śruba
-
-- M8×1,25, długość ~230–250 mm (skok nakrętki 168 + końcówki).
-- Kąt wzniosu gwintu **3,3° < kąt tarcia ~8,5°** → **samohamowna**
-  (platforma stoi po wyłączeniu zasilania).
-- Prędkość: `v = n·p` = 125 mm/min przy 100 obr/min → pełny skok ~81 s
-  (przy 50 obr/min ~2,7 min).
+- Z rękami (150 N): siła na bolcu rośnie do **680 N** w dolnym położeniu.
+- Bolec Ø6: ścinanie **12 MPa**, nacisk **14,2 MPa** → stal z dużym zapasem.
+- **Krok 0,2–33 mm**: drobny przy górze (tam gdzie się pracuje), gruby przy dole
+  (pozycja złożona). Jeśli dół ma być drobniejszy — otwory Ø4 co 6 mm (28 szt.).
 
 ---
 
 ## 5. Przeguby i łożyska
 
-Jeden czop (na jednym boku):
-
 ```
-[ płaskownik 8 mm + łożysko 6×21×7 ]  [ wspornik 18 mm ]  [ płaskownik 8 mm + łożysko ]
-                 ────────────── śruba M6 (trzpień Ø6 h9) ──────────────
+[ płaskownik 8 + łożysko 6×21×7 ]  [ wspornik 18 ]  [ płaskownik 8 + łożysko ]
+                 ────── śruba M6 (Ø6 h9) ──────
 ```
 
-- rozstaw płaszczyzn **26 mm** (oś–oś), rozstaw zewnętrzny **526 mm**,
-- 4 czopy na stronę × 2 strony = **8 czopów M6**, po **2 łożyska** na czop = **16 łożysk**,
-- łożysko wciśnięte w płaskownik (H7), pracuje na pierścieniu zewnętrznym,
-  wspornik dociska pierścienie wewnętrzne,
-- kasowanie luzu: nakrętka samohamowna + podkładka sprężysta.
+- rozstaw płaszczyzn 26 mm, zewnętrzny 526 mm,
+- 4 czopy na stronę × 2 = **8 czopów** + **2 czopy korbowodu** = 10,
+- 16 łożysk w ramionach + 2 w korbowodzie = **18**,
+- kasowanie luzu: nakrętki samohamowne + podkładki sprężyste.
 
-**Uwaga:** 6×21×7 jest nietypowe. Standardowe zamienniki: **626 = 6×19×6**,
-**636 = 6×22×7**. Jeśli otwór ma dokładnie 21,0 mm — projektować pod 21 H7.
+**Uwaga:** 6×21×7 jest nietypowe (standard: 626 = 6×19×6, 636 = 6×22×7).
 
 ---
 
-## 6. Skrajne pozycje i ograniczenia
-
-- **„Totalnie na dół”** = 168° (12° nad poziomem) → platforma **88 mm** nad bazą.
-  Niżej można, ale moment rośnie: 5° → 2,4 kg·cm, 0° → 7,6 kg·cm.
-- **„Totalnie w górę”** = 92° → platforma **262 mm**, silnik prawie nic nie trzyma
-  (moment 0,03 kg·cm), ale trzeba krancowy ogranicznik (przechył za pion).
-- Platforma + klawiatura po złożeniu: ~88 + 18 + ~20 = **~125 mm**.
-
----
-
-## 7. BOM (przykład)
+## 6. BOM (przykład)
 
 | # | Element | Wymiar / uwaga | Ilość |
 |---|---|---|---|
 | 1 | Płaskownik Al 30×8 | L≈256 (czopy 220) | 8 |
-| 2 | Łożysko 6×21×7 | potwierdzić (626 = 6×19×6) | 16 |
-| 3 | Śruba M6, trzpień Ø6 h9 | L≈45 + nakrętka samohamowna | 8 |
-| 4 | Podkładka sprężysta M6 | | 8 |
-| 5 | Wspornik czopu | Al 18 mm między płaszczyznami | 8 |
+| 2 | Łożysko 6×21×7 | potwierdzić (626 = 6×19×6) | 18 |
+| 3 | Śruba M6, trzpień Ø6 h9 | L≈45 + nakrętka | 10 |
+| 4 | Podkładka sprężysta M6 | | 10 |
+| 5 | Wspornik czopu | Al 18 mm | 8 |
 | 6 | Baza | Al 640×560×8 (lub sklejka 12) | 1 |
 | 7 | Platforma | Al 540×240×6 + pianka | 1 |
-| 8 | Kanał bazy | Al 245×44 (osłona śruby) | 1 |
-| 9 | Śruba M8×1,25 | L≈250, kl. 8.8 | 1 |
-| 10 | Nakrętka POM/brąz | z kasowaniem luzu | 1 |
-| 11 | Łożyska śruby | 608ZZ + podkładki oporowe | 2 + 4 |
-| 12 | N20 12 V | 50–100 obr/min, przekładnia metalowa | 1 |
-| 13 | Sprzęgło 3→8 mm | elastyczne | 1 |
-| 14 | Korbowód | Al 20×5 + 2 łożyska 6×21×7 | 1 |
-| 15 | Dźwignia | Al 30×8, L=110 | 1 |
-| 16 | Sterownik | DRV8871/TB6612 + ESP32 | 1 |
-| 17 | Krańcówki | góra/dół | 2 |
-| 18 | Sprężyna wyrównująca | ~30 N (opcjonalnie, zalecana) | 1–2 |
+| 8 | **Listwa 30×8×200** | 17 otworów Ø6 co 10 mm | 1 |
+| 9 | **Bolec Ø6 + sprężyna + uchwyt** | stal | 1 |
+| 10 | Widelec 2×6 mm | prowadzi bolec | 1 |
+| 11 | Prowadnica listwy | 2 kątowniki 20×20 | 1 kpl |
+| 12 | Dźwignia 30×8, L=110 | na osi ramienia | 1 |
+| 13 | Korbowód 20×5, L=140 | + 2 łożyska | 1 |
+| 14 | Śruby M6/M5, nakrętki | | kpl |
+
+Bez silnika, sterownika, zasilacza i krańcówek — koszt napędu spada z ~300 zł
+do **~50–90 zł** (listwa + bolec + sprężyna + widelec + uchwyt).
 
 ---
 
-## 8. Otwarte pytania (do odpowiedzi przed projektowaniem 3D)
+## 7. Otwarte pytania
 
-1. **Ruch po łuku** — platforma wysuwa się ~208 mm do przodu. OK, czy ma iść tylko w górę?
-2. **Miejsce montażu** — szuflada / pod blatem / szafa? Potrzebne ~560 mm głębokości.
-3. **Skok** — 60 / 100 / 150 / 174 mm?
-4. **Obciążenie** — sama klawiatura, czy ręce (10–15 kg)?
-5. **Łożysko** — czy to naprawdę 6×21×7?
-6. **Napęd** — własny układ z N20 czy gotowy siłownik liniowy?
-7. **Sterowanie** — przyciski / pilot / czujnik obecności?
-8. **Priorytet** — nisko i wolno (mocniejszy silnik/sprężyna) czy szybciej i wyżej?
+1. **Uchwyt bolca** — z boku bazy czy na drążku wyprowadzonym do przodu?
+2. **Podziałka otworów** — 10 mm/Ø6 (17 szt.) czy 6 mm/Ø4 (28 szt., drobniej)?
+3. **Umiejscowienie listwy** — środek czy bok (rys. 10)?
+4. **Montaż** — szuflada / pod blatem / szafa? (głębokość ≥ 560 mm)
+5. **Skok** — 60 / 100 / 150 / 174 mm?
+6. **Obciążenie** — klawiatura + ręce (10–15 kg chwilowo)?
+7. **Łożysko** — potwierdzić 6×21×7.
 
 ---
 
-## 9. Ryzyka
+## 8. Ryzyka
 
-- 16 przegubów = 16 potencjalnych luzów → platforma może się kiwać.
-  Kasować luz i kontrolować tolerancje.
-- N20 100 obr/min jest za słaby na dół zakresu → sprężyna/przekładnia/mocniejszy silnik.
-- Śruba pozioma w kanale: trzeba ją uszczelnić/osłonić (kurz, palce).
+- **Krok na dole jest gruby** (33 mm przy 168°) — to pozycja złożona, nie robocza.
+  Górny zakres (tam gdzie się pracuje) ma 0,2–9 mm.
+- **Bolec i listwa** muszą być ze stali/Al — druk 3D może pełzać pod 680 N.
+- **16 przegubów** = potencjalne luzy → platforma może się kiwać; kasować luz.
 - Baza 640×560 mm jest duża — sprawdzić, czy wejdzie w szufladę.
 - Przy składaniu ramiona idą płasko — osłony, uważać na palce.
+- Uchwyt bolca musi być w zasięgu, gdy platforma jest na dole.
 
 ---
 
-## 10. Pliki i reprodukcja
+## 9. Pliki
 
 ```
 koncept/
-  00_warianty.png        porównanie A/B/C (wybrano C)
-  01_widoki.png          widoki ogólne (UWAGA: napęd nieaktualny — siłownik)
-  02_detale.png          przegub, BOM, założenia (napęd nieaktualny)
-  03_skrajne.png         AKTUALNE: dół/góra + śruba w bazie + tabela sił
-  04_zasada_sruby.png    AKTUALNE: zasada śruby i poprawiony napęd
-  OPIS.md                krótkie streszczenie (start)
+  01_widoki.png        ARCHIWUM (siłownik teleskopowy)
+  02_detale.png        ARCHIWUM (siłownik teleskopowy)
+  03_skrajne.png       ARCHIWUM (napęd śrubowy)
+  04_zasada_sruby.png  ARCHIWUM (zasada śruby)
+  05_alternatywy.png   porównanie napędów (kontekst)
+  06_reczny_ratchet.png  wariant A — zęby + zapadka
+  07_zapadki_na_osi.png  odrzucony — blokada na osi ramienia
+  08_blokada_pozioma.png wariant A — listwa z zębami + zapadka
+  09_listwa_otwory.png   **AKTUALNY** — listwa z otworami + bolec
+  10_miejsce.png         gdzie umieścić listwę (środek / bok)
   DOKUMENTACJA.md        ten dokument (master)
-  parametry.json         wszystkie parametry wejściowe
-  obliczenia.py          kinematyka + siły (czyta parametry.json)
-  rysuj_warianty.py      generuje 00
-  rysuj_schemat.py       generuje 01
-  rysuj_detale.py        generuje 02
-  rysuj_skrajne.py       generuje 03
-  rysuj_zasade.py        generuje 04
+  OPIS.md                krótkie streszczenie
+  parametry.json         parametry (wersja ręczna)
+  obliczenia.py          kinematyka + siły + krok + bolec
+  rysuj_*.py             generatory rysunków
 ```
 
 Odtworzenie:
 
 ```bash
 cd koncept
-python3 obliczenia.py            # tabele i siły
-python3 rysuj_warianty.py        # 00
-python3 rysuj_schemat.py         # 01
-python3 rysuj_detale.py          # 02
-python3 rysuj_skrajne.py         # 03
-python3 rysuj_zasade.py          # 04
+python3 obliczenia.py
+python3 rysuj_otwory.py      # 09 (aktualny)
+python3 rysuj_miejsce.py     # 10
 ```
 
-Zmiana parametrów: edytuj `parametry.json` → uruchom `obliczenia.py` →
-zaktualizuj liczby w rysunkach (stałe na górze skryptów `rysuj_*.py`).
-
-**Do uporządkowania przy następnym kroku:** ujednolicić stałe w skryptach
-rysunkowych z `parametry.json` (teraz są wpisane ręcznie) i przegenerować 01/02
-na aktualny napęd i zakres 168…92°.
+> Rysunki 01–04 pokazują stary napęd (siłownik / śruba) — zostawione jako historia.
+> Aktualny mechanizm: **09** (+ 10 dla umiejscowienia).
 
 ---
 
-## 11. Następne kroki
+## 10. Następne kroki
 
-1. Zebrać odpowiedzi z sekcji 8 (wymiary, skok, obciążenie, miejsce montażu).
-2. Zdecydować napęd: N20 + sprężyna / mocniejszy silnik / gotowy siłownik.
-3. Model parametryczny w FreeCAD (szkic + wyciągnięcia, arkusze parametrów).
-4. Rysunki wykonawcze (płaskowniki, wsporniki, platforma, kanał) + STEP/STL.
-5. Dobór łożysk i śruby pod potwierdzony wymiar; sprawdzenie luzów.
-6. Prototyp: wydruk 3D wsporników + Al płaskowniki; test siły i sztywności.
+1. Odpowiedzi z sekcji 7.
+2. Model parametryczny w FreeCAD (szkic + wyciągnięcia).
+3. Rysunki wykonawcze: ramiona, wsporniki, listwa, widelec, platforma + STEP/STL.
+4. Prototyp: Al + wydruk 3D wsporników; test sztywności i luzów.
