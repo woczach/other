@@ -47,7 +47,7 @@ P = {
         "dzwignia": 95.0,                # promien ramienia dzwigni
         "korbowod": 110.0,
         "z": (-100.0, -90.0),
-        "y": (95.0, 121.0),
+        "y": (98.0, 124.0),
         "dlugosc": 140.0,
         "otwor": 6.0, "podzialka": 10.0, "otworow": 8,
         "otwor_bolca": 75.0,

@@ -213,17 +213,17 @@ def make_lever():
     r = P["blokada"]["dzwignia"]
     y0, y1 = 61.0, 77.0
 
-    lev = fuse(cyl_y(33, 0, 0, y0, y1), box(-11, 11, y0, y1, -r, -28))
+    lev = fuse(cyl_y(36, 0, 0, y0, y1), box(-15, 15, y0, y1, -r, -28))
     lev = sub(lev, cyl_y(28, 0, 0, y0 - 1, y1 + 1))
     # szczelina zacisku + sruba M5
-    lev = sub(lev, [box(-1.6, 1.6, y0 - 1, y1 + 1, 28, 34),
-                    cyl_x(2.6, 69.0, 30.5, -18, 18)])
-    # trojkatny "V" w ramieniu
-    tri = Part.makePolygon([V(-7, y0 - 2, -26), V(7, y0 - 2, -26),
-                            V(0, y0 - 2, -(r - 16)), V(-7, y0 - 2, -26)])
+    lev = sub(lev, [box(-1.6, 1.6, y0 - 1, y1 + 1, 28, 36),
+                    cyl_x(2.6, 69.0, 32.5, -18, 18)])
+    # trojkatny "V" w ramieniu (mniejszy - wiecej materialu)
+    tri = Part.makePolygon([V(-9, y0 - 2, -38), V(9, y0 - 2, -38),
+                            V(0, y0 - 2, -(r - 14)), V(-9, y0 - 2, -38)])
     lev = sub(lev, Part.Face(tri).extrude(V(0, 18, 0)))
     # oko na korbowod
-    lev = fuse(lev, cyl_y(14, 0, -r, y0, y1))
+    lev = fuse(lev, cyl_y(17, 0, -r, y0, y1))
     lev = sub(lev, [cyl_y((P["lozysko"]["D"] + P["lozysko"]["luz"]) / 2, 0, -r,
                           y0 - 1, y1 + 1),
                     cyl_y(6.2, 0, -r, y0 - 2, y1 + 2)])
@@ -231,11 +231,10 @@ def make_lever():
 
 
 def make_rod(length):
-    w, t = 14.0, 10.0
+    w, t = 20.0, 10.0
     rod = box(0, length, -w / 2, w / 2, -t / 2, t / 2)
-    rod = sub(rod, box(8, length - 8, -1.5, 1.5, -t, t))
-    rod = fuse(rod, [cyl_z(12, 0, 0, -t / 2, t / 2),
-                     cyl_z(6.5, length, 0, -t / 2, t / 2)])
+    rod = fuse(rod, [cyl_z(14, 0, 0, -t / 2, t / 2),
+                     cyl_z(9, length, 0, -t / 2, t / 2)])
     return rod
 
 
@@ -262,19 +261,28 @@ def make_guide(x0, length, pin_x):
     b = P["blokada"]
     z0, z1 = b["z"]
     y0, y1 = b["y"]
-    gz0 = z0 - 9
+    gz0 = z0 - 12
     x1 = x0 + length
 
-    g = box(x0, x1, y0 - 7, y0 - 0.3, gz0, z1 + 6)
-    g = fuse(g, box(x0, x1, y1 + 0.3, y1 + 7, gz0, z1 + 6))
-    g = fuse(g, box(x0, x1, y0 - 7, y0 + 3, gz0, z0))
-    g = fuse(g, box(x0, x1, y1 - 3, y1 + 7, gz0, z0))
+    # sciany 10 mm, dno 12 mm
+    g = box(x0, x1, y0 - 10, y0 - 0.3, gz0, z1 + 6)
+    g = fuse(g, box(x0, x1, y1 + 0.3, y1 + 10, gz0, z1 + 6))
+    g = fuse(g, box(x0, x1, y0 - 10, y0 + 3, gz0, z0))
+    g = fuse(g, box(x0, x1, y1 - 3, y1 + 10, gz0, z0))
+    # mostek bolca 44 x 14
     if x0 + 0.5 <= pin_x <= x1 - 0.5:
-        g = fuse(g, box(pin_x - 18, pin_x + 18, y1 + 1, y1 + 12, z0 - 6, z1 + 6))
-        g = sub(g, cyl_y(3.1, pin_x, (z0 + z1) / 2, y1 - 1, y1 + 13))
+        g = fuse(g, box(pin_x - 22, pin_x + 22, y1 + 2, y1 + 16, z0 - 8, z1 + 6))
+        g = sub(g, cyl_y(3.1, pin_x, (z0 + z1) / 2, y1 - 1, y1 + 17))
+    # wieszak trapezowy (26 mm u dolu, 60 mm u gory), 12 mm gruby
     hx = x0 + length / 2
-    g = fuse(g, box(hx - 13, hx + 13, y1 + 7, y1 + 13, z1 + 6, 0))
-    g = sub(g, cyl_z(2.2, hx, y1 + 10, -2, 6))
+    poly = Part.makePolygon([V(hx - 13, y1 + 10, gz1_ := z1 + 6),
+                             V(hx + 13, y1 + 10, gz1_),
+                             V(hx + 30, y1 + 10, 0),
+                             V(hx - 30, y1 + 10, 0),
+                             V(hx - 13, y1 + 10, gz1_)])
+    g = fuse(g, Part.Face(poly).extrude(V(0, 12, 0)))
+    for sx in (hx - 18, hx + 18):
+        g = sub(g, cyl_z(2.2, sx, y1 + 16, -2, 6))
     return g
 
 

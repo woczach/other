@@ -63,10 +63,10 @@ dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
 | `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 315 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 69 cm³ |
-| `Dzwignia_V` | 1 | 66 × 16 × 142 | płasko | 31 cm³ |
-| `Korbowod_V` | 1 | 121 × 40 × 53 | płasko | 12 cm³ |
+| `Dzwignia_V` | 1 | 72 × 16 × 148 | płasko | 49 cm³ |
+| `Korbowod_V` | 1 | 125 × 52 × 55 | płasko | 22 cm³ |
 | `Listwa` | 1 | 152 × 26 × 10 | płasko | 30 cm³ |
-| `Prowadnica_A/B` | 2 | 105/125 × 46 × 109 | dnem do stołu | 55/66 cm³ |
+| `Prowadnica_A/B` | 2 | 105/125 × 58 × 112 | dnem do stołu | 109/127 cm³ |
 | `Bolec` | 1 | Ø6 × 58 | — (stal) | — |
 
 Razem ok. **2,8 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
