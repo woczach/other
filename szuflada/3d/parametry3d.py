@@ -7,44 +7,55 @@ P = {
         "d": 12.0, "D": 21.0, "B": 5.0,
         "luz": 0.15, "zapas": 0.4, "liczba": 10,
     },
+
+    # --- ramie: jeden profil X na cale ogniwo ---
     "ramie": {
-        "L": 140.0, "W": 34.0, "H": 34.0,
-        "tf": 6.0, "tw": 6.0,
-        "boss_r": 17.0, "otwor": 12.4,
+        "L": 140.0,          # czop-czop
+        "X": 120.0,          # gabaryt X w Y
+        "Xz": 56.0,          # gabaryt X w Z (musi byc < rozstaw*sin(kat_min))
+        "bar": 16.0,         # grubosc preta X
+        "bar_len": 120.0,    # dlugosc preta
+        "bar_kat": 20.0,     # kat preta wzgledem Y
+        "hub_d": 34.0,       # tuleja lozysk
+        "hub_y": (-60.0, 80.0),   # tuleja: -60..+80 (z lewej 60, z prawej 80)
+        "otwor": 12.4,
     },
+
+    # --- baza ---
     "baza": {
-        "A": (0.0, -45.0), "B": (90.0, -45.0),
-        "rozstaw_ramion": 440.0,          # odstep miedzy osiami ramion (Y)
-        "kat_min": 18.0, "kat_max": 74.0, "kat_montaz": 46.0,
-        "sciana": (192.0, 202.0),
-        "boss": (182.0, 192.0),
-        "x": (-15.0, 105.0),
-        "dol": -62.0, "gora": -8.0,
-        "stopka": (158.0, 202.0, -8.0, 0.0),
+        "A": (0.0, -70.0), "B": (135.0, -70.0),
+        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 50.0,
+        "x": (-15.0, 150.0),
+        "y": (-68.0, 88.0),
+        "z": (-87.0, 0.0),
+        "stopka": (-8.0, 0.0),
         "sruba_stol": 4.5,
     },
+
+    # --- platforma (wspornik pod deske uzytkownika) ---
     "platforma": {
-        "dx": 90.0,
-        "sciana": (243.0, 249.0),
-        "boss": (249.0, 259.0),
-        "x": (-5.0, 160.0),
-        "dol": -30.0, "gora": 6.0,
-        "reling": -22.0,
-        "pion": (183.0, 200.0),
-        "blat_y": 400.0, "blat_x": 170.0, "blat_t": 4.0,
-        "segmenty": [133.0, 134.0, 133.0],
-        "zebro": (3.0, 12.0),
+        "dx": 135.0,
+        "x": (-8.0, 167.0),
+        "z": (-40.0, 70.0),
+        "plyta_x": (167.0, 235.0),       # osobna plyta pod deske
+        "plyta_z": (64.0, 70.0),
+        "sruby_x": (185.0, 220.0),       # 4 sruby do deski
+        "sruby_y": (-50.0, 50.0),
+        "sruba_deska": 5.5,
     },
+
+    # --- blokada ---
     "blokada": {
-        "dzwignia": (50.0, 95.0),     # x', y' punktu E na ramieniu
+        "dzwignia": 95.0,                # promien ramienia dzwigni
         "korbowod": 110.0,
-        "z": (-100.0, -90.0),         # listwa
-        "y": (258.0, 284.0),          # listwa
-        "dlugosc": 160.0,
-        "otwor": 6.0, "podzialka": 10.0, "otworow": 11,
-        "otwor_bolca": 90.0,          # lokalne x otworu pod bolec
-        "z_zaczep": -95.0,            # os korbowodu przy listwie
-        "prowadnica_x0": -195.0,
-        "prowadnica_dl": 245.0,
+        "z": (-100.0, -90.0),
+        "y": (95.0, 121.0),
+        "dlugosc": 140.0,
+        "otwor": 6.0, "podzialka": 10.0, "otworow": 8,
+        "otwor_bolca": 75.0,
+        "z_zaczep": -95.0,
+        "prowadnica_x0": -220.0,
+        "prowadnica_dl": 230.0,
+        "prowadnica_split": -115.0,
     },
 }
