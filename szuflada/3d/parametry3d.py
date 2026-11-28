@@ -8,16 +8,14 @@ P = {
         "luz": 0.15, "zapas": 0.4, "liczba": 10,
     },
 
-    # --- ramie: jeden profil X na cale ogniwo ---
+    # --- ramie: pelny, zaokraglony profil (bez X) ---
     "ramie": {
         "L": 140.0,          # czop-czop
-        "X": 120.0,          # gabaryt X w Y
-        "Xz": 56.0,          # gabaryt X w Z (musi byc < rozstaw*sin(kat_min))
-        "bar": 16.0,         # grubosc preta X
-        "bar_len": 120.0,    # dlugosc preta
-        "bar_kat": 20.0,     # kat preta wzgledem Y
+        "w": 120.0,          # szerokosc (Y)
+        "h": 56.0,           # wysokosc (Z)
+        "rc": 14.0,          # promien naroznikow
         "hub_d": 34.0,       # tuleja lozysk
-        "hub_y": (-60.0, 80.0),   # tuleja: -60..+80 (z lewej 60, z prawej 80)
+        "hub_y": (-60.0, 80.0),
         "otwor": 12.4,
     },
 

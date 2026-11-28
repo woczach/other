@@ -109,24 +109,22 @@ def make_bearing():
 
 
 def make_arm():
-    """Ramie: dwa prety X (152x18) + tuleja Ø34 (-60..+80) na obu koncach."""
+    """Ramie: pelny profil zaokraglony 120x56 (R14) + tuleja Ø34 na koncach."""
     r = P["ramie"]
-    L = r["L"]
-    bl, bt = r["bar_len"], r["bar"]
+    L, W, H, rc = r["L"], r["w"], r["h"], r["rc"]
     hy0, hy1 = r["hub_y"]
-    hd = r["hub_d"]
 
-    kat = r["bar_kat"]
-    a = box(0, L, -bl / 2, bl / 2, -bt / 2, bt / 2)
-    a.rotate(V(0, 0, 0), V(1, 0, 0), kat)
-    b = box(0, L, -bl / 2, bl / 2, -bt / 2, bt / 2)
-    b.rotate(V(0, 0, 0), V(1, 0, 0), -kat)
-    arm = fuse(a, b)
+    a = box(0, L, -(W / 2 - rc), W / 2 - rc, -H / 2, H / 2)
+    b = box(0, L, -W / 2, W / 2, -(H / 2 - rc), H / 2 - rc)
+    corners = []
+    for y in (-(W / 2 - rc), W / 2 - rc):
+        for z in (-(H / 2 - rc), H / 2 - rc):
+            corners.append(cyl_x(rc, y, z, 0, L))
+    arm = fuse(a, [b] + corners)
 
     for x in (0.0, L):
-        arm = fuse(arm, cyl_y(hd / 2, x, 0, hy0, hy1))
+        arm = fuse(arm, cyl_y(r["hub_d"] / 2, x, 0, hy0, hy1))
 
-    # kieszenie lozysk na obu koncach tulei (na zewnatrz)
     Dp = P["lozysko"]["D"] + P["lozysko"]["luz"]
     hp = P["lozysko"]["B"] + P["lozysko"]["zapas"]
     for x in (0.0, L):
@@ -423,8 +421,9 @@ def main():
     rows = [("Lozysko", "6801-2RS 12x21x5"),
             ("d", P["lozysko"]["d"]), ("D", P["lozysko"]["D"]),
             ("B", P["lozysko"]["B"]),
-            ("Ramie L", P["ramie"]["L"]), ("X", P["ramie"]["X"]),
-            ("Pret", P["ramie"]["bar"]),
+            ("Ramie L", P["ramie"]["L"]),
+            ("Ramie szer.", P["ramie"]["w"]),
+            ("Ramie wys.", P["ramie"]["h"]),
             ("Kat min", P["baza"]["kat_min"]), ("Kat max", P["baza"]["kat_max"]),
             ("Listwa otwor", P["blokada"]["otwor"]),
             ("Listwa podzialka", P["blokada"]["podzialka"]),

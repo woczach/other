@@ -51,7 +51,7 @@ def pin_force(phi, load):
 
 
 print("=" * 74)
-print("PODNOSNIK — wersja centralna (X 120 x 56)")
+print("PODNOSNIK — wersja centralna (profil 120 x 56)")
 print("=" * 74)
 print(f"L = {L} mm, A = {A}, kat {BAZ['kat_min']}..{BAZ['kat_max']} st.")
 print(f"dzwignia {a} mm, korbowod {Lr} mm, listwa na z = {zbar}, y = {ybar}")

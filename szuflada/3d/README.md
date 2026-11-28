@@ -19,21 +19,18 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 ## 1. Co się zmieniło
 
 - **2 ramiona** zamiast 4 (po jednym na ogniwo: tylne i przednie), oba w osi Y=0.
-- Przekrój **X**: 120 mm szerokości (Y) × 56 mm wysokości (Z), pręty 16 mm,
-  tuleja Ø34 na łożyska na obu końcach.
+- **Pełny, zaokrąglony profil** 120 × 56 mm (narożniki R14), tuleja Ø34 na
+  łożyska na obu końcach. Bez X — gładka, masywna belka.
 - **Bez blatu** — osobna `Plyta_deski` z **4 otworami Ø5,5** pod deskę użytkownika.
 - 8 łożysk w ramionach (po 2 na każdy czop) + 1 w korbowodzie = **9 szt.**
 
-### Dlaczego X ma 56 mm, a nie 120 mm
+### Dlaczego profil ma 56 mm wysokości
 
 Dwa ogniwa równoległoboku **zbliżają się do siebie przy składaniu**.
 Odstęp osi to 135 mm, więc przy kącie 26° dzieli je
-`135 · sin 26° = 59 mm`. Przekrój wyższy niż ~55 mm zachodziłby na siebie.
-X 120 × 120 jest kinematycznie niemożliwy przy skoku 73 mm
-(przy 120 mm wysokości kąt musiałby być > 63°, czyli skok ~10 mm).
-
-Dlatego X jest **szeroki i płaski**: 120 mm w bok (to daje sztywność
-i „jebutność”), 56 mm w pionie (to maksimum przy tym skoku).
+`135 · sin 26° = 59 mm`. Wyższy przekrój zachodziłby na siebie —
+dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
+(mieści się w 180 mm) i daje sztywność na boki.
 
 ## 2. Geometria
 
@@ -53,7 +50,7 @@ i „jebutność”), 56 mm w pionie (to maksimum przy tym skoku).
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 174 × 140 × 56 | **na boku, tuleją do góry** (Y pionowo) | 627 cm³ |
+| `Ramie_A/B` | 2 | 174 × 140 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1024 cm³ |
 | `Rama` | 1 | 165 × 156 × 87 | na płasko ścianą | 315 cm³ |
 | `Wspornik` | 1 | 175 × 156 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 172 × 6 | płasko | 69 cm³ |
@@ -63,16 +60,17 @@ i „jebutność”), 56 mm w pionie (to maksimum przy tym skoku).
 | `Prowadnica_A/B` | 2 | 105/125 × 46 × 109 | dnem do stołu | 55/66 cm³ |
 | `Bolec` | 1 | Ø6 × 58 | — (stal) | — |
 
-Razem ok. **2,0 dm³** bryły — przy 3 ściankach i 15% wypełnienia to
-**~0,8–1,0 kg** filamentu. Same ramiona to ~1,25 dm³, więc drukują się długo
-(po ok. 10–15 h na sztukę) — **wydrukuj najpierw jedno ramię**.
+Razem ok. **2,8 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
+wypełnienia (gyroid)** wychodzi **~0,6–0,8 kg** filamentu. Ramiona są pełne
+w środku tylko w modelu — slicer wypełni je siatką. Drukują się długo
+(po ok. 8–12 h na sztukę) — **wydrukuj najpierw jedno ramię**.
 
 ### Ramiona — orientacja
 
-Drukuj **stojąco na tulei** (oś Y pionowo): kieszenie łożysk są wtedy pionowe
-i wychodzą czyste, a pręty X narastają pod 20° — podpory nie są potrzebne.
-(Przy osi X pionowo przekrój byłby stały, ale otwory łożysk wypadłyby poziomo
-i wymagałyby podpór w środku.)
+Drukuj **na płasko najszerszą ścianą** (oś Y pionowo, wysokość 140 mm,
+podstawa 174 × 56). Kieszenie łożysk są wtedy pionowe i wychodzą czyste.
+Kieszeń od strony stołu (przy y = −60) robi mały mostek Ø21 — włącz
+„mostkowanie” w slicerze albo rozwierć po druku. Brim 5 mm.
 
 ## 4. Montaż
 
