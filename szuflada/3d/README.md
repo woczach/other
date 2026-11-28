@@ -12,6 +12,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
   podglad.py                   render -> podglad.png
+  kinematyka.png               tor dzwigni / korbowodu / listwy
   koloruj.py                   kolory w GUI
   eksport/                     STEP złożenia + STEP/STL części
 ```
