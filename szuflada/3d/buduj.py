@@ -125,13 +125,13 @@ def make_arm():
     for x in (0.0, L):
         arm = fuse(arm, cyl_y(r["hub_d"] / 2, x, 0, hy0, hy1))
 
-    # okno odchudzajace w belce (przelot przez Y, stadium 66 x 34)
-    ox0, ox1, oz = 28.0, 94.0, 17.0
-    ro = oz
-    win = box(ox0 + ro, ox1 - ro, hy0 - 1, hy1 + 1, -oz, oz)
-    win = fuse(win, [cyl_y(ro, ox0 + ro, 0, hy0 - 1, hy1 + 1),
-                     cyl_y(ro, ox1 - ro, 0, hy0 - 1, hy1 + 1)])
-    arm = sub(arm, win)
+    # 3 otwory odchudzajace przez Z (widoczne z gory/dolu), stadium 26 x 60
+    w2, ry = 26.0 / 2, 60.0 / 2
+    for x0 in (22.0, 61.0, 100.0):
+        hole = box(x0 - w2, x0 + w2, -(ry - w2), ry - w2, -29, 29)
+        hole = fuse(hole, [cyl_z(w2, x0, -(ry - w2), -29, 29),
+                           cyl_z(w2, x0, ry - w2, -29, 29)])
+        arm = sub(arm, hole)
 
     Dp = P["lozysko"]["D"] + P["lozysko"]["luz"]
     hp = P["lozysko"]["B"] + P["lozysko"]["zapas"]

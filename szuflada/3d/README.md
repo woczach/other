@@ -23,9 +23,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 - **Tuleja Ø56** — równa wysokości belki, więc jest z nią zlicowana od góry
   i dołu (belka przechodzi gładko w okrągłe końce). Symetryczna, ±80 mm.
   Po jednej stronie siedzi na niej zacisk dźwigni.
-- **Okno odchudzające** w belce: przelotowy otwór 66 × 34 mm o zaokrąglonych
-  końcach (stadium) — zdejmuje **20%** masy ramienia, a zostawia 11 mm
-  stopki górnej i dolnej (ramię przenosi głównie siłę osiową).
+- **3 otwory odchudzające przez wysokość belki** (przez Z, widoczne z góry
+  i od dołu): stadium 26 × 60 mm, zaokrąglone końce — zdejmują **19%** masy
+  ramienia (1252 → 1014 cm³), a zostawiają 30 mm ścianek po bokach.
 - **Bez blatu** — osobna `Plyta_deski` z **4 otworami Ø5,5** pod deskę użytkownika.
 - 8 łożysk w ramionach (po 2 na każdy czop) + 1 w korbowodzie = **9 szt.**
 
