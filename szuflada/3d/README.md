@@ -19,8 +19,10 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 ## 1. Co się zmieniło
 
 - **2 ramiona** zamiast 4 (po jednym na ogniwo: tylne i przednie), oba w osi Y=0.
-- **Pełny, zaokrąglony profil** 120 × 56 mm (narożniki R14), tuleja Ø34 na
-  łożyska na obu końcach. Bez X — gładka, masywna belka.
+- **Pełny, zaokrąglony profil** 120 × 56 mm (narożniki R14) — gładka belka.
+- **Tuleja Ø34 symetryczna**, ±80 mm (po 20 mm z każdej strony belki) —
+  wycentrowana, nie wystaje już tylko z jednej strony. Po jednej stronie
+  siedzi na niej zacisk dźwigni.
 - **Bez blatu** — osobna `Plyta_deski` z **4 otworami Ø5,5** pod deskę użytkownika.
 - 8 łożysk w ramionach (po 2 na każdy czop) + 1 w korbowodzie = **9 szt.**
 
@@ -50,10 +52,10 @@ dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 174 × 140 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1024 cm³ |
-| `Rama` | 1 | 165 × 156 × 87 | na płasko ścianą | 315 cm³ |
-| `Wspornik` | 1 | 175 × 156 × 110 | na płasko ścianą | 211 cm³ |
-| `Plyta_deski` | 1 | 68 × 172 × 6 | płasko | 69 cm³ |
+| `Ramie_A/B` | 2 | 174 × 160 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1024 cm³ |
+| `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 315 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
+| `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 69 cm³ |
 | `Dzwignia_V` | 1 | 46 × 16 × 132 | płasko | 31 cm³ |
 | `Korbowod_V` | 1 | 121 × 40 × 53 | płasko | 12 cm³ |
 | `Listwa` | 1 | 152 × 26 × 10 | płasko | 30 cm³ |
@@ -67,7 +69,7 @@ w środku tylko w modelu — slicer wypełni je siatką. Drukują się długo
 
 ### Ramiona — orientacja
 
-Drukuj **na płasko najszerszą ścianą** (oś Y pionowo, wysokość 140 mm,
+Drukuj **na płasko najszerszą ścianą** (oś Y pionowo, wysokość 160 mm,
 podstawa 174 × 56). Kieszenie łożysk są wtedy pionowe i wychodzą czyste.
 Kieszeń od strony stołu (przy y = −60) robi mały mostek Ø21 — włącz
 „mostkowanie” w slicerze albo rozwierć po druku. Brim 5 mm.
@@ -105,7 +107,7 @@ python3 sprawdz.py          # 0 kolizji
 | element | ilość |
 |---|---|
 | Łożysko 6801-2RS | 9 (+1 zapas) |
-| Sworzeń Ø12 × 156 (lub M12×160) + nakrętki | 4 |
+| Sworzeń Ø12 × 176 + nakrętki | 4 |
 | Śruba M12×30 + nakrętka (oko dźwigni) | 1 |
 | Śruba M6×26 + nakrętka (listwa) | 1 |
 | Śruba M6×20 (płyta ↔ wspornik) | 2 |

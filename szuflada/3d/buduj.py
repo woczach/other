@@ -166,7 +166,7 @@ def make_bracket():
     p = P["platforma"]
     x0, x1 = p["x"]
     z0, z1 = p["z"]
-    yl0, yl1 = -68.0, -60.0
+    yl0, yl1 = -88.0, -80.0
     yr0, yr1 = 80.0, 88.0
     pz0, pz1 = p["plyta_z"]
 
@@ -181,7 +181,7 @@ def make_bracket():
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
     # otwory na sruby mocujace plyte deski (wzdluz X, na koncu)
-    for sy in (-64.0, 84.0):
+    for sy in (-84.0, 84.0):
         b = sub(b, cyl_x(3.25, sy, 67.0, x1 - 12, x1 + 2))
     return b
 
@@ -191,11 +191,11 @@ def make_board_plate():
     p = P["platforma"]
     x0, x1 = p["plyta_x"]
     pz0, pz1 = p["plyta_z"]
-    b = box(x0, x1, -76.0, 96.0, pz0, pz1)
+    b = box(x0, x1, -88.0, 88.0, pz0, pz1)
     for sx in p["sruby_x"]:
         for sy in p["sruby_y"]:
             b = sub(b, cyl_z(p["sruba_deska"] / 2, sx, sy, pz0 - 1, pz1 + 1))
-    for sy in (-64.0, 84.0):
+    for sy in (-84.0, 84.0):
         b = sub(b, cyl_x(3.25, sy, 67.0, x0 - 2, x0 + 12))
     return b
 
@@ -404,8 +404,8 @@ def main():
 
     # ---------- sworznie Ø12 ----------
     for tag, pt in (("A", A), ("C", C), ("B", Bp), ("D", D)):
-        sh = make_bolt(156.0, head_h=5.0)
-        sh = place(sh, (pt.x, -68.0, pt.z))
+        sh = make_bolt(176.0, head_h=5.0)
+        sh = place(sh, (pt.x, -88.0, pt.z))
         add(f"Sworzen_{tag}", sh, (0.55, 0.55, 0.58, 1.0), "SRUBY",
             printable=False)
 
