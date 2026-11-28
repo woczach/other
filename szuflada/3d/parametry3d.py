@@ -10,11 +10,11 @@ P = {
 
     # --- ramie: pelny, zaokraglony profil (bez X) ---
     "ramie": {
-        "L": 140.0,          # czop-czop
+        "L": 122.0,          # czop-czop (174+56 musi byc <=180)
         "w": 120.0,          # szerokosc (Y)
         "h": 56.0,           # wysokosc (Z)
         "rc": 14.0,          # promien naroznikow
-        "hub_d": 34.0,       # tuleja lozysk
+        "hub_d": 56.0,       # tuleja lozysk = wysokosc belki
         "hub_y": (-80.0, 80.0),
         "otwor": 12.4,
     },

@@ -20,13 +20,17 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 
 - **2 ramiona** zamiast 4 (po jednym na ogniwo: tylne i przednie), oba w osi Y=0.
 - **Pełny, zaokrąglony profil** 120 × 56 mm (narożniki R14) — gładka belka.
-- **Tuleja Ø34 symetryczna**, ±80 mm (po 20 mm z każdej strony belki) —
-  wycentrowana, nie wystaje już tylko z jednej strony. Po jednej stronie
-  siedzi na niej zacisk dźwigni.
+- **Tuleja Ø56** — równa wysokości belki, więc jest z nią zlicowana od góry
+  i dołu (belka przechodzi gładko w okrągłe końce). Symetryczna, ±80 mm.
+  Po jednej stronie siedzi na niej zacisk dźwigni.
 - **Bez blatu** — osobna `Plyta_deski` z **4 otworami Ø5,5** pod deskę użytkownika.
 - 8 łożysk w ramionach (po 2 na każdy czop) + 1 w korbowodzie = **9 szt.**
 
-### Dlaczego profil ma 56 mm wysokości
+### Dlaczego L = 122 mm
+
+Tuleja Ø56 wystaje po 28 mm przed każdy czop, więc ramię ma
+`122 + 56 = 178 mm` — maksimum pod stół 180. Przy L = 140 (jak wcześniej)
+wychodziło 196 mm, czyli za dużo. Skok spadł z 73 do **64 mm**.
 
 Dwa ogniwa równoległoboku **zbliżają się do siebie przy składaniu**.
 Odstęp osi to 135 mm, więc przy kącie 26° dzieli je
@@ -39,31 +43,31 @@ dlatego 56 mm to maksimum przy skoku 73 mm. Szerokość 120 mm jest dowolna
 | | |
 |---|---|
 | A / B | (0, −70) / (135, −70) |
-| L | 140 mm |
+| L | 122 mm |
 | kąt | 26° … 74° |
-| skok pionowy | **73 mm** |
-| wysuw | **87 mm** |
-| blat (z deską 18 mm) | **43 → 117 mm pod spodem blatu** |
-| krok blokady | **~7,3 mm** (8 otworów Ø6 co 10 mm) |
-| siła na bolcu | 57 N / 213 N (ręce 150 N) |
-| bolec Ø6 | ścinanie 3,8 MPa |
+| skok pionowy | **64 mm** |
+| wysuw | **76 mm** |
+| blat (z deską 18 mm) | **35 → 99 mm pod spodem blatu** |
+| krok blokady | **~9 mm** (8 otworów Ø6 co 10 mm) |
+| siła na bolcu | 49 N / 185 N (ręce 150 N) |
+| bolec Ø6 | ścinanie 3,3 MPa |
 
 ## 3. Części do druku
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 174 × 160 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1024 cm³ |
+| `Ramie_A/B` | 2 | 178 × 160 × 56 | **na płasko, najszerszą ścianą do stołu** (Y pionowo) | 1252 cm³ |
 | `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 315 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 69 cm³ |
-| `Dzwignia_V` | 1 | 46 × 16 × 132 | płasko | 31 cm³ |
+| `Dzwignia_V` | 1 | 66 × 16 × 142 | płasko | 31 cm³ |
 | `Korbowod_V` | 1 | 121 × 40 × 53 | płasko | 12 cm³ |
 | `Listwa` | 1 | 152 × 26 × 10 | płasko | 30 cm³ |
 | `Prowadnica_A/B` | 2 | 105/125 × 46 × 109 | dnem do stołu | 55/66 cm³ |
 | `Bolec` | 1 | Ø6 × 58 | — (stal) | — |
 
-Razem ok. **2,8 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
-wypełnienia (gyroid)** wychodzi **~0,6–0,8 kg** filamentu. Ramiona są pełne
+Razem ok. **3,3 dm³** bryły — ale to model pełny: przy **3 ściankach i 15–20%
+wypełnienia (gyroid)** wychodzi **~0,7–0,9 kg** filamentu. Ramiona są pełne
 w środku tylko w modelu — slicer wypełni je siatką. Drukują się długo
 (po ok. 8–12 h na sztukę) — **wydrukuj najpierw jedno ramię**.
 

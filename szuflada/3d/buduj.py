@@ -205,11 +205,11 @@ def make_lever():
     r = P["blokada"]["dzwignia"]
     y0, y1 = 61.0, 77.0
 
-    lev = fuse(cyl_y(23, 0, 0, y0, y1), box(-11, 11, y0, y1, -r, -18))
-    lev = sub(lev, cyl_y(17, 0, 0, y0 - 1, y1 + 1))
+    lev = fuse(cyl_y(33, 0, 0, y0, y1), box(-11, 11, y0, y1, -r, -28))
+    lev = sub(lev, cyl_y(28, 0, 0, y0 - 1, y1 + 1))
     # szczelina zacisku + sruba M5
-    lev = sub(lev, [box(-1.6, 1.6, y0 - 1, y1 + 1, 15, 24),
-                    cyl_x(2.6, 69.0, 19.5, -15, 15)])
+    lev = sub(lev, [box(-1.6, 1.6, y0 - 1, y1 + 1, 28, 34),
+                    cyl_x(2.6, 69.0, 30.5, -18, 18)])
     # trojkatny "V" w ramieniu
     tri = Part.makePolygon([V(-7, y0 - 2, -26), V(7, y0 - 2, -26),
                             V(0, y0 - 2, -(r - 16)), V(-7, y0 - 2, -26)])
