@@ -180,6 +180,9 @@ do **~50–90 zł** (listwa + bolec + sprężyna + widelec + uchwyt).
 
 ## 9. Pliki
 
+> **Model 3D:** [`../3d/README.md`](../3d/README.md) — FreeCAD, łożyska 6801,
+> profile H/V, części ≤ 180 mm, mocowanie do stołu.
+
 ```
 koncept/
   01_widoki.png        ARCHIWUM (siłownik teleskopowy)

@@ -33,7 +33,17 @@ cd koncept
 python3 obliczenia.py     # czyta parametry.json
 ```
 
+## Model 3D
+
+Gotowy model FreeCAD: [`../3d/README.md`](../3d/README.md)
+
+- łożyska **6801-2RS 12×21×5** (9 szt. + 1 zapas), wklejane w kieszenie,
+- ramiona o przekroju **H**, dźwignia o przekroju **V**,
+- każda drukowana część ≤ **180 × 180 × 180** (Bambu A1 mini),
+- ramy przykręcane do spodu stołu, platforma wisi pod blatem,
+- edycja: `3d/parametry3d.py` → `freecadcmd 3d/buduj.py`.
+
 ## Następny krok
 
-Odpowiedzi z §7 dokumentacji (uchwyt bolca, podziałka otworów, miejsce listwy,
-skok, obciążenie, łożysko) → model FreeCAD i rysunki wykonawcze.
+Wydruk próbny ramienia i wspornika, sprawdzenie luzów na łożyskach 6801,
+potem korekta `parametry3d.py`.
