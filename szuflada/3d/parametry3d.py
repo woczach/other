@@ -22,7 +22,7 @@ P = {
     # --- baza ---
     "baza": {
         "A": (0.0, -70.0), "B": (135.0, -70.0),
-        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 50.0,
+        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 46.57,
         "x": (-15.0, 150.0),
         "y": (-88.0, 88.0),
         "z": (-87.0, 0.0),
@@ -42,18 +42,19 @@ P = {
         "sruba_deska": 5.5,
     },
 
-    # --- blokada ---
+    # --- blokada: tarcza z otworami na ramieniu B + bolec w ramie ---
     "blokada": {
-        "dzwignia": 95.0,                # promien ramienia dzwigni
-        "korbowod": 110.0,
-        "z": (-100.0, -90.0),
-        "y": (98.0, 124.0),
-        "dlugosc": 140.0,
-        "otwor": 6.0, "podzialka": 10.0, "otworow": 8,
-        "otwor_bolca": 75.0,
-        "z_zaczep": -95.0,
-        "prowadnica_x0": -220.0,
-        "prowadnica_dl": 230.0,
-        "prowadnica_split": -115.0,
+        "r_bore": 28.0,          # otwor tarczy (tuleja Ø56)
+        "r_in": 40.0,            # pierscien tarczy
+        "r_out": 68.0,           # promien zewnetrzny sektora
+        "y": (62.0, 76.0),       # grubosc tarczy
+        "otwor": 6.0,            # otwory indeksujace
+        "r_holes": 60.0,
+        "liczba": 8,
+        "kat_start": 196.0,      # lokalny kat pierwszego otworu (dla 26 st.)
+        "kat_step": 6.857,
+        "sektor": (194.0, 248.0),
+        "pin_kat": 170.0,        # kierunek bolca od czopa B
+        "wkrety": (45.0, 135.0), # wkrety dociskowe M5
     },
 }

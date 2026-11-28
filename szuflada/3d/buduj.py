@@ -208,96 +208,50 @@ def make_board_plate():
     return b
 
 
-def make_lever():
-    """Dzwignia V: zacisk na tulei ramienia (y 61..77) + ramie w dol."""
-    r = P["blokada"]["dzwignia"]
-    y0, y1 = 61.0, 77.0
-
-    lev = fuse(cyl_y(36, 0, 0, y0, y1), box(-15, 15, y0, y1, -r, -28))
-    lev = sub(lev, cyl_y(28, 0, 0, y0 - 1, y1 + 1))
-    # szczelina zacisku + sruba M5
-    lev = sub(lev, [box(-1.6, 1.6, y0 - 1, y1 + 1, 28, 36),
-                    cyl_x(2.6, 69.0, 32.5, -18, 18)])
-    # trojkatny "V" w ramieniu (mniejszy - wiecej materialu)
-    tri = Part.makePolygon([V(-9, y0 - 2, -38), V(9, y0 - 2, -38),
-                            V(0, y0 - 2, -(r - 14)), V(-9, y0 - 2, -38)])
-    lev = sub(lev, Part.Face(tri).extrude(V(0, 18, 0)))
-    # oko na korbowod
-    lev = fuse(lev, cyl_y(17, 0, -r, y0, y1))
-    lev = sub(lev, [cyl_y((P["lozysko"]["D"] + P["lozysko"]["luz"]) / 2, 0, -r,
-                          y0 - 1, y1 + 1),
-                    cyl_y(6.2, 0, -r, y0 - 2, y1 + 2)])
-    return lev
-
-
-def make_rod(length):
-    w, t = 20.0, 10.0
-    rod = box(0, length, -w / 2, w / 2, -t / 2, t / 2)
-    rod = fuse(rod, [cyl_z(14, 0, 0, -t / 2, t / 2),
-                     cyl_z(9, length, 0, -t / 2, t / 2)])
-    return rod
-
-
-def make_bar():
+def make_dial():
+    """Tarcza indeksujaca: pierscien Ø56/Ø80 na tulei + sektor z 8 otworami."""
     b = P["blokada"]
-    z0, z1 = b["z"]
     y0, y1 = b["y"]
-    L = b["dlugosc"]
-    ym = (y0 + y1) / 2
+    r_in, r_out = b["r_in"], b["r_out"]
+    a0, a1 = b["sektor"]
+    rh = b["r_holes"]
 
-    bar = box(0, L, y0, y1, z0, z1)
-    bar = fuse(bar, [box(-12, 0, y0, ym - 7, z0, z1),
-                     box(-12, 0, ym + 7, y1, z0, z1)])
-    bar = sub(bar, cyl_y(6.15, -6, b["z_zaczep"], y0 - 1, y1 + 1))
+    d = sub(cyl_y(r_in, 0, 0, y0, y1),
+            cyl_y(b["r_bore"], 0, 0, y0 - 1, y1 + 1))
 
-    x0 = (L - (b["otworow"] - 1) * b["podzialka"]) / 2
-    for i in range(b["otworow"]):
-        bar = sub(bar, cyl_y(b["otwor"] / 2 + 0.1, x0 + i * b["podzialka"],
-                             (z0 + z1) / 2, y0 - 1, y1 + 1))
-    return bar
+    n = 28
+    pts = []
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        pts.append(V(r_out * math.cos(a), y0, r_out * math.sin(a)))
+    for i in range(n + 1):
+        a = math.radians(a1 - (a1 - a0) * i / n)
+        pts.append(V(r_in * math.cos(a), y0, r_in * math.sin(a)))
+    sect = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
+    d = fuse(d, sect)
 
+    for i in range(b["liczba"]):
+        a = math.radians(b["kat_start"] + i * b["kat_step"])
+        d = sub(d, cyl_y(b["otwor"] / 2 + 0.1, rh * math.cos(a), rh * math.sin(a),
+                         y0 - 1, y1 + 1))
 
-def make_guide(x0, length, pin_x):
-    b = P["blokada"]
-    z0, z1 = b["z"]
-    y0, y1 = b["y"]
-    gz0 = z0 - 12
-    x1 = x0 + length
-
-    # sciany 10 mm, dno 12 mm
-    g = box(x0, x1, y0 - 10, y0 - 0.3, gz0, z1 + 6)
-    g = fuse(g, box(x0, x1, y1 + 0.3, y1 + 10, gz0, z1 + 6))
-    g = fuse(g, box(x0, x1, y0 - 10, y0 + 3, gz0, z0))
-    g = fuse(g, box(x0, x1, y1 - 3, y1 + 10, gz0, z0))
-    # mostek bolca 44 x 14
-    if x0 + 0.5 <= pin_x <= x1 - 0.5:
-        g = fuse(g, box(pin_x - 22, pin_x + 22, y1 + 2, y1 + 16, z0 - 8, z1 + 6))
-        g = sub(g, cyl_y(3.1, pin_x, (z0 + z1) / 2, y1 - 1, y1 + 17))
-    # wieszak trapezowy (26 mm u dolu, 60 mm u gory), 12 mm gruby
-    hx = x0 + length / 2
-    poly = Part.makePolygon([V(hx - 13, y1 + 10, gz1_ := z1 + 6),
-                             V(hx + 13, y1 + 10, gz1_),
-                             V(hx + 30, y1 + 10, 0),
-                             V(hx - 30, y1 + 10, 0),
-                             V(hx - 13, y1 + 10, gz1_)])
-    g = fuse(g, Part.Face(poly).extrude(V(0, 12, 0)))
-    for sx in (hx - 18, hx + 18):
-        g = sub(g, cyl_z(2.2, sx, y1 + 16, -2, 6))
-    return g
+    # 2 wkrety dociskowe M5 (promieniowo, w pierscien)
+    for ad in b["wkrety"]:
+        a = math.radians(ad)
+        base = V(26.0 * math.cos(a), (y0 + y1) / 2, 26.0 * math.sin(a))
+        d = sub(d, Part.makeCylinder(2.6, 16.0, base,
+                                     V(math.cos(a), 0, math.sin(a))))
+    return d
 
 
-def make_pin(pin_x):
-    z = (P["blokada"]["z"][0] + P["blokada"]["z"][1]) / 2
-    y1 = P["blokada"]["y"][1]
-    return fuse(cyl_y(3.0, pin_x, z, y1 - 26, y1 + 25),
-                cyl_y(8.0, pin_x, z, y1 + 25, y1 + 32))
+def make_pin(px, pz):
+    return fuse(cyl_y(3.0, px, pz, 62.0, 97.0),
+                cyl_y(8.0, px, pz, 97.0, 104.0))
 
 
-def make_spring(pin_x):
-    z = (P["blokada"]["z"][0] + P["blokada"]["z"][1]) / 2
-    y1 = P["blokada"]["y"][1]
-    return sub(cyl_y(5.2, pin_x, z, y1 + 13.0, y1 + 24.0),
-               cyl_y(4.0, pin_x, z, y1 + 12.0, y1 + 25.0))
+def make_spring(px, pz):
+    return sub(cyl_y(5.4, px, pz, 89.0, 97.0),
+               cyl_y(4.2, px, pz, 88.0, 98.0))
 
 
 def make_bolt(length, head_d=19.0, head_h=5.0, shaft_d=12.0):
@@ -350,22 +304,16 @@ def main():
         return o
 
     # ---------- geometria blokady ----------
-    a_lev = P["blokada"]["dzwignia"]
-    ylev = 82.0
-    pl = App.Placement(A, rot)
-    ev = pl.multVec(V(0, 0, -a_lev))
-    E = V(ev.x, ylev, ev.z)
-
-    ybar = (P["blokada"]["y"][0] + P["blokada"]["y"][1]) / 2
-    zbar = P["blokada"]["z_zaczep"]
-    Lr = P["blokada"]["korbowod"]
-    rem = Lr ** 2 - (zbar - E.z) ** 2 - (ybar - E.y) ** 2
-    Rx = E.x - math.sqrt(max(rem, 1.0))
-    R = V(Rx, ybar, zbar)
-    pin_x = Rx + 6.0 + P["blokada"]["otwor_bolca"]
+    rh = P["blokada"]["r_holes"]
+    pa = math.radians(P["blokada"]["pin_kat"])
+    PX = Bp.x + rh * math.cos(pa)
+    PZ = Bp.z + rh * math.sin(pa)
 
     # ---------- rama ----------
-    add("Rama", make_frame(), (0.55, 0.60, 0.66, 1.0), "RAMA")
+    frame = make_frame()
+    frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
+    frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 90.0))
+    add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
     # ---------- ramiona ----------
     arm = make_arm()
@@ -379,30 +327,11 @@ def main():
     add("Plyta_deski", make_board_plate(), (0.70, 0.78, 0.85, 1.0),
         "PLATFORMA", pos=(C.x, 0, C.z))
 
-    # ---------- blokada ----------
-    add("Dzwignia_V", make_lever(), (0.85, 0.45, 0.30, 1.0), "BLOKADA",
-        pos=(A.x, 0, A.z), rotation=rot)
-
-    d = R - E
-    rod = place(make_rod(Lr), E, look_rot(d))
-    rod = sub(rod, [cyl_y((P["lozysko"]["D"] + P["lozysko"]["luz"]) / 2,
-                          E.x, E.z, E.y - 12, E.y + 12),
-                    cyl_y(6.2, E.x, E.z, E.y - 14, E.y + 14),
-                    cyl_y(3.1, R.x, R.z, R.y - 14, R.y + 14)])
-    add("Korbowod_V", rod, (0.85, 0.45, 0.30, 1.0), "BLOKADA")
-
-    add("Listwa", make_bar(), (0.72, 0.72, 0.72, 1.0), "BLOKADA",
-        pos=(Rx + 6.0, 0, 0))
-
-    gx0 = P["blokada"]["prowadnica_x0"]
-    gs = P["blokada"]["prowadnica_split"]
-    add("Prowadnica_A", make_guide(gx0, gs - gx0, pin_x),
-        (0.62, 0.70, 0.78, 1.0), "BLOKADA")
-    add("Prowadnica_B", make_guide(gs, gx0 + P["blokada"]["prowadnica_dl"] - gs, pin_x),
-        (0.62, 0.70, 0.78, 1.0), "BLOKADA")
-
-    add("Bolec", make_pin(pin_x), (0.80, 0.20, 0.20, 1.0), "BLOKADA")
-    add("Sprezyna", make_spring(pin_x), (0.75, 0.75, 0.80, 1.0), "BLOKADA")
+    # ---------- blokada: tarcza na ramieniu B + bolec ----------
+    add("Tarcza", make_dial(), (0.85, 0.45, 0.30, 1.0), "BLOKADA",
+        pos=(Bp.x, 0, Bp.z), rotation=rot)
+    add("Bolec", make_pin(PX, PZ), (0.80, 0.20, 0.20, 1.0), "BLOKADA")
+    add("Sprezyna", make_spring(PX, PZ), (0.75, 0.75, 0.80, 1.0), "BLOKADA")
 
     # ---------- lozyska (2 na kazdy czop, w ramieniu) ----------
     bearing = make_bearing()
@@ -413,7 +342,6 @@ def main():
     for _, pt in joints:
         for yy in yb:
             pos_list.append((pt.x, yy, pt.z))
-    pos_list.append((E.x, E.y, E.z))
     for i, (px, py, pz) in enumerate(pos_list, 1):
         add(f"Lozysko_{i:02d}", bearing, (0.85, 0.85, 0.88, 1.0), "LOZYSKA",
             printable=False, pos=(px, py, pz))
@@ -425,13 +353,6 @@ def main():
         add(f"Sworzen_{tag}", sh, (0.55, 0.55, 0.58, 1.0), "SRUBY",
             printable=False)
 
-    sh = make_bolt(30.0, head_d=18.0)
-    add("OsK_E", place(sh, (E.x, 59.0, E.z)),
-        (0.55, 0.55, 0.58, 1.0), "SRUBY", printable=False)
-    sh = make_bolt(26.0, head_d=11.0, head_h=4.0, shaft_d=6.0)
-    add("OsK_R", place(sh, (R.x, 95.0, R.z)),
-        (0.55, 0.55, 0.58, 1.0), "SRUBY", printable=False)
-
     # ---------- arkusz ----------
     sh = doc.addObject("Spreadsheet::Sheet", "Parametry")
     rows = [("Lozysko", "6801-2RS 12x21x5"),
@@ -441,9 +362,9 @@ def main():
             ("Ramie szer.", P["ramie"]["w"]),
             ("Ramie wys.", P["ramie"]["h"]),
             ("Kat min", P["baza"]["kat_min"]), ("Kat max", P["baza"]["kat_max"]),
-            ("Listwa otwor", P["blokada"]["otwor"]),
-            ("Listwa podzialka", P["blokada"]["podzialka"]),
-            ("Listwa otworow", P["blokada"]["otworow"])]
+            ("Tarcza otwor", P["blokada"]["otwor"]),
+            ("Tarcza R", P["blokada"]["r_holes"]),
+            ("Tarcza otworow", P["blokada"]["liczba"])]
     sh.set("A1", "Parametr")
     sh.set("B1", "Wartosc")
     for i, (k, v) in enumerate(rows, 2):
@@ -462,7 +383,7 @@ def main():
                   f"  {'>>> PONAD 180' if over else 'ok'}")
     print("=" * 72)
     print("czesc poza 180:", bad)
-    print(f"C=({C.x:.1f},{C.z:.1f})  R=({R.x:.1f},{R.z:.1f})  bolec x={pin_x:.1f}")
+    print(f"C=({C.x:.1f},{C.z:.1f})  bolec=({PX:.1f},{PZ:.1f})")
 
     path = os.path.join(OUT, DOCNAME + ".FCStd")
     doc.saveAs(path)

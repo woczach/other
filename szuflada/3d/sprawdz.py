@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kontrola kolizji (wersja centralna)."""
+"""Kontrola kolizji (wersja z tarcza indeksujaca)."""
 import math
 import os
 import sys
@@ -34,17 +34,16 @@ def pose(ang):
     return App.Vector(B.P["baza"]["A"][0], 0, B.P["baza"]["A"][1]) + u * B.P["ramie"]["L"]
 
 
-C46 = pose(B.P["baza"]["kat_montaz"])
+C0 = pose(B.P["baza"]["kat_montaz"])
 A0 = App.Vector(B.P["baza"]["A"][0], 0, B.P["baza"]["A"][1])
 B0 = App.Vector(B.P["baza"]["B"][0], 0, B.P["baza"]["B"][1])
 
 names = [o.Name for o in doc.Objects if o.TypeId == "Part::Feature"
          and not o.Name.startswith(SKIP)]
 
-pairs_ok = {("Dzwignia_V", "Ramie_A"), ("Korbowod_V", "Dzwignia_V"),
-            ("Korbowod_V", "Listwa")}
+pairs_ok = {("Tarcza", "Ramie_B")}
 
-print("=== kolizje, pozycja 46 st. ===")
+print("=== kolizje, pozycja montazowa ===")
 bad = 0
 for i, n in enumerate(names):
     for m in names[i + 1:]:
@@ -56,19 +55,19 @@ for i, n in enumerate(names):
             bad += 1
 print("kolizji:", bad)
 
-print("\n=== ramiona + dzwignia, skrajne polozenia ===")
+print("\n=== ramiona + tarcza, skrajne polozenia ===")
 arm = B.make_arm()
-lev = B.make_lever()
+dial = B.make_dial()
 for ang in (B.P["baza"]["kat_min"], B.P["baza"]["kat_max"]):
     rot = App.Rotation(App.Vector(0, 1, 0), ang)
-    dC = pose(ang) - C46
+    dC = pose(ang) - C0
     stat = {}
     for n in names:
-        if n == "Wspornik":
+        if n in ("Wspornik", "Plyta_deski"):
             s = sh(n).copy()
             s.translate(dC)
             stat[n] = s
-        elif n.startswith(("Rama", "Prowadnica", "Listwa")):
+        elif n.startswith("Rama"):
             stat[n] = sh(n)
     for tag, base in (("A", A0), ("B", B0)):
         s = B.place(arm, (base.x, 0, base.z), rot)
@@ -76,9 +75,9 @@ for ang in (B.P["baza"]["kat_min"], B.P["baza"]["kat_max"]):
             v = vol(s, st)
             if v > 1.0:
                 print(f"  kat {ang}: Ramie_{tag} x {n} {v:9.1f}")
-    s = B.place(lev, (A0.x, 0, A0.z), rot)
+    s = B.place(dial, (B0.x, 0, B0.z), rot)
     for n, st in stat.items():
         v = vol(s, st)
         if v > 1.0:
-            print(f"  kat {ang}: Dzwignia x {n} {v:9.1f}")
+            print(f"  kat {ang}: Tarcza x {n} {v:9.1f}")
 print("\nkoniec")
