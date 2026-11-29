@@ -109,7 +109,7 @@ def make_bearing():
 
 
 def make_arm():
-    """Ramie: pelny profil zaokraglony 120x56 (R14) + tuleja Ø34 na koncach."""
+    """Ramie: pelny profil zaokraglony 120 x h (R9) + tuleja Ø35 na koncach."""
     r = P["ramie"]
     L, W, H, rc = r["L"], r["w"], r["h"], r["rc"]
     hy0, hy1 = r["hub_y"]
@@ -128,9 +128,10 @@ def make_arm():
     # 3 otwory odchudzajace przez Z (widoczne z gory/dolu), stadium 26 x 60
     w2, ry = 26.0 / 2, 60.0 / 2
     for x0 in (22.0, 61.0, 100.0):
-        hole = box(x0 - w2, x0 + w2, -(ry - w2), ry - w2, -29, 29)
-        hole = fuse(hole, [cyl_z(w2, x0, -(ry - w2), -29, 29),
-                           cyl_z(w2, x0, ry - w2, -29, 29)])
+        hz = H / 2 + 2
+        hole = box(x0 - w2, x0 + w2, -(ry - w2), ry - w2, -hz, hz)
+        hole = fuse(hole, [cyl_z(w2, x0, -(ry - w2), -hz, hz),
+                           cyl_z(w2, x0, ry - w2, -hz, hz)])
         arm = sub(arm, hole)
 
     Dp = P["lozysko"]["D"] + P["lozysko"]["luz"]
@@ -209,7 +210,7 @@ def make_board_plate():
 
 
 def make_dial():
-    """Tarcza indeksujaca: pierscien Ø56/Ø80 na tulei + sektor z 8 otworami."""
+    """Tarcza indeksujaca: pierscien Ø35/Ø64 na tulei + sektor z 8 otworami."""
     b = P["blokada"]
     y0, y1 = b["y"]
     r_in, r_out = b["r_in"], b["r_out"]
@@ -238,8 +239,9 @@ def make_dial():
     # 2 wkrety dociskowe M5 (promieniowo, w pierscien)
     for ad in b["wkrety"]:
         a = math.radians(ad)
-        base = V(26.0 * math.cos(a), (y0 + y1) / 2, 26.0 * math.sin(a))
-        d = sub(d, Part.makeCylinder(2.6, 16.0, base,
+        base = V(b["r_wkrety"] * math.cos(a), (y0 + y1) / 2,
+                 b["r_wkrety"] * math.sin(a))
+        d = sub(d, Part.makeCylinder(2.6, 18.0, base,
                                      V(math.cos(a), 0, math.sin(a))))
     return d
 

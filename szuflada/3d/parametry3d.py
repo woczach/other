@@ -12,9 +12,9 @@ P = {
     "ramie": {
         "L": 122.0,          # czop-czop (174+56 musi byc <=180)
         "w": 120.0,          # szerokosc (Y)
-        "h": 56.0,           # wysokosc (Z)
-        "rc": 14.0,          # promien naroznikow
-        "hub_d": 56.0,       # tuleja lozysk = wysokosc belki
+        "h": 35.0,           # wysokosc (Z)
+        "rc": 9.0,           # promien naroznikow
+        "hub_d": 35.0,       # tuleja lozysk = wysokosc belki
         "hub_y": (-80.0, 80.0),
         "otwor": 12.4,
     },
@@ -44,8 +44,8 @@ P = {
 
     # --- blokada: tarcza z otworami na ramieniu B + bolec w ramie ---
     "blokada": {
-        "r_bore": 28.0,          # otwor tarczy (tuleja Ø56)
-        "r_in": 40.0,            # pierscien tarczy
+        "r_bore": 17.5,          # otwor tarczy (tuleja Ø35)
+        "r_in": 32.0,            # pierscien tarczy (14,5 mm szeroki)
         "r_out": 68.0,           # promien zewnetrzny sektora
         "y": (62.0, 76.0),       # grubosc tarczy
         "otwor": 6.0,            # otwory indeksujace
@@ -56,5 +56,6 @@ P = {
         "sektor": (194.0, 248.0),
         "pin_kat": 170.0,        # kierunek bolca od czopa B
         "wkrety": (45.0, 135.0), # wkrety dociskowe M5
+        "r_wkrety": 16.0,        # promien poczatku otworu wkrety
     },
 }

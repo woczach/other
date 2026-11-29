@@ -18,7 +18,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 ## 1. Konstrukcja
 
 - **2 ramiona** (tylne i przednie), oba w osi Y = 0 — jedno ogniwo na ramię.
-- Profil **pełny, zaokrąglony 120 × 56 mm** (R14), tuleja **Ø56** na łożyska
+- Profil **pełny, zaokrąglony 120 × 35 mm** (R9), tuleja **Ø35** na łożyska
   (zlicowana z wysokością belki, więc belka przechodzi gładko w okrągłe końce).
 - W belce **3 otwory odchudzające przez wysokość** (stadium 26 × 60) — 19% mniej
   materiału, widoczne z góry i od dołu.
@@ -53,15 +53,15 @@ przesuwa się pod nieruchomym bolcem w ramie. Blokada jest **bezpośrednia**
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 178 × 160 × 56 | **na płasko najszerszą ścianą** (Y pionowo) | 1014 cm³ |
+| `Ramie_A/B` | 2 | 157 × 160 × 35 | **na płasko najszerszą ścianą** (Y pionowo) | 505 cm³ |
 | `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 341 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
-| `Tarcza` | 1 | 106 × 14 × 103 | płasko | 52 cm³ |
+| `Tarcza` | 1 | 98 × 14 × 95 | płasko | 51 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **2,7 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
-**~0,6–0,8 kg** filamentu. Ramiona to 2/3 masy — drukuj je w pionie tuleją
+Razem ok. **1,7 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+**~0,4–0,5 kg** filamentu. Ramiona to 2/3 masy — drukuj je w pionie tuleją
 do góry (kieszenie łożysk pionowe, otwory odchudzające to pionowe tunele,
 zero podpór).
 
@@ -70,13 +70,16 @@ zero podpór).
 ## 4. Montaż
 
 1. **Rama** do spodu blatu — 6 wkrętów; tylna oś ~250 mm od krawędzi stołu.
-2. **Ramiona** na sworzniach Ø12: sworzeń przez ścianę ramy, łożysko, tuleję
+2. **Łożyska wklej** w kieszenie ramion (Ø21,15) na **Loctite 638 / epoxy** —
+   tuleja ma teraz **Ø35**, więc ścianka za kieszenią to **6,9 mm**; nie wciskaj
+   łożyska na siłę, bo pierścień pęknie.
+3. **Ramiona** na sworzniach Ø12: sworzeń przez ścianę ramy, łożysko, tuleję
    ramienia, drugie łożysko i drugą ścianę.
-3. **Wspornik** na końcach ramion + `Plyta_deski` (2× M6) + Twoja deska (4× M5).
-4. **Tarcza** na tulei ramienia B (od strony +Y): nasuń i dokręć **2 wkręty
+4. **Wspornik** na końcach ramion + `Plyta_deski` (2× M6) + Twoja deska (4× M5).
+5. **Tarcza** na tulei ramienia B (od strony +Y): nasuń i dokręć **2 wkręty
    dociskowe M5** w pierścieniu. Ustaw tak, żeby przy złożeniu bolec trafiał
    w skrajny otwór.
-5. **Bolec** w tulei ramy (sprężyna dociska, uchwyt wyciąga).
+6. **Bolec** w tulei ramy (sprężyna dociska, uchwyt wyciąga).
 
 ### Blokada — obsługa
 
