@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kinematyka, sily, krok — wersja z tarcza indeksujaca."""
+"""Kinematyka, sily, krok — sektor na tylnym ramieniu A."""
 import math
 import os
 import sys
@@ -29,7 +29,7 @@ def pin_force(phi, load):
 
 
 print("=" * 74)
-print("PODNOSNIK — tarcza indeksujaca (8 otworow Ø%.0f na R%.0f)"
+print("PODNOSNIK — sektor na ramieniu A (8 otworow Ø%.0f na R%.0f)"
       % (BLO["otwor"], rh))
 print("=" * 74)
 print(f"L = {L} mm, A = {A}, kat {BAZ['kat_min']}..{BAZ['kat_max']} st.")

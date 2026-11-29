@@ -108,7 +108,32 @@ def make_bearing():
     return fuse(outer, balls + [inner])
 
 
-def make_arm():
+def make_sector():
+    """Sektor indeksujacy (8 x Ø6 na R60) zintegrowany z tylnym ramieniem."""
+    b = P["blokada"]
+    y0, y1 = b["y"]
+    r0 = P["ramie"]["hub_d"] / 2 - 0.5
+    r1 = b["r_out"]
+    a0, a1 = b["sektor"]
+    n = 28
+
+    def ang(t):
+        return math.radians(t)
+
+    pts = [V(r1 * math.cos(ang(a0 + (a1 - a0) * i / n)), y0,
+             r1 * math.sin(ang(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    pts += [V(r0 * math.cos(ang(a1 - (a1 - a0) * i / n)), y0,
+              r0 * math.sin(ang(a1 - (a1 - a0) * i / n))) for i in range(n + 1)]
+    sec = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
+    for i in range(b["liczba"]):
+        a = ang(b["kat_start"] + i * b["kat_step"])
+        sec = sub(sec, cyl_y(b["otwor"] / 2 + 0.1,
+                             b["r_holes"] * math.cos(a),
+                             b["r_holes"] * math.sin(a), y0 - 1, y1 + 1))
+    return sec
+
+
+def make_arm(sector=False):
     """Ramie: pelny profil zaokraglony 120 x h (R9) + tuleja Ø35 na koncach."""
     r = P["ramie"]
     L, W, H, rc = r["L"], r["w"], r["h"], r["rc"]
@@ -142,6 +167,8 @@ def make_arm():
             cyl_y(Dp / 2, x, 0, hy1 - hp, hy1),
             cyl_y(r["otwor"] / 2, x, 0, hy0 - 1, hy1 + 1),
         ])
+    if sector:
+        arm = fuse(arm, make_sector())
     return arm
 
 
@@ -209,43 +236,6 @@ def make_board_plate():
     return b
 
 
-def make_dial():
-    """Tarcza indeksujaca: pierscien Ø35/Ø64 na tulei + sektor z 8 otworami."""
-    b = P["blokada"]
-    y0, y1 = b["y"]
-    r_in, r_out = b["r_in"], b["r_out"]
-    a0, a1 = b["sektor"]
-    rh = b["r_holes"]
-
-    d = sub(cyl_y(r_in, 0, 0, y0, y1),
-            cyl_y(b["r_bore"], 0, 0, y0 - 1, y1 + 1))
-
-    n = 28
-    pts = []
-    for i in range(n + 1):
-        a = math.radians(a0 + (a1 - a0) * i / n)
-        pts.append(V(r_out * math.cos(a), y0, r_out * math.sin(a)))
-    for i in range(n + 1):
-        a = math.radians(a1 - (a1 - a0) * i / n)
-        pts.append(V(r_in * math.cos(a), y0, r_in * math.sin(a)))
-    sect = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
-    d = fuse(d, sect)
-
-    for i in range(b["liczba"]):
-        a = math.radians(b["kat_start"] + i * b["kat_step"])
-        d = sub(d, cyl_y(b["otwor"] / 2 + 0.1, rh * math.cos(a), rh * math.sin(a),
-                         y0 - 1, y1 + 1))
-
-    # 2 wkrety dociskowe M5 (promieniowo, w pierscien)
-    for ad in b["wkrety"]:
-        a = math.radians(ad)
-        base = V(b["r_wkrety"] * math.cos(a), (y0 + y1) / 2,
-                 b["r_wkrety"] * math.sin(a))
-        d = sub(d, Part.makeCylinder(2.6, 18.0, base,
-                                     V(math.cos(a), 0, math.sin(a))))
-    return d
-
-
 def make_pin(px, pz):
     return fuse(cyl_y(3.0, px, pz, 62.0, 97.0),
                 cyl_y(8.0, px, pz, 97.0, 104.0))
@@ -308,8 +298,8 @@ def main():
     # ---------- geometria blokady ----------
     rh = P["blokada"]["r_holes"]
     pa = math.radians(P["blokada"]["pin_kat"])
-    PX = Bp.x + rh * math.cos(pa)
-    PZ = Bp.z + rh * math.sin(pa)
+    PX = A.x + rh * math.cos(pa)
+    PZ = A.z + rh * math.sin(pa)
 
     # ---------- rama ----------
     frame = make_frame()
@@ -318,10 +308,10 @@ def main():
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
     # ---------- ramiona ----------
-    arm = make_arm()
-    for tag, base in (("A", A), ("B", Bp)):
-        add(f"Ramie_{tag}", arm, (0.75, 0.62, 0.38, 1.0), "RAMIONA",
-            pos=(base.x, 0, base.z), rotation=rot)
+    add("Ramie_A", make_arm(sector=True), (0.75, 0.62, 0.38, 1.0), "RAMIONA",
+        pos=(A.x, 0, A.z), rotation=rot)
+    add("Ramie_B", make_arm(), (0.75, 0.62, 0.38, 1.0), "RAMIONA",
+        pos=(Bp.x, 0, Bp.z), rotation=rot)
 
     # ---------- platforma ----------
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
@@ -329,9 +319,7 @@ def main():
     add("Plyta_deski", make_board_plate(), (0.70, 0.78, 0.85, 1.0),
         "PLATFORMA", pos=(C.x, 0, C.z))
 
-    # ---------- blokada: tarcza na ramieniu B + bolec ----------
-    add("Tarcza", make_dial(), (0.85, 0.45, 0.30, 1.0), "BLOKADA",
-        pos=(Bp.x, 0, Bp.z), rotation=rot)
+    # ---------- blokada: bolec w ramie przy czopie A ----------
     add("Bolec", make_pin(PX, PZ), (0.80, 0.20, 0.20, 1.0), "BLOKADA")
     add("Sprezyna", make_spring(PX, PZ), (0.75, 0.75, 0.80, 1.0), "BLOKADA")
 
@@ -364,9 +352,9 @@ def main():
             ("Ramie szer.", P["ramie"]["w"]),
             ("Ramie wys.", P["ramie"]["h"]),
             ("Kat min", P["baza"]["kat_min"]), ("Kat max", P["baza"]["kat_max"]),
-            ("Tarcza otwor", P["blokada"]["otwor"]),
-            ("Tarcza R", P["blokada"]["r_holes"]),
-            ("Tarcza otworow", P["blokada"]["liczba"])]
+            ("Sektor otwor", P["blokada"]["otwor"]),
+            ("Sektor R", P["blokada"]["r_holes"]),
+            ("Sektor otworow", P["blokada"]["liczba"])]
     sh.set("A1", "Parametr")
     sh.set("B1", "Wartosc")
     for i, (k, v) in enumerate(rows, 2):

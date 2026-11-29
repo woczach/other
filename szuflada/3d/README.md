@@ -1,4 +1,4 @@
-# Podnoszona podstawa klawiatury — wersja centralna z tarczą indeksującą
+# Podnoszona podstawa klawiatury — wersja centralna z sektorem na ramieniu
 
 Model FreeCAD 1.1 pod druk na **Bambu A1 mini (180 × 180 × 180)**.
 Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
@@ -12,7 +12,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
   podglad.py, kinematyka.png   podglądy
-  ramie_wymiary.png            rysunek ramienia (widoki + przekrój)
+  ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
   eksport/                     STEP złożenia + STEP/STL części
 ```
 
@@ -23,17 +23,19 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   (zlicowana z wysokością belki, więc belka przechodzi gładko w okrągłe końce).
 - W belce **3 otwory odchudzające przez wysokość** (stadium 26 × 60) — 19% mniej
   materiału, widoczne z góry i od dołu.
-- **Blokada: tarcza indeksująca na ramieniu B** + bolec w ramie.
-  Tarcza ma 8 otworów Ø6 na R60; bolec Ø6 wchodzi w nie z boku.
-  **Bez dźwigni, korbowodu i listwy** — mniej części, blokada bezpośrednia.
+- **Blokada: sektor indeksujący zintegrowany z tylnym ramieniem A** + bolec
+  w ramie. Sektor ma 8 otworów Ø6 na R60 (wypalone w ramieniu), bolec Ø6
+  wchodzi w nie z boku. **Bez tarczy, bez wkrętów dociskowych, bez poślizgu.**
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
-### Dlaczego tarcza, a nie listwa
+### Dlaczego sektor w ramieniu, a nie tarcza na tulei
 
-Poprzednia wersja miała dźwignię + korbowód + listwę. Tarcza na ramieniu robi
-to samo prościej: ramię obraca się wokół czopa, a rząd otworów na łuku (R60)
-przesuwa się pod nieruchomym bolcem w ramie. Blokada jest **bezpośrednia**
-(bolec → tarcza → ramię), więc nie ma luzów ani wodzika.
+Tarcza była osobną częścią zaciskaną na tulei — połączenie cierne, które przy
+poluzowaniu mogło się obrócić. Sektor jest teraz **częścią ramienia A**:
+obraca się z nim siłą rzeczy, nie ma czego dokręcać i nie ma poślizgu.
+Dodatkowo, ponieważ sektor wskazuje **do przodu** (a nie do tyłu jak tarcza),
+mieści się w obrysie ramienia (157 mm), więc całość drukuje się jako **jedna
+część** — na A1 mini tarcza w tej samej pozycji wymagałaby 205 mm.
 
 ## 2. Geometria
 
@@ -49,24 +51,27 @@ przesuwa się pod nieruchomym bolcem w ramie. Blokada jest **bezpośrednia**
 | krok | **12,7 mm (góra) … 3,2 mm (dół)**, średnio 9,1 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
 | bolec Ø6 | ścinanie 4,8 MPa |
+| bolec (punkt) | A + R60 pod kątem **−2°** = (60, −72) |
 
 ## 3. Części do druku
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A/B` | 2 | 157 × 160 × 35 | **na płasko najszerszą ścianą** (Y pionowo) | 505 cm³ |
-| `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 341 cm³ |
+| `Ramie_A` | 1 | 157 × 160 × 83 | **na płasko**, sektorem do góry | 530 cm³ |
+| `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
+| `Rama` | 1 | 165 × 176 × 87 | na płasko ścianą | 340 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
-| `Tarcza` | 1 | 98 × 14 × 95 | płasko | 51 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,7 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
-**~0,4–0,5 kg** filamentu. Ramiona to 2/3 masy — drukuj je w pionie tuleją
-do góry (kieszenie łożysk pionowe, otwory odchudzające to pionowe tunele,
-zero podpór).
+Razem ok. **1,66 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+**~0,4–0,5 kg** filamentu.
 
-**Tarcza:** drukuj płasko. Otwory Ø6 są przelotowe przez 14 mm — czyste.
+**Ramie_A** — **na płasko** (35 mm w pionie), sektorem do góry: sektor jest
+wtedy pionową płetwą, więc **bez podpór**. Kieszenie łożysk są poziome —
+mostek ok. 6 mm, u góry może lekko osiąść; klej to kryje.
+**Ramie_B** — może iść tuleją do góry (kieszenie pionowe, zero podpór).
+Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 
 ## 4. Montaż
 
@@ -77,14 +82,12 @@ zero podpór).
 3. **Ramiona** na sworzniach Ø12: sworzeń przez ścianę ramy, łożysko, tuleję
    ramienia, drugie łożysko i drugą ścianę.
 4. **Wspornik** na końcach ramion + `Plyta_deski` (2× M6) + Twoja deska (4× M5).
-5. **Tarcza** na tulei ramienia B (od strony +Y): nasuń i dokręć **2 wkręty
-   dociskowe M5** w pierścieniu. Ustaw tak, żeby przy złożeniu bolec trafiał
-   w skrajny otwór.
-6. **Bolec** w tulei ramy (sprężyna dociska, uchwyt wyciąga).
+5. **Bolec** w tulei ramy przy czopie A (sprężyna dociska, uchwyt wyciąga).
+   Sektor jest już częścią ramienia — nie ma nic do dokręcania ani ustawiania.
 
 ### Blokada — obsługa
 
-- Podnosisz deskę ręką → tarcza obraca się razem z ramieniem.
+- Podnosisz deskę ręką → sektor obraca się razem z ramieniem A.
 - Puszczasz bolec — sprężyna wsuwa go w najbliższy otwór → **zablokowane**.
 - Opuszczasz: ciągniesz bolec na zewnątrz (~15 mm), ustawiasz, puszczasz.
 
@@ -100,9 +103,10 @@ python3 sprawdz.py
 
 ## 6. Sprawdzone
 
-- **0 kolizji** w pozycji montażowej i przy 26° / 74° (ramiona i tarcza).
-- Wszystkie części ≤ 180 mm.
-- `podglad.png` — render; `kinematyka.png` — tarcza i bolec w 3 położeniach.
+- **0 kolizji** w pozycji montażowej i przy 26° / 74° (ramiona i sektor).
+- Bolec trafia w otwór przy **26° (1. otwór), 46,6° (4.) i 74° (8.)** — 0 mm³.
+- Wszystkie części ≤ 180 mm (największa: `Ramie_A` 157 × 160 × 83).
+- `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 
 ## 7. BOM
 
@@ -110,7 +114,6 @@ python3 sprawdz.py
 |---|---|
 | Łożysko 6801-2RS | 8 (+2 zapas) |
 | Sworzeń Ø12 × 176 + nakrętki | 4 |
-| Wkręt dociskowy M5 (tarcza) | 2 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Śruba M6×20 (płyta ↔ wspornik) | 2 |
 | Śruba M5 (deska ↔ płyta) | 4 |

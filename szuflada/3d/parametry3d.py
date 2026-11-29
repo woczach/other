@@ -42,20 +42,17 @@ P = {
         "sruba_deska": 5.5,
     },
 
-    # --- blokada: tarcza z otworami na ramieniu B + bolec w ramie ---
+    # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
-        "r_bore": 17.5,          # otwor tarczy (tuleja Ø35)
-        "r_in": 32.0,            # pierscien tarczy (14,5 mm szeroki)
         "r_out": 68.0,           # promien zewnetrzny sektora
-        "y": (62.0, 76.0),       # grubosc tarczy
+        "y": (62.0, 76.0),       # grubosc sektora
         "otwor": 6.0,            # otwory indeksujace
         "r_holes": 60.0,
         "liczba": 8,
-        "kat_start": 196.0,      # lokalny kat pierwszego otworu (dla 26 st.)
+        "kat_start": 24.0,       # lokalny kat 1. otworu (dla 26 st.)
         "kat_step": 6.857,
-        "sektor": (194.0, 248.0),
-        "pin_kat": 170.0,        # kierunek bolca od czopa B
-        "wkrety": (45.0, 135.0), # wkrety dociskowe M5
-        "r_wkrety": 16.0,        # promien poczatku otworu wkrety
+        "sektor": (21.0, 75.0),  # zakres kata plyty
+        "pin_kat": -2.0,         # kierunek bolca od czopa A
+        "pin_baza": "A",
     },
 }
