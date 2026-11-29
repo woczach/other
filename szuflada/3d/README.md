@@ -12,6 +12,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
   podglad.py, kinematyka.png   podglądy
+  ramie_wymiary.png            rysunek ramienia (widoki + przekrój)
   eksport/                     STEP złożenia + STEP/STL części
 ```
 
