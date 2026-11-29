@@ -22,7 +22,7 @@ P = {
     # --- baza ---
     "baza": {
         "A": (0.0, -70.0), "B": (135.0, -70.0),
-        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 46.57,
+        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 50.0,
         "x": (-15.0, 150.0),
         "y": (-88.0, 88.0),
         "z": (-87.0, 0.0),
@@ -48,11 +48,11 @@ P = {
         "y": (62.0, 76.0),       # grubosc sektora
         "otwor": 6.0,            # otwory indeksujace
         "r_holes": 60.0,
-        "liczba": 8,
-        "kat_start": 24.0,       # lokalny kat 1. otworu (dla 26 st.)
-        "kat_step": 6.857,
-        "sektor": (21.0, 75.0),  # zakres kata plyty
-        "pin_kat": -2.0,         # kierunek bolca od czopa A
+        "liczba": 7,
+        "kat_start": -24.0,      # 7 otworow co 8 st., srodkowy na osi ramienia
+        "kat_step": 8.0,
+        "sektor": (-27.0, 27.0), # plyta symetryczna wzgledem osi ramienia
+        "pin_kat": -50.0,        # kierunek bolca od czopa A
         "pin_baza": "A",
     },
 }

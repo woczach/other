@@ -303,6 +303,8 @@ def main():
 
     # ---------- rama ----------
     frame = make_frame()
+    # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
+    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 10.0, -87.0))
     frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
     frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 90.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")

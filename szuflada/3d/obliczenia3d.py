@@ -29,8 +29,8 @@ def pin_force(phi, load):
 
 
 print("=" * 74)
-print("PODNOSNIK — sektor na ramieniu A (8 otworow Ø%.0f na R%.0f)"
-      % (BLO["otwor"], rh))
+print("PODNOSNIK — sektor na ramieniu A (%.0f otworow Ø%.0f na R%.0f)"
+      % (BLO["liczba"], BLO["otwor"], rh))
 print("=" * 74)
 print(f"L = {L} mm, A = {A}, kat {BAZ['kat_min']}..{BAZ['kat_max']} st.")
 print(f"otwor co {BLO['kat_step']} st. = {rh * DEG:.1f} mm luku")
