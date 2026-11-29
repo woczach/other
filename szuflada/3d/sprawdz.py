@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kontrola kolizji (sektor zintegrowany z tylnym ramieniem A)."""
+"""Kontrola kolizji: ramiona + sektor vs rama/platforma, w calym zakresie."""
 import math
 import os
 import sys
@@ -12,6 +12,8 @@ import buduj as B
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 doc = App.openDocument(os.path.join(HERE, B.DOCNAME + ".FCStd"))
+P = B.P
+KMIN, KMAX = P["baza"]["kat_min"], P["baza"]["kat_max"]
 
 
 def sh(n):
@@ -30,13 +32,13 @@ SKIP = ("Lozysko", "Os", "Sworzen", "Bolec", "Sprezyna")
 
 def pose(ang):
     ph = math.radians(ang)
-    u = App.Vector(math.cos(ph), 0, -math.sin(ph))
-    return App.Vector(B.P["baza"]["A"][0], 0, B.P["baza"]["A"][1]) + u * B.P["ramie"]["L"]
+    return App.Vector(P["baza"]["A"][0] + P["ramie"]["L"] * math.cos(ph), 0,
+                      P["baza"]["A"][1] - P["ramie"]["L"] * math.sin(ph))
 
 
-C0 = pose(B.P["baza"]["kat_montaz"])
-A0 = App.Vector(B.P["baza"]["A"][0], 0, B.P["baza"]["A"][1])
-B0 = App.Vector(B.P["baza"]["B"][0], 0, B.P["baza"]["B"][1])
+C0 = pose(P["baza"]["kat_montaz"])
+A0 = App.Vector(P["baza"]["A"][0], 0, P["baza"]["A"][1])
+B0 = App.Vector(P["baza"]["B"][0], 0, P["baza"]["B"][1])
 
 names = [o.Name for o in doc.Objects if o.TypeId == "Part::Feature"
          and not o.Name.startswith(SKIP)]
@@ -55,13 +57,23 @@ print("\n=== bolec w otworze (pozycja montazowa) ===")
 v = vol(sh("Bolec"), sh("Ramie_A"))
 print(f"  Bolec x Ramie_A: {v:.2f} mm3  {'OK' if v < 0.5 else 'KOLIZJA'}")
 
-print("\n=== ramiona + sektor, skrajne polozenia ===")
-arm_s = B.make_arm(sector=True)
-arm_p = B.make_arm()
+print("\n=== wspornik + plyta vs rama, 26..90 st. ===")
+rama = sh("Rama")
+bkt, plt = B.make_bracket(), B.make_board_plate()
+for ang in range(int(KMIN), int(KMAX) + 1, 8):
+    p = pose(ang)
+    vb = vol(B.place(bkt, (p.x, 0, p.z)), rama)
+    vp = vol(B.place(plt, (p.x, 0, p.z)), rama)
+    if vb > 1.0 or vp > 1.0:
+        print(f"  kat {ang}: wspornik {vb:.1f}, plyta {vp:.1f}")
+
+print("\n=== ramiona + sektor vs reszta, wybrane polozenia ===")
+arm_s, arm_p = B.make_arm(sector=True), B.make_arm()
 pin = sh("Bolec")
-for ang in (B.P["baza"]["kat_min"], B.P["baza"]["kat_max"]):
+for ang in (KMIN, 34, 50, 58, 74, 90):
     rot = App.Rotation(App.Vector(0, 1, 0), ang)
-    dC = pose(ang) - C0
+    p = pose(ang)
+    dC = p - C0
     stat = {}
     for n in names:
         if n in ("Wspornik", "Plyta_deski"):

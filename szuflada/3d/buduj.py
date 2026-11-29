@@ -198,28 +198,35 @@ def make_frame():
 
 
 def make_bracket():
-    """Wspornik platformy: dwie sciany + plyta z 4 otworami pod deske."""
+    """Wspornik platformy: dwie sciany (tyl skoszony pod rame) + plyta."""
     p = P["platforma"]
     x0, x1 = p["x"]
     z0, z1 = p["z"]
     yl0, yl1 = -88.0, -80.0
     yr0, yr1 = 80.0, 88.0
-    pz0, pz1 = p["plyta_z"]
 
-    b = fuse(box(x0, x1, yl0, yl1, z0, z1), [
-        box(x0, x1, yr0, yr1, z0, z1),
-    ])
-    b = sub(b, [box(x0 + 35, 95, yl0 - 1, yl1 + 1, -22, 42),
-                box(x0 + 35, 95, yr0 - 1, yr1 + 1, -22, 42),
-                box(145, 172, yl0 - 1, yl1 + 1, -22, 42),
-                box(145, 172, yr0 - 1, yr1 + 1, -22, 42)])
+    # gorna krawedz sciany od tylu musi zostac ponizej ramy przy 26 st.
+    b = P["baza"]
+    kmin = math.radians(b["kat_min"])
+    zs = b["z"][0] - (b["A"][1] - P["ramie"]["L"] * math.sin(kmin))
+    xt, xs = 60.0, 95.0
+
+    prof = [V(x0, yl0, z0), V(x1, yl0, z0), V(x1, yl0, z1), V(xs, yl0, z1),
+            V(xt, yl0, zs), V(x0, yl0, zs)]
+    wl = Part.Face(Part.makePolygon(prof + [prof[0]])).extrude(V(0, yl1 - yl0, 0))
+    wr = wl.copy()
+    wr.translate(V(0, yr0 - yl0, 0))
+    bkt = fuse(wl, [wr])
+
+    for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
+        bkt = sub(bkt, box(75, 140, yy0 - 1, yy1 + 1, -22, 42))
+
     for px in (0.0, p["dx"]):
-        b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
-                    cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
-    # otwory na sruby mocujace plyte deski (wzdluz X, na koncu)
+        bkt = sub(bkt, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
+                        cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
     for sy in (-84.0, 84.0):
-        b = sub(b, cyl_x(3.25, sy, 67.0, x1 - 12, x1 + 2))
-    return b
+        bkt = sub(bkt, cyl_x(3.25, sy, 67.0, x1 - 12, x1 + 2))
+    return bkt
 
 
 def make_board_plate():

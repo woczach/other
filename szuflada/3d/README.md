@@ -24,7 +24,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 - W belce **3 otwory odchudzające przez wysokość** (stadium 26 × 60) — 19% mniej
   materiału, widoczne z góry i od dołu.
 - **Blokada: sektor indeksujący zintegrowany z tylnym ramieniem A** + bolec
-  w ramie. Sektor ma **7 otworów Ø6 na R60** (wypalone w ramieniu), bolec Ø6
+  w ramie. Sektor ma **9 otworów Ø6 na R60** (wypalone w ramieniu), bolec Ø6
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
@@ -38,7 +38,7 @@ obraca się z nim siłą rzeczy, nie ma czego dokręcać i nie ma poślizgu.
 Dodatkowo sektor jest symetryczny względem osi ramienia, więc mieści się
 w obrysie części (157 mm) i drukuje się jako **jedna część** — na A1 mini
 tarcza w tej samej pozycji wymagałaby 205 mm. Bolec siedzi w **wykuszu ramy**
-poniżej dolnej krawędzi ściany (29 mm) — to jedyne miejsce, z którego da się
+poniżej dolnej krawędzi ściany (34 mm) — to jedyne miejsce, z którego da się
 dojść do otworu w ramieniu.
 
 ## 2. Geometria
@@ -47,25 +47,25 @@ dojść do otworu w ramieniu.
 |---|---|
 | A / B | (0, −70) / (135, −70) |
 | L | 122 mm |
-| kąt | 26° … 74° |
-| skok pionowy | **64 mm** |
-| wysuw | **76 mm** |
-| blat (z deską 18 mm) | **35 → 99 mm pod spodem blatu** |
-| pozycje | **7** (co 8°) |
-| krok | **14,7 mm (góra) … 3,5 mm (dół)**, średnio 10,6 |
+| kąt | **26° … 90°** (ramię pionowo na dole) |
+| skok pionowy | **68,5 mm** |
+| wysuw (przód–tył) | **109,7 mm** |
+| blat (z deską 18 mm) | **35 → 104 mm pod spodem blatu** |
+| pozycje | **9** (co 8°) |
+| krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
 | bolec Ø6 | ścinanie 4,8 MPa |
-| bolec (punkt) | A + R60 pod kątem **−50°** = (38,6; −116) |
-| sektor (lokalnie) | **−27° … +27°** (symetryczny do osi ramienia) |
+| bolec (punkt) | A + R60 pod kątem **−58°** = (31,8; −120,9) |
+| sektor (lokalnie) | **−35° … +35°** (symetryczny do osi ramienia) |
 
 ## 3. Części do druku
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A` | 1 | 157 × 160 × 62 | **na płasko** (sektor ±31° wokół osi) | 531 cm³ |
+| `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 165 × 176 × 126 | na płasko ścianą | 348 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 211 cm³ |
+| `Rama` | 1 | 165 × 176 × 131 | na płasko ścianą | 350 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 193 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
@@ -73,9 +73,9 @@ Razem ok. **1,67 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
-**13 mm pod belkę**: pod belką potrzeba ~13 mm podpór (albo druk tuleją do góry
-z podporami pod sektorem). Kieszenie łożysk są poziome — mostek ok. 6 mm;
-klej to kryje.
+**21 mm pod belkę**: sektor jest szerszy (±35°), więc schodzi niżej — pod belką
+potrzeba ~21 mm podpór (albo druk tuleją do góry z podporami pod sektorem).
+Kieszenie łożysk są poziome — mostek ok. 6 mm; klej to kryje.
 **Ramie_B** — tuleją do góry (kieszenie pionowe, zero podpór), jak dotąd.
 Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 
@@ -111,10 +111,12 @@ python3 sprawdz.py
 
 ## 6. Sprawdzone
 
-- **0 kolizji** w pozycji montażowej i przy 26° / 74° (ramiona i sektor).
+- **0 kolizji** w pozycji montażowej i w całym zakresie **26…90°** — łącznie
+  wspornik/płyta vs rama (tył ścian wspornika jest ścięty właśnie po to).
+- Bolec trafia w otwór na **wszystkich 9 pozycjach** (0 mm³).
 - Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
   i 74° (7.)** — 0 mm³.
-- Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 126).
+- Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 131).
 - `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 
 ## 7. BOM

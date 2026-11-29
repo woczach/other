@@ -22,7 +22,7 @@ P = {
     # --- baza ---
     "baza": {
         "A": (0.0, -70.0), "B": (135.0, -70.0),
-        "kat_min": 26.0, "kat_max": 74.0, "kat_montaz": 50.0,
+        "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-15.0, 150.0),
         "y": (-88.0, 88.0),
         "z": (-87.0, 0.0),
@@ -45,14 +45,14 @@ P = {
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
         "r_out": 68.0,           # promien zewnetrzny sektora
-        "y": (62.0, 76.0),       # grubosc sektora
+        "y": (58.0, 76.0),       # sektor zrosniety z bokiem belki
         "otwor": 6.0,            # otwory indeksujace
         "r_holes": 60.0,
-        "liczba": 7,
-        "kat_start": -24.0,      # 7 otworow co 8 st., srodkowy na osi ramienia
+        "liczba": 9,
+        "kat_start": -32.0,      # 9 otworow co 8 st., srodkowy na osi ramienia
         "kat_step": 8.0,
-        "sektor": (-27.0, 27.0), # plyta symetryczna wzgledem osi ramienia
-        "pin_kat": -50.0,        # kierunek bolca od czopa A
+        "sektor": (-35.0, 35.0), # plyta symetryczna wzgledem osi ramienia
+        "pin_kat": -58.0,        # kierunek bolca od czopa A
         "pin_baza": "A",
     },
 }
