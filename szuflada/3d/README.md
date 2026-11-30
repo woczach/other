@@ -49,8 +49,9 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
 - **Zabezpieczenie wałków:** wałek to **zwykły pręt Ø12** przycięty **na równo
   ze ścianami (180 mm)**, bez łba i bez nakrętki. Na zewnętrznej stronie każdej
   ściany jest **jedna wielka płytka 180 × 43 × 4**, która zamyka **oba wałki**
-  danej bramy. Śruby **2 × M3 na każdy czop**, **10 mm od powierzchni wałka**
-  (16 mm od osi) → **4 płytki** (2 rama + 2 wspornik), **16 gniazd M3**.
+  danej bramy. **2 śruby M3 na płytkę** — po jednej na czop, od wewnętrznej
+  strony, **10 mm od powierzchni wałka** (16 mm od osi) → **4 płytki**
+  (2 rama + 2 wspornik), **8 gniazd M3**.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -175,7 +176,7 @@ python3 sprawdz.py
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Insert M4 do druku (wspornik ↔ deska) | 8 |
 | Śruba M4 (deska ↔ insert) | 8 |
-| Insert M3 do druku (płytki zabezpieczające) | 16 |
-| Wkręt M3 × 16 (płytka → insert) | 16 |
+| Insert M3 do druku (płytki zabezpieczające) | 8 |
+| Wkręt M3 × 16 (płytka → insert) | 8 |
 | Insert M4 do druku (rama → blat) | 6 |
 | Śruba M4 (blat → insert) | 6 |

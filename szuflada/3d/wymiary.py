@@ -280,7 +280,7 @@ ROWS = [
     ("K", "ZABEZPIECZENIA WAŁKA", ""),
     ("K1", "płytka ramy (2 szt.)", "180 × 43 × 4"),
     ("K2", "płytka wspornika (2 szt.)", "180 × 43 × 4"),
-    ("K3", "2 × M3 na czop", "16 od osi (10 od wałka)"),
+    ("K3", "2 × M3 na płytkę", "po 1 na czop, 16 od osi"),
     ("K4", "gniazdo M3 (od zewnątrz)", "Ø4,2 × 5,7"),
     ("H", "RAMA", ""),
     ("R1", "szerokość", "180"),

@@ -191,9 +191,9 @@ def make_keeper(z0, z1, pz):
     bb, k = P["baza"], P["baza"]["keeper"]
     x0, x1 = bb["x"]
     pl = box(x0, x1, 0, k["t"], z0, z1)
-    for px in (bb["A"][0], bb["B"][0]):
-        for sx in (-k["x"], k["x"]):
-            pl = sub(pl, cyl_y(k["d3"] / 2, px + sx, pz, -1, k["t"] + 1))
+    # po jednej srubie na czop, od wewnetrznej strony (ku srodkowi plytki)
+    for px, sgn in ((bb["A"][0], 1.0), (bb["B"][0], -1.0)):
+        pl = sub(pl, cyl_y(k["d3"] / 2, px + sgn * k["x"], pz, -1, k["t"] + 1))
     return pl
 
 
@@ -230,9 +230,9 @@ def make_frame():
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
         k = b["keeper"]
-        for sx in (-k["x"], k["x"]):
-            f = sub(f, [cyl_y(k["d"] / 2, px + sx, pz, yl0 - 1, yl0 + k["gleb"]),
-                        cyl_y(k["d"] / 2, px + sx, pz, yr1 - k["gleb"], yr1 + 1)])
+        sgn = 1.0 if px == b["A"][0] else -1.0
+        f = sub(f, [cyl_y(k["d"] / 2, px + sgn * k["x"], pz, yl0 - 1, yl0 + k["gleb"]),
+                    cyl_y(k["d"] / 2, px + sgn * k["x"], pz, yr1 - k["gleb"], yr1 + 1)])
         # czopy dystansowe: tylko pierscien wewnetrzny lozyska
         f = fuse(f, [ring_boss(px, pz, yl1, HYE),
                      ring_boss(px, pz, -HYE, yr0)])
@@ -264,9 +264,9 @@ def make_bracket():
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
         k = P["baza"]["keeper"]
-        for sx in (-k["x"], k["x"]):
-            b = sub(b, [cyl_y(k["d"] / 2, px + sx, 0, yl0 - 1, yl0 + k["gleb"]),
-                        cyl_y(k["d"] / 2, px + sx, 0, yr1 - k["gleb"], yr1 + 1)])
+        sgn = 1.0 if px == 0.0 else -1.0
+        b = sub(b, [cyl_y(k["d"] / 2, px + sgn * k["x"], 0, yl0 - 1, yl0 + k["gleb"]),
+                    cyl_y(k["d"] / 2, px + sgn * k["x"], 0, yr1 - k["gleb"], yr1 + 1)])
         b = fuse(b, [ring_boss(px, 0, yl1, HYE),
                      ring_boss(px, 0, -HYE, yr0)])
 
