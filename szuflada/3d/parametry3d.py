@@ -49,8 +49,8 @@ P = {
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
         "sruba_x": (10.0, 55.0, 100.0, 140.0),  # M4 w listwie
-        "listwa_z": (-10.5, -5.7),              # listwa montazowa
-        "listwa_y": (63.0, 80.0),
+        "listwa_z": (-12.5, -5.7),              # listwa montazowa
+        "listwa_y": (63.0, 82.0),
         "pin_y": 84.0,
     },
 

@@ -203,11 +203,11 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
-    # plyta gorna (10 mm) miedzy listwami + listwy na calej dlugosci
-    top = box(x0, x1, -68.0, 68.0, -23.5, -13.5)
+    # plyta gorna (11 mm) na calej szerokosci + listwy montazowe
+    top = box(x0, x1, y0, y1, -23.0, -12.0)
     for px, pz in (b["A"], b["B"]):
-        top = sub(top, cyl_y(35.0, px, pz, -69.0, 69.0))
-    top = sub(top, box(40.0, 85.0, 55.0, 70.0, -23.5, -17.0))  # relief sektora
+        top = sub(top, cyl_y(35.0, px, pz, y0 - 1, y1 + 1))
+    top = sub(top, box(40.0, 85.0, 55.0, y1 + 1, -23.0, -17.0))  # relief sektora
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
         top,
@@ -220,6 +220,7 @@ def make_frame():
         yh = ly0 + 11.4 if yy0 > 0 else -(ly0 + 11.4)
         for x in s["sruba_x"]:
             rail = sub(rail, cyl_z(2.25, x, yh, lz0 - 1, lz1 + 1))
+            f = sub(f, cyl_z(2.25, x, yh, -23.5, -11.0))
         f = fuse(f, rail)
 
     for px, pz in (b["A"], b["B"]):
@@ -330,7 +331,7 @@ def main():
     # ---------- rama ----------
     frame = make_frame()
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
-    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 10.0, P["baza"]["z"][0]))
+    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 5.0, -40.0))
     frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
     frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 90.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
