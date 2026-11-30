@@ -112,7 +112,7 @@ po bokach ramy na y = ±84:
   **nitonakrętki M4** wciśniętej w dolną ściankę prowadnicy
   (przewiercić Ø6 w ściance, **nie w bieżni kul**),
 - **prowadnice do blatu:** płyta `Plyta_slizgu` 165 × 70 × 6 — 4 piny Ø4
-  wchodzą w istniejące otwory ścianki, a 4 wkręty 4×16 na krawędziach
+  wchodzą w wywiercone otwory Ø4,5 w ściance, a 4 wkręty 4×16 na krawędziach
   (poza obrysem prowadnicy) trzymają płytę do blatu,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
