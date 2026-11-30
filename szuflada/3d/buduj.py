@@ -244,10 +244,15 @@ def make_bracket():
     for sx in (cx - r, cx + r):
         for sy in (-r, r):
             b = sub(b, cyl_z(p["sruba_deska"] / 2, sx, sy, pz0 - 1, pz1 + 1))
+            # stozek na leb z obu stron - wkrecanie z tej strony, z ktorej trzeba
             b = sub(b, Part.makeCone(p["podfrez"] / 2 + 0.1,
                                      p["sruba_deska"] / 2,
                                      p["podfrez_h"] + 0.1,
                                      V(sx, sy, pz0 - 0.1)))
+            b = sub(b, Part.makeCone(p["sruba_deska"] / 2,
+                                     p["podfrez"] / 2 + 0.1,
+                                     p["podfrez_h"] + 0.1,
+                                     V(sx, sy, pz1 - p["podfrez_h"])))
     return b
 
 
