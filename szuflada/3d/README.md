@@ -42,7 +42,7 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   Dzięki temu ramię nie jeździ wzdłuż czopa, a obraca się bez tarcia o ściany.
 - **Dolna brama (Wspornik) = lustro ramy:** dwie ściany **10 mm** + **jedna
   płyta 11,3 mm na dole**, 180 × 180, bez trapezu. Czopy 19,8 mm pod górną
-  krawędzią ścian, 36,5 mm nad płytą. **4 × M5** w kwadracie **140 × 140**
+  krawędzią ścian, 22,5 mm nad płytą (5,0 mm pod tulejami). **4 × M5** w kwadracie **140 × 140**
   (Ø5,5 + stożek) — blat przykręcany **od spodu**, leży na płycie między ścianami.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
@@ -69,7 +69,7 @@ dojść do otworu w ramieniu.
 | kąt | **26° … 90°** (ramię pionowo na dole) |
 | skok pionowy | **68,5 mm** |
 | wysuw (przód–tył) | **109,7 mm** |
-| blat (z deską 18 mm) | **117 → 186 mm pod spodem blatu** |
+| blat (z deską 18 mm) | **103 → 172 mm pod spodem blatu** |
 | pozycje | **9** (co 8°) |
 | krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
@@ -84,10 +84,10 @@ dojść do otworu w ramieniu.
 | `Ramie_A` | 1 | 157 × 152 × 75 | **na płasko** (sektor ±35° wokół osi) | 528 cm³ |
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
-| `Wspornik` | 1 | 180 × 180 × 68 | na płasko ścianą | 563 cm³ |
+| `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 513 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **2,10 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **2,05 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -131,10 +131,9 @@ Prowadnice **wypadły z projektu** — rama wisi bezpośrednio pod blatem.
 - nic nie jeździ w poziomie — cały mechanizm jest przykręcony na stałe,
   a blat klawiatury podnosisz ramionami.
 
-Czopy są **45,3 mm pod blatem**, a płyta wspornika leży **36,5 mm pod czopem**
-(lustro ramy — płyta na dole), więc blat (18 mm) wypada **117–186 mm** pod
-spodem blatu. Tyle kosztuje pełna płyta na dole: musi być pod tulejami ramion
-(Ø35), a blat leży na niej.
+Czopy są **45,3 mm pod blatem**, a płyta wspornika leży **22,5 mm pod czopem**
+— czyli **5,0 mm pod tulejami ramion (Ø35)**, symetrycznie do 5,3 mm u góry.
+Blat (18 mm) na płycie wypada **103–172 mm** pod spodem blatu.
 
 ## 5. Edycja
 

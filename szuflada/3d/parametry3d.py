@@ -37,8 +37,8 @@ P = {
         "x": (-30.0, 150.0),       # lustro ramy: 180 mm
         "y": (-90.0, 90.0),
         "sciana": 10.0,            # sciany jak w ramie
-        "z": (-37.0, 19.8),        # sciany (gora 19,8 nad czopem)
-        "plyta_z": (-47.8, -36.5), # plyta 11,3 mm na dole
+        "z": (-23.0, 19.8),        # sciany (gora 19,8 nad czopem)
+        "plyta_z": (-33.8, -22.5), # plyta 11,3 mm na dole, 5 mm pod tulejami
         "sruby": 140.0,            # kwadrat 140 x 140 do blatu
         "sruba_deska": 5.5,        # M5 od spodu
         "podfrez": 11.0,
