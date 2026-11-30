@@ -229,6 +229,24 @@ def make_bracket():
     return bkt
 
 
+def make_slide_bracket():
+    """Katownik do blatu pod prowadnice (na sztorc): plyta + stopka."""
+    s = P["slizgi"]
+    x0, x1 = s["wsp_x"]
+    y0, y1 = s["wsp_y"]
+    z0, z1 = s["z"]
+    fy0, fy1 = s["flans_y"]
+    fz0, fz1 = s["flans_z"]
+
+    b = box(x0, x1, y0, y1, z0, z1)
+    b = fuse(b, box(x0, x1, fy0, fy1, fz0, fz1))
+    zc = (z0 + z1) / 2
+    for x in s["sruba_x"]:
+        b = sub(b, cyl_y(s["m4_w"] / 2, x, zc, y0 - 1, y1 + 1))
+        b = sub(b, cyl_z(s["drewno"] / 2, x, (fy0 + fy1) / 2, fz0 - 1, fz1 + 1))
+    return b
+
+
 def make_board_plate():
     """Osobna plyta z 4 otworami pod deske uzytkownika."""
     p = P["platforma"]
@@ -282,6 +300,7 @@ def main():
     groups = {}
     for key, label in (("RAMA", "RAMA"), ("RAMIONA", "RAMIONA"),
                        ("PLATFORMA", "PLATFORMA"), ("BLOKADA", "BLOKADA"),
+                       ("SLIZGI", "SLIZGI"),
                        ("LOZYSKA", "LOZYSKA"), ("SRUBY", "SRUBY")):
         g = doc.addObject("App::DocumentObjectGroup", key)
         g.Label = label
@@ -310,6 +329,12 @@ def main():
 
     # ---------- rama ----------
     frame = make_frame()
+    # otwory na sruby prowadnic (na sztorc, po bokach)
+    s = P["slizgi"]
+    zsr = (s["z"][0] + s["z"][1]) / 2
+    for px in s["sruba_x"]:
+        for yy0, yy1 in ((-88.0, -80.0), (80.0, 88.0)):
+            frame = sub(frame, cyl_y(s["m4_w"] / 2, px, zsr, yy0 - 1, yy1 + 1))
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
     frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 10.0, -87.0))
     frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
@@ -323,6 +348,21 @@ def main():
         pos=(Bp.x, 0, Bp.z), rotation=rot)
 
     # ---------- platforma ----------
+    for tag, sy in (("L", -1), ("P", 1)):
+        sy0, sy1 = s["y"]
+        yy0, yy1 = (sy * sy1, sy * sy0) if sy > 0 else (-sy1, -sy0)
+        add(f"Prowadnica_{tag}", box(s["x"][0], s["x"][1], yy0, yy1,
+                                     s["z"][0], s["z"][1]),
+            (0.60, 0.62, 0.65, 1.0), "SLIZGI", printable=False)
+        by0, by1 = s["wsp_y"]
+        fy0, fy1 = s["flans_y"]
+        if sy < 0:
+            by0, by1, fy0, fy1 = -by1, -by0, -fy1, -fy0
+        bkt = make_slide_bracket()
+        if sy < 0:
+            bkt = bkt.mirror(App.Vector(0, 0, 0), App.Vector(0, 1, 0))
+        add(f"Katownik_{tag}", bkt, (0.55, 0.60, 0.66, 1.0), "SLIZGI")
+
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))
     add("Plyta_deski", make_board_plate(), (0.70, 0.78, 0.85, 1.0),

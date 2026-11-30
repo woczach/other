@@ -42,6 +42,19 @@ P = {
         "sruba_deska": 5.5,
     },
 
+    # --- mocowanie na prowadnicach PK-L-H45-300-B (na sztorc) ---
+    "slizgi": {
+        "y": (88.0, 99.3),        # prowadnica 11,3 mm (na sztorc)
+        "z": (-50.3, -5.0),       # wysokosc 45,3 mm, 5 mm pod blatem
+        "x": (-103.8, 195.0),     # dlugosc 300 mm
+        "wsp_x": (-20.0, 145.0),  # katownik do blatu (165 mm)
+        "wsp_y": (99.3, 107.3),   # plyta katownika (8 mm)
+        "flans_y": (95.0, 115.0), # stopka katownika
+        "flans_z": (-5.0, 0.0),
+        "sruba_x": (5.0, 67.5, 130.0),
+        "m4": 4.5, "m4_w": 3.6, "drewno": 4.5,
+    },
+
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
         "r_out": 68.0,           # promien zewnetrzny sektora

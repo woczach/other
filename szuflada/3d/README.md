@@ -11,6 +11,7 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   parametry3d.py               wszystkie wymiary
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
+  PK-L-H45-300-B.stp/.pdf      prowadnica (dane od producenta)
   podglad.py, kinematyka.png   podglądy
   ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
   eksport/                     STEP złożenia + STEP/STL części
@@ -66,10 +67,11 @@ dojść do otworu w ramieniu.
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
 | `Rama` | 1 | 165 × 176 × 131 | na płasko ścianą | 350 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 193 cm³ |
+| `Katownik_L/P` | 2 | 165 × 20 × 50 | na płasko | 76 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,67 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,82 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
@@ -99,6 +101,21 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 - Puszczasz bolec — sprężyna wsuwa go w najbliższy otwór → **zablokowane**.
 - Opuszczasz: ciągniesz bolec na zewnątrz (~15 mm), ustawiasz, puszczasz.
 
+### Montaż na prowadnicach (PK-L-H45-300-B, 2 z 4 szt.)
+
+Prowadnice idą **na sztorc** po bokach ramy (45,3 mm w pionie, 5 mm pod blatem):
+
+- **zewnętrzne** człony (300 mm) → kątowniki `Katownik_L/P` przykręcone do blatu
+  **3 wkrętami 4×16** każdy (stopka 20 mm, otwory Ø4,5),
+- **wewnętrzne** człony (210 mm) → ściany ramy, **3× M4×12** na stronę; wkręca
+  się je **przed wsunięciem** mechanizmu (potem główki są schowane w prowadnicy),
+- w ściankach prowadnic wywiercić po **3 otwory Ø4,5** (x = 5, 67,5, 130 mm) —
+  w ściance, **nie w bieżni kul**,
+- wysuw **296 mm** (NL 300 − AV 4), 2 prowadnice zostają w zapasie.
+
+Czopy zostają **70 mm pod blatem**, blat **35–104 mm** — bez zmian. Rama
+poszerza się o prowadnice (2 × 11,3 + 2 × 8 mm) → ~215 mm, mieści się pod blatem.
+
 ## 5. Edycja
 
 Wszystko w `parametry3d.py`, potem:
@@ -117,6 +134,7 @@ python3 sprawdz.py
 - Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
   i 74° (7.)** — 0 mm³.
 - Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 131).
+- Prowadnice i kątowniki sprawdzone w pozycji montażowej — **0 kolizji**.
 - `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 
 ## 7. BOM
@@ -128,4 +146,7 @@ python3 sprawdz.py
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Śruba M6×20 (płyta ↔ wspornik) | 2 |
 | Śruba M5 (deska ↔ płyta) | 4 |
-| Wkręt do drewna 4×30 | 6 |
+| Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
+| Wkręt do drewna 4×16 (prowadnice → blat) | 6 |
+| M4×12 (prowadnice → rama) | 6 |
+| Wkręt do drewna 4×30 (rama → blat) | 6 |
