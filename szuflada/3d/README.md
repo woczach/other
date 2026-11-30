@@ -11,7 +11,6 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   parametry3d.py               wszystkie wymiary
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
-  PK-L-H45-300-B.stp/.pdf      prowadnica (dane od producenta)
   podglad.py, kinematyka.png   podglądy
   ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
   platforma_wymiary.png        dolna brama — widok z góry (płyta, otwór, śruby)
@@ -41,10 +40,10 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   **pierścień dystansowy Ø14,5 × 4,2 mm** wokół otworu czopa. Dotyka **tylko
   pierścienia wewnętrznego** łożyska (zewnętrzny ma ~Ø18,5 — jest wolny).
   Dzięki temu ramię nie jeździ wzdłuż czopa, a obraca się bez tarcia o ściany.
-- **Dolna brama (Wspornik):** dwie ściany **3,1 mm** + **jedna płyta 11,3 mm**
-  z **otworem na ramię** (blat go zasłania) i **4 otworami M5** w kwadracie
-  **140 × 140** — deska przykręcana **od spodu**. Ściany siedzą wewnątrz ścian
-  ramy (76,3…79,4), więc nic nie trzeba wycinać i część jest symetryczna.
+- **Dolna brama (Wspornik) = lustro ramy:** dwie ściany **10 mm** + **jedna
+  płyta 11,3 mm na dole**, 180 × 180, bez trapezu. Czopy 19,8 mm pod górną
+  krawędzią ścian, 36,5 mm nad płytą. **4 × M5** w kwadracie **140 × 140**
+  (Ø5,5 + stożek) — blat przykręcany **od spodu**, leży na płycie między ścianami.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -70,7 +69,7 @@ dojść do otworu w ramieniu.
 | kąt | **26° … 90°** (ramię pionowo na dole) |
 | skok pionowy | **68,5 mm** |
 | wysuw (przód–tył) | **109,7 mm** |
-| blat (z deską 18 mm) | **45 → 114 mm pod spodem blatu** |
+| blat (z deską 18 mm) | **117 → 186 mm pod spodem blatu** |
 | pozycje | **9** (co 8°) |
 | krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
@@ -85,10 +84,10 @@ dojść do otworu w ramieniu.
 | `Ramie_A` | 1 | 157 × 152 × 75 | **na płasko** (sektor ±35° wokół osi) | 528 cm³ |
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
-| `Wspornik` | 1 | 175 × 159 × 56 | na płasko ścianą | 131 cm³ |
+| `Wspornik` | 1 | 180 × 180 × 68 | na płasko ścianą | 563 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,67 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **2,10 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -102,7 +101,8 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 
 ## 4. Montaż
 
-1. **Rama** do spodu blatu — 6 wkrętów; tylna oś ~250 mm od krawędzi stołu.
+1. **Rama** do spodu blatu — 8 × M4×20 (lub wkręty 5×25) przez górną płytę;
+   tylna oś ~250 mm od krawędzi stołu.
 2. **Łożyska wklej** w kieszenie ramion (Ø21,15) na **Loctite 638 / epoxy** —
    tuleja ma teraz **Ø35**, więc ścianka za kieszenią to **6,9 mm**; nie wciskaj
    łożyska na siłę, bo pierścień pęknie.
@@ -121,23 +121,20 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 - Puszczasz bolec — sprężyna wsuwa go w najbliższy otwór → **zablokowane**.
 - Opuszczasz: ciągniesz bolec na zewnątrz (~15 mm), ustawiasz, puszczasz.
 
-### Montaż na prowadnicach (PK-L-H45-300-B, 2 z 4 szt., płasko)
+### Mocowanie do blatu (bez prowadnic)
 
-Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
-11,3 mm w pionie), po bokach ramy na y = ±84. **Bez żadnych dystansów.**
+Prowadnice **wypadły z projektu** — rama wisi bezpośrednio pod blatem.
 
-- **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
-  (wysuwasz prowadnicę i masz dostęp do łbów),
-- **rama do prowadnic:** **M4×20 od dołu** — przez wielką płytę (11 mm) i 5,6 mm
-  szczeliny do **nitonakrętki M4** w istniejącym otworze prowadnicy
-  (rozwiert Ø6, **nie w bieżni kul**). 4 śruby na stronę (x = 10/55/100/140,
-  y = ±74,4), główki pod płytą — dostęp swobodny,
-- wysuw **296 mm**; 2 prowadnice zostają w zapasie.
+- **rama do blatu:** 8 × M4×20 od dołu przez wielką płytę (11 mm) — otwory
+  **Ø4,5** w rozstawie x = 10/55/100/140, y = ±74,4. Główki chowają się pod
+  płytą, dostęp swobodny; do drewna wystarczą wkręty 5×25.
+- nic nie jeździ w poziomie — cały mechanizm jest przykręcony na stałe,
+  a blat klawiatury podnosisz ramionami.
 
-Czopy są **45,3 mm pod blatem**, a płyta wspornika leży **35,5 mm nad czopem**,
-więc blat (18 mm) wypada **45–114 mm** pod spodem blatu — o 10 mm niżej niż
-w wersji z wysuniętą półką. To cena za to, że płyta nie wchodzi w tuleje ramy
-przy najwyższym położeniu (26°).
+Czopy są **45,3 mm pod blatem**, a płyta wspornika leży **36,5 mm pod czopem**
+(lustro ramy — płyta na dole), więc blat (18 mm) wypada **117–186 mm** pod
+spodem blatu. Tyle kosztuje pełna płyta na dole: musi być pod tulejami ramion
+(Ø35), a blat leży na niej.
 
 ## 5. Edycja
 
@@ -158,7 +155,6 @@ python3 sprawdz.py
   i 74° (7.)** — 0 mm³.
 - Wszystkie części ≤ 180 mm (`Rama` ma dokładnie **180 × 180** mm — drukować na
   boku; jeśli slicer marudzi, zejdę o 1 mm).
-- Prowadnice i kątowniki sprawdzone w pozycji montażowej — **0 kolizji**.
 - `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 
 ## 7. BOM
@@ -169,7 +165,4 @@ python3 sprawdz.py
 | Sworzeń Ø12 × 190 + nakrętki | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Śruba M5 (deska ↔ płyta wspornika, od spodu) | 4 |
-| Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
-| Nitonakrętka M4 (dolna ścianka prowadnicy) | 8 |
-| M4×20 (płyta ramy → prowadnice) | 8 |
-| Wkręt do drewna 4×16 (prowadnice → blat) | 6 |
+| M4×20 lub wkręt 5×25 (płyta ramy → blat) | 8 |

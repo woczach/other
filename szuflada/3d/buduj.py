@@ -172,26 +172,6 @@ def make_arm(sector=False):
     return arm
 
 
-def make_slide(y0, y1):
-    """Uproszczony model prowadnicy (kanal C + dolna scianka) plasko."""
-    s = P["slizgi"]
-    x0, x1 = s["x"]
-    z0, z1 = s["z"]
-    t = 1.2
-    b = box(x0, x1, y0, y1, z1 - t, z1)
-    b = fuse(b, [box(x0, x1, y0, y0 + t, z0, z1 - t),
-                 box(x0, x1, y1 - t, y1, z0, z1 - t)])
-    dw0, dw1 = z1 - 3.7, z1 - 5.7
-    b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
-    yc = (y0 + y1) / 2
-    for x in s["sruba_x"]:
-        b = sub(b, cyl_z(3.0, x, math.copysign(s.get("sruba_y", 85.0), yc), dw1 - 1, dw0 + 1))
-    # otwory do wkretow w blat (istniejace w prowadnicy)
-    for xx, yy in ((-63.0, yc - 9.0), (-63.0, yc + 9.0), (66.0, yc), (189.0, yc)):
-        b = sub(b, cyl_z(2.25, xx, yy, z1 - t - 1, z1 + 1))
-    return b
-
-
 HYE = P["ramie"]["hub_y"][0] + 0.2    # czoło pierscienia: 0,2 mm w łożysko
 
 
@@ -232,32 +212,31 @@ def make_frame():
 
 
 def make_bracket():
-    """Dolna brama: dwie sciany + plyta z otworem na ramie, 4 sruby od spodu.
+    """Dolna brama = lustro ramy: dwie sciany 10 mm + plyta 11,3 mm na dole.
 
-    Sciany sa wewnatrz scian ramy (76,3..79,4), wiec czesc jest symetryczna
-    i bez wciec. Plyta lezy 9,8 mm nizej niz blat dotad, zeby przy najwyzszym
-    polozeniu nie wchodzila w tuleje ramy przy czopach A/B. W srodku ma otwor
-    na ramie - blat lezy na listwach i go zaslania.
+    Ta sama konstrukcja co gora, tylko obrocona: plyta na dole, sciany do gory,
+    czopy 19,8 mm pod gorna krawedzia scian. Bez trapezu (to tylko rama).
+    Plyta ma 4 otwory M5 na blat - blat lezy na niej i jest wkrecany od spodu.
     """
     p = P["platforma"]
     x0, x1 = p["x"]
-    y0, y1 = p["sciana_y"]
+    y0, y1 = p["y"]
+    w = p["sciana"]
     z0, z1 = p["z"]
     pz0, pz1 = p["plyta_z"]
+    yl0, yl1 = y0, y0 + w
+    yr0, yr1 = y1 - w, y1
 
-    b = fuse(box(x0, x1, -y1, -y0, z0, z1), [
-        box(x0, x1, y0, y1, z0, z1),
+    b = fuse(box(x0, x1, yl0, yl1, pz0 + 0.5, z1), [
+        box(x0, x1, yr0, yr1, pz0 + 0.5, z1),
     ])
-    plate = box(x0, x1, -y1, y1, pz0, pz1)
-    ox0, ox1 = p["otwor_x"]
-    plate = sub(plate, box(ox0, ox1, -p["listwa_y"], p["listwa_y"], pz0 - 1, pz1 + 1))
-    b = fuse(b, plate)
+    b = fuse(b, box(x0, x1, y0, y1, pz0, pz1))
 
     for px in (0.0, p["dx"]):
-        b = sub(b, [cyl_y(6.25, px, 0, -y1 - 1, -y0 + 1),
-                    cyl_y(6.25, px, 0, y0 - 1, y1 + 1)])
-        b = fuse(b, [ring_boss(px, 0, -y0 - 0.5, HYE),
-                     ring_boss(px, 0, -HYE, y0 + 0.5)])
+        b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
+                    cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
+        b = fuse(b, [ring_boss(px, 0, yl1, HYE),
+                     ring_boss(px, 0, -HYE, yr0)])
 
     # 4 sruby do blatu (od spodu): Ø5,5 + stozek na leb
     cx = (x0 + x1) / 2
@@ -311,7 +290,6 @@ def main():
     groups = {}
     for key, label in (("RAMA", "RAMA"), ("RAMIONA", "RAMIONA"),
                        ("PLATFORMA", "PLATFORMA"), ("BLOKADA", "BLOKADA"),
-                       ("SLIZGI", "SLIZGI"),
                        ("LOZYSKA", "LOZYSKA"), ("SRUBY", "SRUBY")):
         g = doc.addObject("App::DocumentObjectGroup", key)
         g.Label = label
@@ -356,15 +334,6 @@ def main():
         pos=(A.x, 0, A.z), rotation=rot)
     add("Ramie_B", make_arm(), (0.75, 0.62, 0.38, 1.0), "RAMIONA",
         pos=(Bp.x, 0, Bp.z), rotation=rot)
-
-    # ---------- platforma + prowadnice ----------
-    s = P["slizgi"]
-    for tag, sy in (("L", -1), ("P", 1)):
-        y0, y1 = s["y"]
-        z0, z1 = s["z"]
-        yy0, yy1 = (y0, y1) if sy > 0 else (-y1, -y0)
-        add(f"Prowadnica_{tag}", make_slide(yy0, yy1),
-            (0.60, 0.62, 0.65, 1.0), "SLIZGI", printable=False)
 
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))

@@ -34,12 +34,11 @@ P = {
     # --- platforma (wspornik pod deske uzytkownika) ---
     "platforma": {
         "dx": 135.0,
-        "x": (-8.0, 167.0),        # dwie sciany + plyta (dolna brama)
-        "z": (-20.0, 35.5),        # sciany; gora = wierzch plyty
-        "plyta_z": (24.2, 35.5),   # plyta 11,3 mm (9,8 mm nizej niz blat dotad)
-        "sciana_y": (76.3, 79.4),  # 3,1 mm - miesci sie miedzy scianami ramy
-        "listwa_y": 62.0,          # plyta = listwy 62..79,4 + otwor na ramie
-        "otwor_x": (-8.0, 155.0),  # otwor na ramie (przelot)
+        "x": (-30.0, 150.0),       # lustro ramy: 180 mm
+        "y": (-90.0, 90.0),
+        "sciana": 10.0,            # sciany jak w ramie
+        "z": (-37.0, 19.8),        # sciany (gora 19,8 nad czopem)
+        "plyta_z": (-47.8, -36.5), # plyta 11,3 mm na dole
         "sruby": 140.0,            # kwadrat 140 x 140 do blatu
         "sruba_deska": 5.5,        # M5 od spodu
         "podfrez": 11.0,
