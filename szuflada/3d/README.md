@@ -31,7 +31,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   dociskowych, bez poślizgu.**
 - **Rama = dwie ściany boczne 10 mm + JEDNA WIELKA PŁYTA 11 mm** u góry, która
   łączy wszystko (bez ściany tylnej, bez uszek — płyta ma pełną grubość w miejscu
-  śrub). Jeden wydruk, jedna bryła. Czopy **40 mm pod blatem**.
+  śrub). Jeden wydruk, jedna bryła. Czopy **45 mm pod blatem**.
+- **Prześwity:** tuleja ramienia ma **150 mm** → **5 mm do ściany ramy** z każdej
+  strony; góra tulei jest **5 mm pod płytą**; belka 120 mm ma **20 mm** do ścian.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -69,10 +71,10 @@ dojść do otworu w ramieniu.
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
-| `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 180 × 180 × 90 | na płasko ścianą | 498 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 80 | na płasko ścianą | 196 cm³ |
+| `Ramie_A` | 1 | 157 × 150 × 75 | **na płasko** (sektor ±35° wokół osi) | 523 cm³ |
+| `Ramie_B` | 1 | 157 × 150 × 35 | tuleją do góry (jak dotąd) | 488 cm³ |
+| `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 519 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 85 | na płasko ścianą | 205 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
@@ -152,7 +154,7 @@ python3 sprawdz.py
 | element | ilość |
 |---|---|
 | Łożysko 6801-2RS | 8 (+2 zapas) |
-| Sworzeń Ø12 × 176 + nakrętki | 4 |
+| Sworzeń Ø12 × 190 + nakrętki | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Śruba M6×20 (płyta ↔ wspornik) | 2 |
 | Śruba M5 (deska ↔ płyta) | 4 |

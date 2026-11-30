@@ -235,12 +235,12 @@ def make_bracket():
     for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
         b = sub(b, box(75, 140, yy0 - 1, yy1 + 1, -22, 20))
         # tylna czesc sciany nizej, zeby nie wchodzila w rame
-        b = sub(b, box(x0 - 1, 60, yy0 - 1, yy1 + 1, 30.0, 41.0))
+        b = sub(b, box(x0 - 1, 60, yy0 - 1, yy1 + 1, 30.0, 46.0))
     for px in (0.0, p["dx"]):
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
     for sy in (-84.0, 84.0):
-        b = sub(b, cyl_x(3.25, sy, 37.3, x1 - 12, x1 + 2))
+        b = sub(b, cyl_x(3.25, sy, 42.3, x1 - 12, x1 + 2))
     return b
 
 
@@ -330,9 +330,9 @@ def main():
     # trapezowy jezor pod bolec (zamiast prostokata + kolka)
     # jeden trapez, ktory pochłania oprawe bolca (zero kolka)
     poly = Part.makePolygon([
-        V(PX - 22.0, 80.0, -55.0), V(PX + 22.0, 80.0, -55.0),
-        V(PX + 16.0, 80.0, -100.2), V(PX - 16.0, 80.0, -100.2),
-        V(PX - 22.0, 80.0, -55.0)])
+        V(PX - 22.0, 80.0, -60.0), V(PX + 22.0, 80.0, -60.0),
+        V(PX + 16.0, 80.0, PZ - 10.0), V(PX - 16.0, 80.0, PZ - 10.0),
+        V(PX - 22.0, 80.0, -60.0)])
     frame = fuse(frame, Part.Face(poly).extrude(V(0, 10, 0)))
     frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 91.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
