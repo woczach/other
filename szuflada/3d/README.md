@@ -67,13 +67,12 @@ dojść do otworu w ramieniu.
 |---|---|---|---|---|
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 165 × 176 × 122 | na płasko ścianą | 333 cm³ |
+| `Rama` | 1 | 165 × 176 × 125 | na płasko ścianą | 334 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 193 cm³ |
-| `Plyta_slizgu_L/P` | 2 | 165 × 70 × 6 | na płasko | 34 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,72 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,65 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
@@ -105,15 +104,14 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 
 ### Montaż na prowadnicach (PK-L-H45-300-B, 2 z 4 szt., płasko)
 
-Prowadnice leżą **płasko** pod blatem (45,3 mm w poziomie, 11,3 mm w pionie),
-po bokach ramy na y = ±84:
+Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
+11,3 mm w pionie), po bokach ramy na y = ±84. **Bez żadnych dystansów.**
 
-- **górne mocowanie ramy:** 4 uszka (2 na stronę) → po **1× M4×12** do
+- **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
+  (wysuwasz prowadnicę i masz dostęp do łbów),
+- **rama do prowadnic:** 4 uszka (2 na stronę) → po **1× M4×12** do
   **nitonakrętki M4** wciśniętej w dolną ściankę prowadnicy
   (przewiercić Ø6 w ściance, **nie w bieżni kul**),
-- **prowadnice do blatu:** płyta `Plyta_slizgu` 165 × 70 × 6 — 4 piny Ø4
-  wchodzą w wywiercone otwory Ø4,5 w ściance, a 4 wkręty 4×16 na krawędziach
-  (poza obrysem prowadnicy) trzymają płytę do blatu,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
 Rama jest niska — **43 mm** (tylko obejma czopów) + 2 słupki do uszek.
@@ -136,7 +134,7 @@ python3 sprawdz.py
 - Bolec trafia w otwór na **wszystkich 9 pozycjach** (0 mm³).
 - Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
   i 74° (7.)** — 0 mm³.
-- Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 122).
+- Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 125).
 - Prowadnice i kątowniki sprawdzone w pozycji montażowej — **0 kolizji**.
 - `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 
@@ -152,4 +150,4 @@ python3 sprawdz.py
 | Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
 | Nitonakrętka M4 (dolna ścianka prowadnicy) | 4 |
 | M4×12 (uszka ramy → prowadnice) | 4 |
-| Wkręt do drewna 4×16 (płyty → blat) | 8 |
+| Wkręt do drewna 4×16 (prowadnice → blat) | 6 |

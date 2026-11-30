@@ -45,13 +45,10 @@ P = {
     # --- mocowanie na prowadnicach PK-L-H45-300-B (plasko, u gory) ---
     "slizgi": {
         "y": (61.5, 106.5),       # 45,3 mm szerokosci (plasko)
-        "z": (-14.3, -3.0),       # 11,3 mm wysokosci + 3 mm plyta
+        "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
-        "plyta_x": (-20.0, 145.0),
-        "plyta_y": (49.0, 119.0),
-        "plyta_z": (-3.0, 0.0),
         "ucho_x": (0.0, 48.0),    # slupki/uszka ramy
-        "ucho_z": (-12.7, -8.7),
+        "ucho_z": (-9.7, -5.7),
         "pin_y": 84.0,
     },
 

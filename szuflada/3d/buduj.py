@@ -185,9 +185,10 @@ def make_slide(y0, y1):
     b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
     yc = (y0 + y1) / 2
     for x in s["ucho_x"]:
-        for yy in (yc - 9.0, yc + 9.0):
-            b = sub(b, cyl_z(2.25, x + 6, yy, z1 - t - 1, z1 + 1))
         b = sub(b, cyl_z(3.0, x + 6, yc, dw1 - 1, dw0 + 1))
+    # otwory do wkretow w blat (istniejace w prowadnicy)
+    for xx, yy in ((-63.0, yc - 9.0), (-63.0, yc + 9.0), (66.0, yc), (189.0, yc)):
+        b = sub(b, cyl_z(2.25, xx, yy, z1 - t - 1, z1 + 1))
     return b
 
 
@@ -220,22 +221,6 @@ def make_frame():
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
     return f
-
-
-def make_desk_plate():
-    """Plyta pod blat: prowadnica na pinach, 4 wkrety na krawedziach."""
-    s = P["slizgi"]
-    x0, x1 = s["plyta_x"]
-    y0, y1 = s["plyta_y"]
-    z0, z1 = s["plyta_z"]
-    b = box(x0, x1, y0, y1, z0, z1)
-    for x in s["ucho_x"]:
-        for yy in (s["pin_y"] - 9.0, s["pin_y"] + 9.0):
-            b = sub(b, cyl_z(2.25, x + 6, yy, z0 - 1, z1 + 1))
-            b = fuse(b, cyl_z(2.0, x + 6, yy, z0 - 3.0, z0))
-        for yy in (y0 + 5.0, y1 - 5.0):
-            b = sub(b, cyl_z(2.25, x + 6, yy, z0 - 1, z1 + 1))
-    return b
 
 
 def make_bracket():
@@ -390,10 +375,6 @@ def main():
         yy0, yy1 = (y0, y1) if sy > 0 else (-y1, -y0)
         add(f"Prowadnica_{tag}", make_slide(yy0, yy1),
             (0.60, 0.62, 0.65, 1.0), "SLIZGI", printable=False)
-        pl = make_desk_plate()
-        if sy < 0:
-            pl = pl.mirror(App.Vector(0, 0, 0), App.Vector(0, 1, 0))
-        add(f"Plyta_slizgu_{tag}", pl, (0.55, 0.60, 0.66, 1.0), "SLIZGI")
 
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))
