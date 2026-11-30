@@ -203,9 +203,15 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
+    # plyta gorna (10 mm) zamykajaca rame + otwory na tuleje ramion
+    top = box(x0, x1, y0, y1, -21.3, -11.3)
+    for px, pz in (b["A"], b["B"]):
+        top = sub(top, cyl_y(35.0, px, pz, y0 - 1, y1 + 1))
+    # relief na czubek sektora (przy 26 st.)
+    top = sub(top, box(50.0, 72.0, 58.0, 76.0, -21.3, -19.3))
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
-        box(92.0, 117.0, y0, y1, fz0, fz1),  # mostek miedzy scianami (10 mm)
+        top,
     ])
 
     # slupki + uszka do prowadnic (tylko gora)

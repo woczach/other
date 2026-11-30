@@ -55,7 +55,7 @@ P = {
 
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
-        "r_out": 68.0,           # promien zewnetrzny sektora
+        "r_out": 65.0,           # promien zewnetrzny sektora
         "y": (58.0, 76.0),       # sektor zrosniety z bokiem belki
         "otwor": 6.0,            # otwory indeksujace
         "r_holes": 60.0,

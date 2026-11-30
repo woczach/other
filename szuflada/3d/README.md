@@ -29,8 +29,8 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
-- **Rama niska: 35 mm** — tylko obejma czopów (tuleje Ø35 mieszczą się w środku).
-  Ściany **10 mm**, połączone **mostkiem 10 mm** (x 92–117, między czopami).
+- **Rama niska: 35 mm** — tylko obejma czopów. Ściany **10 mm** i **płyta górna
+  10 mm**, która zamyka ramę u góry (z dwoma otworami Ø70 na tuleje ramion).
   Czopy **30 mm pod blatem**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
@@ -68,12 +68,12 @@ dojść do otworu w ramieniu.
 |---|---|---|---|---|
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 165 × 180 × 85 | na płasko ścianą | 166 cm³ |
+| `Rama` | 1 | 165 × 180 × 85 | na płasko ścianą | 240 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 150 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,44 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,51 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
@@ -110,8 +110,9 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
 
 - **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
   (wysuwasz prowadnicę i masz dostęp do łbów),
-- **rama do prowadnic:** 4 uszka (2 na stronę) sięgają **do wewnątrz**, pod dolną
-  ściankę prowadnicy — otwory M4 są **5,6 mm od ściany ramy**, więc klucz dochodzi.
+- **rama do prowadnic:** 4 uszka (2 na stronę) siedzą na płycie górnej i sięgają
+  **do wewnątrz**, pod dolną ściankę prowadnicy — otwory M4 są **5,6 mm od ściany
+  ramy**, więc klucz dochodzi.
   Po **1× M4×12** do **nitonakrętki M4** w istniejącym otworze prowadnicy
   (rozwiert Ø6, **nie w bieżni kul**),
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
