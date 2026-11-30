@@ -34,6 +34,10 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   śrub). Jeden wydruk, jedna bryła. Czopy **45 mm pod blatem**.
 - **Prześwity:** tuleja ramienia ma **150 mm** → **5 mm do ściany ramy** z każdej
   strony; góra tulei jest **5 mm pod płytą**; belka 120 mm ma **20 mm** do ścian.
+- **Ustalenie osiowe łożysk:** na każdej ścianie (ramy i wspornika) jest
+  **pierścień dystansowy Ø14,5 × 5,2 mm** wokół otworu czopa. Dotyka **tylko
+  pierścienia wewnętrznego** łożyska (zewnętrzny ma ~Ø18,5 — jest wolny).
+  Dzięki temu ramię nie jeździ wzdłuż czopa, a obraca się bez tarcia o ściany.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
