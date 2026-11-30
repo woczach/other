@@ -15,7 +15,7 @@ P = {
         "h": 35.0,           # wysokosc (Z)
         "rc": 9.0,           # promien naroznikow
         "hub_d": 35.0,       # tuleja lozysk = wysokosc belki
-        "hub_y": (-75.0, 75.0),   # 5 mm prześwitu do ścian ramy
+        "hub_y": (-76.0, 76.0),   # 4 mm prześwitu do ścian ramy
         "otwor": 12.4,
     },
 
@@ -56,7 +56,7 @@ P = {
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
         "r_out": 65.0,           # promien zewnetrzny sektora
-        "y": (57.0, 75.0),       # sektor rowno z koncem tulei
+        "y": (58.0, 76.0),       # sektor rowno z koncem tulei
         "otwor": 6.0,            # otwory indeksujace
         "r_holes": 60.0,
         "liczba": 9,

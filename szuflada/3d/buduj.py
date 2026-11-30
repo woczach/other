@@ -192,6 +192,9 @@ def make_slide(y0, y1):
     return b
 
 
+HYE = P["ramie"]["hub_y"][0] + 0.2    # czoło pierscienia: 0,2 mm w łożysko
+
+
 def ring_boss(px, pz, y0, y1):
     """Pierscien opierajacy sie tylko o pierscien wewnetrzny lozyska (OD 14,5)."""
     return sub(cyl_y(7.25, px, pz, y0, y1), cyl_y(6.25, px, pz, y0 - 1, y1 + 1))
@@ -223,8 +226,8 @@ def make_frame():
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
         # czopy dystansowe: tylko pierscien wewnetrzny lozyska
-        f = fuse(f, [ring_boss(px, pz, yl1, -74.8),
-                     ring_boss(px, pz, 74.8, yr0)])
+        f = fuse(f, [ring_boss(px, pz, yl1, HYE),
+                     ring_boss(px, pz, -HYE, yr0)])
     return f
 
 
@@ -247,8 +250,8 @@ def make_bracket():
     for px in (0.0, p["dx"]):
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
-        b = fuse(b, [ring_boss(px, 0, yl1, -74.8),
-                     ring_boss(px, 0, 74.8, yr0)])
+        b = fuse(b, [ring_boss(px, 0, yl1, HYE),
+                     ring_boss(px, 0, -HYE, yr0)])
     for sy in (-84.0, 84.0):
         b = sub(b, cyl_x(3.25, sy, 42.3, x1 - 12, x1 + 2))
     return b
