@@ -29,10 +29,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
-- **Rama = litera U** (patrząc od góry): dwie ściany boczne **10 mm** + ściana
-  tylna **10 mm**, przód otwarty. W narożnikach pełny klocek **10 × 10 mm**.
-  Ściany sięgają aż do prowadnic, więc nie ma żadnych listew ani wcięć.
-  Jeden wydruk, jedna bryła. Czopy **30 mm pod blatem**.
+- **Rama = dwie ściany boczne 10 mm + JEDNA WIELKA PŁYTA 11 mm** u góry, która
+  łączy wszystko (bez ściany tylnej, bez uszek — płyta ma pełną grubość w miejscu
+  śrub). Jeden wydruk, jedna bryła. Czopy **40 mm pod blatem**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
 ### Dlaczego sektor w ramieniu, a nie tarcza na tulei
@@ -69,12 +68,12 @@ dojść do otworu w ramieniu.
 |---|---|---|---|---|
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 180 × 180 × 85 | na płasko ścianą | 225 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 178 cm³ |
+| `Rama` | 1 | 180 × 180 × 90 | na płasko ścianą | 498 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 80 | na płasko ścianą | 196 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,52 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,81 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -113,10 +112,10 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
 
 - **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
   (wysuwasz prowadnicę i masz dostęp do łbów),
-- **rama do prowadnic:** 4 małe uszka na stronę (x = 10/55/100/140) sięgają
-  do wewnątrz, pod dolną ściankę prowadnicy; **M4×12** w **nitonakrętki M4**
-  w istniejących otworach prowadnicy (rozwiert Ø6, **nie w bieżni kul**).
-  Śruby są 5,6 mm od ściany ramy — klucz dochodzi bez przeszkód,
+- **rama do prowadnic:** **M4×20 od dołu** — przez wielką płytę (11 mm) i 5,6 mm
+  szczeliny do **nitonakrętki M4** w istniejącym otworze prowadnicy
+  (rozwiert Ø6, **nie w bieżni kul**). 4 śruby na stronę (x = 10/55/100/140,
+  y = ±74,4), główki pod płytą — dostęp swobodny,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
 Rama jest niska — **35 mm** (tylko obejma czopów), bez żadnych słupków/dystansów —
@@ -156,5 +155,5 @@ python3 sprawdz.py
 | Śruba M5 (deska ↔ płyta) | 4 |
 | Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
 | Nitonakrętka M4 (dolna ścianka prowadnicy) | 8 |
-| M4×12 (uszka ramy → prowadnice) | 8 |
+| M4×20 (płyta ramy → prowadnice) | 8 |
 | Wkręt do drewna 4×16 (prowadnice → blat) | 6 |

@@ -21,12 +21,12 @@ P = {
 
     # --- baza ---
     "baza": {
-        "A": (0.0, -30.0), "B": (135.0, -30.0),
+        "A": (0.0, -40.3), "B": (135.0, -40.3),
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-30.0, 150.0),
         "y": (-90.0, 90.0),
         "sciana": 10.0,          # grubosc scian ramy
-        "z": (-47.5, -5.7),      # sciany siegaja do prowadnic
+        "z": (-60.1, -22.0),     # sciany pod wielka plyta
         "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
         "sruba_stol": 4.5,
     },
@@ -35,9 +35,9 @@ P = {
     "platforma": {
         "dx": 135.0,
         "x": (-8.0, 167.0),
-        "z": (-40.0, 30.0),
+        "z": (-40.0, 40.3),
         "plyta_x": (167.0, 235.0),       # osobna plyta pod deske
-        "plyta_z": (24.0, 30.0),
+        "plyta_z": (34.3, 40.3),
         "sruby_x": (185.0, 220.0),       # 4 sruby do deski
         "sruby_y": (-50.0, 50.0),
         "sruba_deska": 5.5,

@@ -204,16 +204,15 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
-    # rama = litera U: dwie sciany boczne + sciana tylna, przod otwarty
+    # rama = dwie sciany + JEDNA WIELKA PLYTA (10 mm) u gory
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
-        box(x0, x0 + 10.0, y0, y1, z0, -11.3),
     ])
-    # 4 uszka (M4) pod dolna scianka prowadnicy
+    top = box(x0, x1, y0, y1, -22.5, -11.5)
     for x in s["sruba_x"]:
-        for yy0, yy1 in ((63.0, 80.0), (-80.0, -63.0)):
-            f = fuse(f, box(x - 10.0, x + 10.0, yy0, yy1, -9.7, -5.7))
-            f = sub(f, cyl_z(2.25, x, 74.4 if yy0 > 0 else -74.4, -10.7, -4.7))
+        for yy in (74.4, -74.4):
+            top = sub(top, cyl_z(2.25, x, yy, -23.5, -10.5))
+    f = fuse(f, top)
 
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
@@ -235,11 +234,13 @@ def make_bracket():
     ])
     for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
         b = sub(b, box(75, 140, yy0 - 1, yy1 + 1, -22, 20))
+        # tylna czesc sciany nizej, zeby nie wchodzila w rame
+        b = sub(b, box(x0 - 1, 60, yy0 - 1, yy1 + 1, 30.0, 41.0))
     for px in (0.0, p["dx"]):
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
     for sy in (-84.0, 84.0):
-        b = sub(b, cyl_x(3.25, sy, 27.0, x1 - 12, x1 + 2))
+        b = sub(b, cyl_x(3.25, sy, 37.3, x1 - 12, x1 + 2))
     return b
 
 
