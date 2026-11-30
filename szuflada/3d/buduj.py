@@ -184,10 +184,9 @@ def hex_prism(af, y0, y1, cx, cz):
 
 
 def make_keeper():
-    """Prostokatna plytka zabezpieczajaca walek - 2 x M3, w srodku szesciokat."""
+    """Plaska plytka zamykajaca koniec walka - 2 x M3, bez zebra i kieszeni."""
     k = P["baza"]["keeper"]
     b = box(-k["w"] / 2, k["w"] / 2, 0, k["t"], -k["h"] / 2, k["h"] / 2)
-    b = sub(b, hex_prism(k["hex"], -1, k["t"] + 1, 0, 0))
     for sx in (-k["x"], k["x"]):
         b = sub(b, cyl_y(k["d3"] / 2, sx, 0, -1, k["t"] + 1))
     return b
@@ -368,10 +367,11 @@ def main():
 
     # ---------- plytki zabezpieczajace walki (8 szt.) ----------
     keep = make_keeper()
+    kt = P["baza"]["keeper"]["t"]
     for tag, pt in (("A", A), ("B", Bp), ("C", C), ("D", D)):
         for side, sy in (("L", -90.0), ("P", 90.0)):
             kp = keep.copy()
-            kp = place(kp, (pt.x, sy if side == "P" else sy - 8.0, pt.z))
+            kp = place(kp, (pt.x, sy if side == "P" else sy - kt, pt.z))
             add(f"Keeper_{tag}{side}", kp, (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA",
                 printable=True)
 
@@ -395,9 +395,8 @@ def main():
 
     # ---------- sworznie Ø12 ----------
     for tag, pt in (("A", A), ("C", C), ("B", Bp), ("D", D)):
-        # walek Ø12: leb Ø19 przy zewnetrznej scianie (-90), drugi koniec
-        # wystaje 15 mm na nakretke M12 + podkladke
-        sh = make_bolt(195.0, head_h=5.0)
+        # pret Ø12 przyciety na rowno ze scianami (180) - zamykaja go plytki
+        sh = cyl_y(P["lozysko"]["d"] / 2, 0, 0, 0.0, P["baza"]["sworzen"])
         sh = place(sh, (pt.x, -90.0, pt.z))
         add(f"Sworzen_{tag}", sh, (0.55, 0.55, 0.58, 1.0), "SRUBY",
             printable=False)
