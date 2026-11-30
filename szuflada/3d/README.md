@@ -14,6 +14,7 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   podglad.py, kinematyka.png   podglądy
   ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
   platforma_wymiary.png        dolna brama — widok z góry (płyta, otwór, śruby)
+  wymiary.png, wymiary.py      rysunek poglądowy ze wszystkimi wymiarami (kody S/R/W/H)
   luzy.png, luzy.py            luzy i pasowania czopów (przekroje + detal)
   eksport/                     STEP złożenia + STEP/STL części
 ```
