@@ -184,8 +184,8 @@ def make_slide(y0, y1):
     dw0, dw1 = z1 - 3.7, z1 - 5.7
     b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
     yc = (y0 + y1) / 2
-    for x in s["ucho_x"]:
-        b = sub(b, cyl_z(3.0, x + 10, yc - math.copysign(9.6, yc), dw1 - 1, dw0 + 1))
+    for x in s["sruba_x"]:
+        b = sub(b, cyl_z(3.0, x, yc - math.copysign(9.6, yc), dw1 - 1, dw0 + 1))
     # otwory do wkretow w blat (istniejace w prowadnicy)
     for xx, yy in ((-63.0, yc - 9.0), (-63.0, yc + 9.0), (66.0, yc), (189.0, yc)):
         b = sub(b, cyl_z(2.25, xx, yy, z1 - t - 1, z1 + 1))
@@ -203,26 +203,24 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
-    # plyta gorna (10 mm) zamykajaca rame + otwory na tuleje ramion
-    top = box(x0, x1, y0, y1, -21.3, -11.3)
+    # plyta gorna (10 mm) miedzy listwami + listwy na calej dlugosci
+    top = box(x0, x1, -68.0, 68.0, -23.5, -13.5)
     for px, pz in (b["A"], b["B"]):
-        top = sub(top, cyl_y(35.0, px, pz, y0 - 1, y1 + 1))
-    # relief na czubek sektora (przy 26 st.)
-    top = sub(top, box(50.0, 72.0, 58.0, 76.0, -21.3, -19.3))
+        top = sub(top, cyl_y(35.0, px, pz, -69.0, 69.0))
+    top = sub(top, box(40.0, 85.0, 55.0, 70.0, -23.5, -17.0))  # relief sektora
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
         top,
     ])
-
-    # slupki + uszka do prowadnic (tylko gora)
     s = P["slizgi"]
-    for sx in s["ucho_x"]:
-        for y0t, y1t in ((63.0, 80.0), (-80.0, -63.0)):
-            f = fuse(f, box(sx, sx + 20, y0t, y1t,
-                            s["ucho_z"][0], s["ucho_z"][1]))
-            yh = 74.4 if y0t > 0 else -74.4
-            f = sub(f, cyl_z(2.25, sx + 10, yh,
-                             s["ucho_z"][0] - 1, s["ucho_z"][1] + 1))
+    lz0, lz1 = s["listwa_z"]
+    ly0, ly1 = s["listwa_y"]
+    for yy0, yy1 in ((ly0, ly1), (-ly1, -ly0)):
+        rail = box(x0, x1, yy0, yy1, lz0, lz1)
+        yh = ly0 + 11.4 if yy0 > 0 else -(ly0 + 11.4)
+        for x in s["sruba_x"]:
+            rail = sub(rail, cyl_z(2.25, x, yh, lz0 - 1, lz1 + 1))
+        f = fuse(f, rail)
 
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),

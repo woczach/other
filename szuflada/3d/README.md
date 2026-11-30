@@ -29,9 +29,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
-- **Rama niska: 35 mm** — tylko obejma czopów. Ściany **10 mm** i **płyta górna
-  10 mm**, która zamyka ramę u góry (z dwoma otworami Ø70 na tuleje ramion).
-  Czopy **30 mm pod blatem**.
+- **Rama niska: 35 mm** — tylko obejma czopów. Ściany **10 mm**, **płyta górna
+  10 mm** (z otworami Ø70 na tuleje) i **listwy montażowe na całej długości**
+  ramy (10 mm) — wszystko jeden wydruk. Czopy **30 mm pod blatem**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
 ### Dlaczego sektor w ramieniu, a nie tarcza na tulei
@@ -110,11 +110,11 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
 
 - **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
   (wysuwasz prowadnicę i masz dostęp do łbów),
-- **rama do prowadnic:** 4 uszka (2 na stronę) siedzą na płycie górnej i sięgają
-  **do wewnątrz**, pod dolną ściankę prowadnicy — otwory M4 są **5,6 mm od ściany
-  ramy**, więc klucz dochodzi.
-  Po **1× M4×12** do **nitonakrętki M4** w istniejącym otworze prowadnicy
-  (rozwiert Ø6, **nie w bieżni kul**),
+- **rama do prowadnic:** listwy montażowe biegną **całą długością ramy**
+  (x −15…150) pod dolną ścianką prowadnicy, **4× M4×20 na stronę**
+  (x = 10, 55, 100, 140) w **nitonakrętki M4** w prowadnicy
+  (rozwiert Ø6, **nie w bieżni kul**). Płyta jest pod listwami wycięta,
+  więc **klucz dochodzi od dołu** bez przeszkód,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
 Rama jest niska — **35 mm** (tylko obejma czopów), bez żadnych słupków/dystansów —
@@ -153,6 +153,6 @@ python3 sprawdz.py
 | Śruba M6×20 (płyta ↔ wspornik) | 2 |
 | Śruba M5 (deska ↔ płyta) | 4 |
 | Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
-| Nitonakrętka M4 (dolna ścianka prowadnicy) | 4 |
-| M4×12 (uszka ramy → prowadnice) | 4 |
+| Nitonakrętka M4 (dolna ścianka prowadnicy) | 8 |
+| M4×20 (listwy ramy → prowadnice) | 8 |
 | Wkręt do drewna 4×16 (prowadnice → blat) | 6 |

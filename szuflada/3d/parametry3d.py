@@ -48,8 +48,9 @@ P = {
         "y": (61.5, 106.5),       # 45,3 mm szerokosci (plasko)
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
-        "ucho_x": (48.0, 92.0),   # uszka do prowadnic (do wewnatrz)
-        "ucho_z": (-9.7, -5.7),
+        "sruba_x": (10.0, 55.0, 100.0, 140.0),  # M4 w listwie
+        "listwa_z": (-10.5, -5.7),              # listwa montazowa
+        "listwa_y": (63.0, 80.0),
         "pin_y": 84.0,
     },
 
