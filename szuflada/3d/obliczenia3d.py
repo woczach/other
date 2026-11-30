@@ -16,6 +16,7 @@ A = (BAZ["A"][0], BAZ["A"][1])
 L = RAM["L"]
 rh = BLO["r_holes"]
 WTO = 40.0
+BLAT = P["platforma"]["plyta_z"][1] + 18.0   # wierzch deski nad czopem
 RECE = 150.0
 DEG = math.radians(BLO["kat_step"])
 
@@ -44,7 +45,7 @@ for i in range(n):
     ph = math.radians(ang)
     c = C(ph)
     step = abs(L * (math.sin(ph + DEG) - math.sin(ph)))
-    print(f"{ang:6.1f} {c[1] + 48:9.1f} {c[0]:8.1f} {pin_force(ph, WTO):7.1f}"
+    print(f"{ang:6.1f} {c[1] + BLAT:9.1f} {c[0]:8.1f} {pin_force(ph, WTO):7.1f}"
           f" {step:7.1f}")
 
 lo = math.radians(BAZ["kat_min"])

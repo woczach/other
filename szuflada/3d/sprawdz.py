@@ -59,13 +59,12 @@ print(f"  Bolec x Ramie_A: {v:.2f} mm3  {'OK' if v < 0.5 else 'KOLIZJA'}")
 
 print("\n=== wspornik + plyta vs rama, 26..90 st. ===")
 rama = sh("Rama")
-bkt, plt = B.make_bracket(), B.make_board_plate()
+bkt = B.make_bracket()
 for ang in range(int(KMIN), int(KMAX) + 1, 8):
     p = pose(ang)
     vb = vol(B.place(bkt, (p.x, 0, p.z)), rama)
-    vp = vol(B.place(plt, (p.x, 0, p.z)), rama)
-    if vb > 1.0 or vp > 1.0:
-        print(f"  kat {ang}: wspornik {vb:.1f}, plyta {vp:.1f}")
+    if vb > 1.0:
+        print(f"  kat {ang}: wspornik {vb:.1f}")
 
 print("\n=== ramiona + sektor vs reszta, wybrane polozenia ===")
 arm_s, arm_p = B.make_arm(sector=True), B.make_arm()
@@ -76,7 +75,7 @@ for ang in (KMIN, 34, 50, 58, 74, 90):
     dC = p - C0
     stat = {}
     for n in names:
-        if n in ("Wspornik", "Plyta_deski"):
+        if n in ("Wspornik",):
             s = sh(n).copy()
             s.translate(dC)
             stat[n] = s

@@ -232,42 +232,43 @@ def make_frame():
 
 
 def make_bracket():
-    """Wspornik platformy: dwie sciany + plyta pod deske."""
+    """Dolna brama: dwie sciany + plyta z otworem na ramie, 4 sruby od spodu.
+
+    Sciany sa wewnatrz scian ramy (76,3..79,4), wiec czesc jest symetryczna
+    i bez wciec. Plyta lezy 9,8 mm nizej niz blat dotad, zeby przy najwyzszym
+    polozeniu nie wchodzila w tuleje ramy przy czopach A/B. W srodku ma otwor
+    na ramie - blat lezy na listwach i go zaslania.
+    """
     p = P["platforma"]
     x0, x1 = p["x"]
+    y0, y1 = p["sciana_y"]
     z0, z1 = p["z"]
-    yl0, yl1 = -88.0, -80.0
-    yr0, yr1 = 80.0, 88.0
-
-    b = fuse(box(x0, x1, yl0, yl1, z0, z1), [
-        box(x0, x1, yr0, yr1, z0, z1),
-        box(0.0, 12.0, yl0, yr1, -40.0, -25.0),  # poprzeczka pod czopem A
-    ])
-    for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
-        b = sub(b, box(75, 140, yy0 - 1, yy1 + 1, -22, 20))
-        # tylna czesc sciany nizej, zeby nie wchodzila w rame
-        b = sub(b, box(x0 - 1, 60, yy0 - 1, yy1 + 1, 30.0, 46.0))
-    for px in (0.0, p["dx"]):
-        b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
-                    cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
-        b = fuse(b, [ring_boss(px, 0, yl1, HYE),
-                     ring_boss(px, 0, -HYE, yr0)])
-    for sy in (-84.0, 84.0):
-        b = sub(b, cyl_x(3.25, sy, 42.3, x1 - 12, x1 + 2))
-    return b
-
-
-def make_board_plate():
-    """Osobna plyta z 4 otworami pod deske uzytkownika."""
-    p = P["platforma"]
-    x0, x1 = p["plyta_x"]
     pz0, pz1 = p["plyta_z"]
-    b = box(x0, x1, -88.0, 88.0, pz0, pz1)
-    for sx in p["sruby_x"]:
-        for sy in p["sruby_y"]:
+
+    b = fuse(box(x0, x1, -y1, -y0, z0, z1), [
+        box(x0, x1, y0, y1, z0, z1),
+    ])
+    plate = box(x0, x1, -y1, y1, pz0, pz1)
+    ox0, ox1 = p["otwor_x"]
+    plate = sub(plate, box(ox0, ox1, -p["listwa_y"], p["listwa_y"], pz0 - 1, pz1 + 1))
+    b = fuse(b, plate)
+
+    for px in (0.0, p["dx"]):
+        b = sub(b, [cyl_y(6.25, px, 0, -y1 - 1, -y0 + 1),
+                    cyl_y(6.25, px, 0, y0 - 1, y1 + 1)])
+        b = fuse(b, [ring_boss(px, 0, -y0 - 0.5, HYE),
+                     ring_boss(px, 0, -HYE, y0 + 0.5)])
+
+    # 4 sruby do blatu (od spodu): Ø5,5 + stozek na leb
+    cx = (x0 + x1) / 2
+    r = p["sruby"] / 2
+    for sx in (cx - r, cx + r):
+        for sy in (-r, r):
             b = sub(b, cyl_z(p["sruba_deska"] / 2, sx, sy, pz0 - 1, pz1 + 1))
-    for sy in (-84.0, 84.0):
-        b = sub(b, cyl_x(3.25, sy, 67.0, x0 - 2, x0 + 12))
+            b = sub(b, Part.makeCone(p["podfrez"] / 2 + 0.1,
+                                     p["sruba_deska"] / 2,
+                                     p["podfrez_h"] + 0.1,
+                                     V(sx, sy, pz0 - 0.1)))
     return b
 
 
@@ -367,8 +368,6 @@ def main():
 
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))
-    add("Plyta_deski", make_board_plate(), (0.70, 0.78, 0.85, 1.0),
-        "PLATFORMA", pos=(C.x, 0, C.z))
 
     # ---------- blokada: bolec w ramie przy czopie A ----------
     add("Bolec", make_pin(PX, PZ), (0.80, 0.20, 0.20, 1.0), "BLOKADA")

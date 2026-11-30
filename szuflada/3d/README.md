@@ -1,8 +1,8 @@
 # Podnoszona podstawa klawiatury — wersja centralna z sektorem na ramieniu
 
 Model FreeCAD 1.1 pod druk na **Bambu A1 mini (180 × 180 × 180)**.
-Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
-4 otwory Ø5,5.
+Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
+**własną deskę** — 4 × M5 od spodu, w kwadracie **140 × 140**.
 
 ```
 3d/
@@ -14,6 +14,8 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   PK-L-H45-300-B.stp/.pdf      prowadnica (dane od producenta)
   podglad.py, kinematyka.png   podglądy
   ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
+  platforma_wymiary.png        dolna brama — widok z góry (płyta, otwór, śruby)
+  luzy.png, luzy.py            luzy i pasowania czopów (przekroje + detal)
   eksport/                     STEP złożenia + STEP/STL części
 ```
 
@@ -39,6 +41,10 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   **pierścień dystansowy Ø14,5 × 4,2 mm** wokół otworu czopa. Dotyka **tylko
   pierścienia wewnętrznego** łożyska (zewnętrzny ma ~Ø18,5 — jest wolny).
   Dzięki temu ramię nie jeździ wzdłuż czopa, a obraca się bez tarcia o ściany.
+- **Dolna brama (Wspornik):** dwie ściany **3,1 mm** + **jedna płyta 11,3 mm**
+  z **otworem na ramię** (blat go zasłania) i **4 otworami M5** w kwadracie
+  **140 × 140** — deska przykręcana **od spodu**. Ściany siedzą wewnątrz ścian
+  ramy (76,3…79,4), więc nic nie trzeba wycinać i część jest symetryczna.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -59,12 +65,12 @@ dojść do otworu w ramieniu.
 
 | | |
 |---|---|
-| A / B | (0, −30) / (135, −30) |
+| A / B | (0, −45,3) / (135, −45,3) |
 | L | 122 mm |
 | kąt | **26° … 90°** (ramię pionowo na dole) |
 | skok pionowy | **68,5 mm** |
 | wysuw (przód–tył) | **109,7 mm** |
-| blat (z deską 18 mm) | **35 → 104 mm pod spodem blatu** |
+| blat (z deską 18 mm) | **45 → 114 mm pod spodem blatu** |
 | pozycje | **9** (co 8°) |
 | krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
@@ -79,11 +85,10 @@ dojść do otworu w ramieniu.
 | `Ramie_A` | 1 | 157 × 152 × 75 | **na płasko** (sektor ±35° wokół osi) | 528 cm³ |
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 85 | na płasko ścianą | 218 cm³ |
-| `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
+| `Wspornik` | 1 | 175 × 159 × 56 | na płasko ścianą | 131 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,84 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,67 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -103,7 +108,8 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
    łożyska na siłę, bo pierścień pęknie.
 3. **Ramiona** na sworzniach Ø12: sworzeń przez ścianę ramy, łożysko, tuleję
    ramienia, drugie łożysko i drugą ścianę.
-4. **Wspornik** na końcach ramion + `Plyta_deski` (2× M6) + Twoja deska (4× M5).
+4. **Wspornik** na końcach ramion, potem **Twoja deska** — 4 × M5 od spodu
+   (przez otwory Ø5,5 z podfrezowaniem), kwadrat 140 × 140.
 5. **Bolec** w wykuszu ramy (pod dolną krawędzią ściany, przy czopie A) —
    sprężyna dociska, uchwyt wyciąga.
    Sektor jest już częścią ramienia — nie ma nic do dokręcania ani ustawiania.
@@ -128,9 +134,10 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
   y = ±74,4), główki pod płytą — dostęp swobodny,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
-Rama jest niska — **35 mm** (tylko obejma czopów), bez żadnych słupków/dystansów —
-uszka siedzą bezpośrednio na jej górnej krawędzi. Czopy są **30 mm pod blatem**,
-a wspornik deski podnosi blat o 30 mm, więc blat **35–104 mm** — bez zmian.
+Czopy są **45,3 mm pod blatem**, a płyta wspornika leży **35,5 mm nad czopem**,
+więc blat (18 mm) wypada **45–114 mm** pod spodem blatu — o 10 mm niżej niż
+w wersji z wysuniętą półką. To cena za to, że płyta nie wchodzi w tuleje ramy
+przy najwyższym położeniu (26°).
 
 ## 5. Edycja
 
@@ -144,8 +151,8 @@ python3 sprawdz.py
 
 ## 6. Sprawdzone
 
-- **0 kolizji** w pozycji montażowej i w całym zakresie **26…90°** — łącznie
-  wspornik/płyta vs rama (tył ścian wspornika jest ścięty właśnie po to).
+- **0 kolizji** w pozycji montażowej i w całym zakresie **26…90°** (sweep co 1°:
+  ramiona + sektor vs wspornik i rama; płyta wspornika ma otwór na ramię).
 - Bolec trafia w otwór na **wszystkich 9 pozycjach** (0 mm³).
 - Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
   i 74° (7.)** — 0 mm³.
@@ -161,8 +168,7 @@ python3 sprawdz.py
 | Łożysko 6801-2RS | 8 (+2 zapas) |
 | Sworzeń Ø12 × 190 + nakrętki | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
-| Śruba M6×20 (płyta ↔ wspornik) | 2 |
-| Śruba M5 (deska ↔ płyta) | 4 |
+| Śruba M5 (deska ↔ płyta wspornika, od spodu) | 4 |
 | Prowadnica PK-L-H45-300-B | 2 (+2 zapas) |
 | Nitonakrętka M4 (dolna ścianka prowadnicy) | 8 |
 | M4×20 (płyta ramy → prowadnice) | 8 |
