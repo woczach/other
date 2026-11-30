@@ -32,8 +32,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 - **Rama = dwie ściany boczne 10 mm + JEDNA WIELKA PŁYTA 11 mm** u góry, która
   łączy wszystko (bez ściany tylnej, bez uszek — płyta ma pełną grubość w miejscu
   śrub). Jeden wydruk, jedna bryła. Czopy **40 mm pod blatem**.
-- **Oprawa bolca** to trapezowy jezor (18 mm u ściany → 9,8 mm) z zaokrąglonym
-  końcem Ø20 — bolec siedzi w nim, bez prostokąta i osobnego kółka.
+- **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
+  pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
+  **bez żadnego kółka**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
 ### Dlaczego sektor w ramieniu, a nie tarcza na tulei

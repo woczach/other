@@ -328,12 +328,12 @@ def main():
     frame = make_frame()
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
     # trapezowy jezor pod bolec (zamiast prostokata + kolka)
+    # jeden trapez, ktory pochłania oprawe bolca (zero kolka)
     poly = Part.makePolygon([
-        V(PX - 18.0, 80.0, -55.0), V(PX + 18.0, 80.0, -55.0),
-        V(PX + 9.8, 80.0, PZ + 8.0), V(PX - 9.8, 80.0, PZ + 8.0),
-        V(PX - 18.0, 80.0, -55.0)])
+        V(PX - 22.0, 80.0, -55.0), V(PX + 22.0, 80.0, -55.0),
+        V(PX + 16.0, 80.0, -100.2), V(PX - 16.0, 80.0, -100.2),
+        V(PX - 22.0, 80.0, -55.0)])
     frame = fuse(frame, Part.Face(poly).extrude(V(0, 10, 0)))
-    frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 90.0))
     frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 91.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
