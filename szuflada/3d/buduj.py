@@ -204,19 +204,16 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
-    # plyta gorna (11 mm) na calej szerokosci + listwy montazowe
-    top = box(x0, x1, y0, y1, -23.0, -12.0)
-    for px, pz in (b["A"], b["B"]):
-        top = sub(top, cyl_y(35.0, px, pz, y0 - 1, y1 + 1))
-    top = sub(top, box(40.0, 85.0, 55.0, 80.0, -23.0, -17.0))  # relief sektora
+    # rama = litera U: dwie sciany boczne + sciana tylna, przod otwarty
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
-        top,
+        box(x0, x0 + 10.0, y0, y1, z0, -11.3),
     ])
-    # otwory M4 w scianach (5 mm od krawedzi, do nitonakretki w prowadnicy)
+    # 4 uszka (M4) pod dolna scianka prowadnicy
     for x in s["sruba_x"]:
-        for yy in (s["sruba_y"], -s["sruba_y"]):
-            f = sub(f, cyl_z(2.25, x, yy, -23.5, -4.7))
+        for yy0, yy1 in ((63.0, 80.0), (-80.0, -63.0)):
+            f = fuse(f, box(x - 10.0, x + 10.0, yy0, yy1, -9.7, -5.7))
+            f = sub(f, cyl_z(2.25, x, 74.4 if yy0 > 0 else -74.4, -10.7, -4.7))
 
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),

@@ -23,7 +23,7 @@ P = {
     "baza": {
         "A": (0.0, -30.0), "B": (135.0, -30.0),
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
-        "x": (-15.0, 150.0),
+        "x": (-30.0, 150.0),
         "y": (-90.0, 90.0),
         "sciana": 10.0,          # grubosc scian ramy
         "z": (-47.5, -5.7),      # sciany siegaja do prowadnic
