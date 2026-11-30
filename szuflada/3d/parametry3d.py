@@ -26,7 +26,7 @@ P = {
         "x": (-15.0, 150.0),
         "y": (-90.0, 90.0),
         "sciana": 10.0,          # grubosc scian ramy
-        "z": (-47.5, -12.5),     # niska rama: tylko obejma czopow
+        "z": (-47.5, -5.7),      # sciany siegaja do prowadnic
         "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
         "sruba_stol": 4.5,
     },
@@ -49,8 +49,7 @@ P = {
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
         "sruba_x": (10.0, 55.0, 100.0, 140.0),  # M4 w listwie
-        "listwa_z": (-12.5, -5.7),              # listwa montazowa
-        "listwa_y": (63.0, 82.0),
+        "sruba_y": 85.0,                        # M4 (5 mm od krawedzi)
         "pin_y": 84.0,
     },
 

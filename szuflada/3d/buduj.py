@@ -185,7 +185,7 @@ def make_slide(y0, y1):
     b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
     yc = (y0 + y1) / 2
     for x in s["sruba_x"]:
-        b = sub(b, cyl_z(3.0, x, yc - math.copysign(9.6, yc), dw1 - 1, dw0 + 1))
+        b = sub(b, cyl_z(3.0, x, math.copysign(s.get("sruba_y", 85.0), yc), dw1 - 1, dw0 + 1))
     # otwory do wkretow w blat (istniejace w prowadnicy)
     for xx, yy in ((-63.0, yc - 9.0), (-63.0, yc + 9.0), (66.0, yc), (189.0, yc)):
         b = sub(b, cyl_z(2.25, xx, yy, z1 - t - 1, z1 + 1))
@@ -195,6 +195,7 @@ def make_slide(y0, y1):
 def make_frame():
     """Niska rama: dwie sciany tylko wokol czopow + slupki z uszkami do prowadnic."""
     b = P["baza"]
+    s = P["slizgi"]
     x0, x1 = b["x"]
     y0, y1 = b["y"]
     z0, z1 = b["z"]
@@ -207,21 +208,15 @@ def make_frame():
     top = box(x0, x1, y0, y1, -23.0, -12.0)
     for px, pz in (b["A"], b["B"]):
         top = sub(top, cyl_y(35.0, px, pz, y0 - 1, y1 + 1))
-    top = sub(top, box(40.0, 85.0, 55.0, y1 + 1, -23.0, -17.0))  # relief sektora
+    top = sub(top, box(40.0, 85.0, 55.0, 80.0, -23.0, -17.0))  # relief sektora
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
         top,
     ])
-    s = P["slizgi"]
-    lz0, lz1 = s["listwa_z"]
-    ly0, ly1 = s["listwa_y"]
-    for yy0, yy1 in ((ly0, ly1), (-ly1, -ly0)):
-        rail = box(x0, x1, yy0, yy1, lz0, lz1)
-        yh = ly0 + 11.4 if yy0 > 0 else -(ly0 + 11.4)
-        for x in s["sruba_x"]:
-            rail = sub(rail, cyl_z(2.25, x, yh, lz0 - 1, lz1 + 1))
-            f = sub(f, cyl_z(2.25, x, yh, -23.5, -11.0))
-        f = fuse(f, rail)
+    # otwory M4 w scianach (5 mm od krawedzi, do nitonakretki w prowadnicy)
+    for x in s["sruba_x"]:
+        for yy in (s["sruba_y"], -s["sruba_y"]):
+            f = sub(f, cyl_z(2.25, x, yy, -23.5, -4.7))
 
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),

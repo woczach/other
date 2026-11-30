@@ -29,9 +29,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
-- **Rama niska: 35 mm** — tylko obejma czopów. Ściany **10 mm**, **płyta górna
-  11 mm** na całą szerokość (z otworami Ø70 na tuleje) i **listwy montażowe
-  na całej długości** ramy — wszystko **jeden wydruk, jedna bryła**.
+- **Rama niska: 35 mm** — tylko obejma czopów. Ściany **10 mm** sięgają aż do
+  prowadnic, **płyta górna 11 mm** biegnie na całą szerokość i **wchodzi w ściany
+  na 10 mm** (narożnik to pełny klocek 10 × 10 mm). Jeden wydruk, jedna bryła.
   Czopy **30 mm pod blatem**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
@@ -69,12 +69,12 @@ dojść do otworu w ramieniu.
 |---|---|---|---|---|
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 165 × 180 × 85 | na płasko ścianą | 279 cm³ |
+| `Rama` | 1 | 165 × 180 × 85 | na płasko ścianą | 259 cm³ |
 | `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 178 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,58 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,56 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -113,11 +113,11 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
 
 - **prowadnice do blatu:** wkręty 4×16 prosto w istniejące otwory ścianki
   (wysuwasz prowadnicę i masz dostęp do łbów),
-- **rama do prowadnic:** listwy montażowe biegną **całą długością ramy**
-  (x −15…150) pod dolną ścianką prowadnicy, **4× M4×20 na stronę**
-  (x = 10, 55, 100, 140) w **nitonakrętki M4** w prowadnicy
-  (rozwiert Ø6, **nie w bieżni kul**). Płyta jest pod listwami wycięta,
-  więc **klucz dochodzi od dołu** bez przeszkód,
+- **rama do prowadnic:** ściany ramy (10 mm) sięgają do dolnej ścianki
+  prowadnicy na całej długości; **4× M4×20 na stronę** (x = 10/55/100/140,
+  y = ±85, czyli **5 mm od krawędzi**) w **nitonakrętki M4** w prowadnicy
+  (rozwiert Ø6, **nie w bieżni kul**). Śruby wkręcane **od dołu płyty**,
+  dostęp swobodny — bez żadnych wcięć w narożnikach,
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
 Rama jest niska — **35 mm** (tylko obejma czopów), bez żadnych słupków/dystansów —
