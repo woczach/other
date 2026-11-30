@@ -48,10 +48,9 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   (25 mm od krawędzi) + kwadrat **100 × 100** na jego przekątnych.
 - **Zabezpieczenie wałków:** wałek to **zwykły pręt Ø12** przycięty **na równo
   ze ścianami (180 mm)**, bez łba i bez nakrętki. Na zewnętrznej stronie każdej
-  ściany (rama i wspornik, przy każdym czopie) są **2 gniazda M3** (Ø4,2 × 5,7),
-  a na nich **płaska płytka 44 × 24 × 4**, która zamyka koniec wałka.
-  Śruby są **10 mm od powierzchni wałka** (16 mm od osi).
-  Płytek jest **8** (4 czopy × 2 strony).
+  ściany jest **jedna wielka płytka 180 × 43 × 4**, która zamyka **oba wałki**
+  danej bramy. Śruby **2 × M3 na każdy czop**, **10 mm od powierzchni wałka**
+  (16 mm od osi) → **4 płytki** (2 rama + 2 wspornik), **16 gniazd M3**.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -93,7 +92,8 @@ dojść do otworu w ramieniu.
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
 | `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 512 cm³ |
-| `Keeper` | 8 | 44 × 24 × 4 | płasko | 4,0 cm³ |
+| `KeeperRama` | 2 | 180 × 43 × 4 | płasko | 30,9 cm³ |
+| `KeeperWsp` | 2 | 180 × 43 × 4 | płasko | 30,7 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
 Razem ok. **2,09 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia

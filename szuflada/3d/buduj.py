@@ -183,13 +183,18 @@ def hex_prism(af, y0, y1, cx, cz):
     return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
 
 
-def make_keeper():
-    """Plaska plytka zamykajaca koniec walka - 2 x M3, bez zebra i kieszeni."""
-    k = P["baza"]["keeper"]
-    b = box(-k["w"] / 2, k["w"] / 2, 0, k["t"], -k["h"] / 2, k["h"] / 2)
-    for sx in (-k["x"], k["x"]):
-        b = sub(b, cyl_y(k["d3"] / 2, sx, 0, -1, k["t"] + 1))
-    return b
+def make_keeper(z0, z1, pz):
+    """Wielka plytka na calej zewnetrznej scianie - zamyka oba walki.
+
+    z0..z1 - zakres Z sciany, pz - wysokosc czopow; 2 x M3 na kazdy czop.
+    """
+    bb, k = P["baza"], P["baza"]["keeper"]
+    x0, x1 = bb["x"]
+    pl = box(x0, x1, 0, k["t"], z0, z1)
+    for px in (bb["A"][0], bb["B"][0]):
+        for sx in (-k["x"], k["x"]):
+            pl = sub(pl, cyl_y(k["d3"] / 2, px + sx, pz, -1, k["t"] + 1))
+    return pl
 
 
 def ring_boss(px, pz, y0, y1):
@@ -366,14 +371,15 @@ def main():
         pos=(C.x, 0, C.z))
 
     # ---------- plytki zabezpieczajace walki (8 szt.) ----------
-    keep = make_keeper()
     kt = P["baza"]["keeper"]["t"]
-    for tag, pt in (("A", A), ("B", Bp), ("C", C), ("D", D)):
-        for side, sy in (("L", -90.0), ("P", 90.0)):
-            kp = keep.copy()
-            kp = place(kp, (pt.x, sy if side == "P" else sy - kt, pt.z))
-            add(f"Keeper_{tag}{side}", kp, (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA",
-                printable=True)
+    kfr = make_keeper(P["baza"]["z"][0], P["baza"]["z"][1], P["baza"]["A"][1])
+    kpl = make_keeper(P["platforma"]["z"][0], P["platforma"]["z"][1], 0.0)
+    for side, sy in (("L", -90.0), ("P", 90.0)):
+        yy = sy if side == "P" else sy - kt
+        add(f"KeeperRama_{side}", place(kfr, (0.0, yy, 0.0)),
+            (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA", printable=True)
+        add(f"KeeperWsp_{side}", place(kpl, (C.x, yy, C.z)),
+            (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA", printable=True)
 
     # ---------- blokada: bolec w ramie przy czopie A ----------
     add("Bolec", make_pin(PX, PZ), (0.80, 0.20, 0.20, 1.0), "BLOKADA")
