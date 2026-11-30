@@ -1,8 +1,12 @@
-# Podnoszona podstawa klawiatury — wersja centralna z sektorem na ramieniu
+# Szuflada 1.0 — podnoszona podstawa klawiatury
 
 Model FreeCAD 1.1 pod druk na **Bambu A1 mini (180 × 180 × 180)**.
 Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
 **własną deskę** — 8 insertów **M4** od spodu (kwadraty **130** i **100**).
+
+**Wersja 1.0** — dwie bramy 180 × 180 (rama + wspornik jako lustro), jedno ramię
+na ogniwo, blokada sektorem **5 × Ø10**, wałki **Ø12** zamykane płytkami na
+inserty M3, blat na 8 insertach M4.
 
 ```
 3d/
@@ -11,10 +15,8 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   parametry3d.py               wszystkie wymiary
   obliczenia3d.py              kinematyka, siły, krok
   sprawdz.py                   kolizje + mieszczenie w 180 mm
-  podglad.py, kinematyka.png   podglądy
-  ramie_wymiary.png            rysunek ramienia B (widoki + przekrój)
-  platforma_wymiary.png        dolna brama — widok z góry (płyta, otwór, śruby)
-  wymiary.png, wymiary.py      rysunek poglądowy ze wszystkimi wymiarami (kody S/R/W/H)
+  podglad.py, podglad.png      render 4 widoków
+  wymiary.png, wymiary.py      rysunek poglądowy ze wszystkimi wymiarami (kody S/R/K/W/H)
   luzy.png, luzy.py            luzy i pasowania czopów (przekroje + detal)
   eksport/                     STEP złożenia + STEP/STL części
 ```
@@ -27,8 +29,8 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
 - W belce **3 otwory odchudzające przez wysokość** (stadium 26 × 60) — 19% mniej
   materiału, widoczne z góry i od dołu.
 - **Blokada: sektor indeksujący zintegrowany z tylnym ramieniem A** + bolec
-  w ramie. Sektor ma **5 otworów Ø10 na R60** (wypalone w ramieniu), bolec Ø6
-  wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
+  w ramie. Sektor ma **5 otworów Ø10 na R60** (wypalone w ramieniu), bolec **Ø10**
+  wchodzi w nie z boku (co 16°, bez potrzeby mikrodokładności). Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
 - **Rama = dwie ściany boczne 10 mm + JEDNA WIELKA PŁYTA 11 mm** u góry, która
@@ -89,30 +91,30 @@ dojść do otworu w ramieniu.
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A` | 1 | 157 × 152 × 75 | **na płasko** (sektor ±35° wokół osi) | 528 cm³ |
-| `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
-| `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
+| `Ramie_A` | 1 | 157 × 152 × 87 | **na płasko** (sektor ±40° wokół osi) | 536 cm³ |
+| `Ramie_B` | 1 | 157 × 152 × 87 | tuleją do góry (sektor wykadrowany) | 492 cm³ |
+| `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 518 cm³ |
 | `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 512 cm³ |
 | `KeeperRama` | 2 | 180 × 43 × 4 | płasko | 30,9 cm³ |
 | `KeeperWsp` | 2 | 180 × 43 × 4 | płasko | 30,7 cm³ |
-| `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
+| `Bolec` | 1 | Ø10 × 42 + uchwyt Ø20 | — (stal) | — |
 
-Razem ok. **2,09 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
-**~0,4–0,5 kg** filamentu.
+Razem ok. **2,18 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+**~0,55–0,65 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
 
-**Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
-**21 mm pod belkę**: sektor jest szerszy (±35°), więc schodzi niżej — pod belką
-potrzeba ~21 mm podpór (albo druk tuleją do góry z podporami pod sektorem).
+**Ramie_A** — **na płasko**, ale sektor jest symetryczny, więc schodzi
+**~26 mm pod belkę** — pod sektorem potrzeba ~26 mm podpór (albo druk tuleją
+do góry z podporami pod sektorem).
 Kieszenie łożysk są poziome — mostek ok. 6 mm; klej to kryje.
 **Ramie_B** — tuleją do góry (kieszenie pionowe, zero podpór), jak dotąd.
-Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
+Otwory Ø10 w sektorze są przelotowe przez 18 mm — czyste.
 
 ## 4. Montaż
 
-1. **Rama** do spodu blatu — 8 × M4×20 (lub wkręty 5×25) przez górną płytę;
-   tylna oś ~250 mm od krawędzi stołu.
+1. **Rama** do spodu blatu — **6 insertów M4** w płycie (od góry), śruby M4
+   wchodzą od góry przez blat; tylna oś ~250 mm od krawędzi stołu.
 2. **Łożyska wklej** w kieszenie ramion (Ø21,15) na **Loctite 638 / epoxy** —
    tuleja ma teraz **Ø35**, więc ścianka za kieszenią to **6,9 mm**; nie wciskaj
    łożyska na siłę, bo pierścień pęknie.
@@ -159,13 +161,12 @@ python3 sprawdz.py
 ## 6. Sprawdzone
 
 - **0 kolizji** w pozycji montażowej i w całym zakresie **26…90°** (sweep co 1°:
-  ramiona + sektor vs wspornik i rama; płyta wspornika ma otwór na ramię).
-- Bolec trafia w otwór na **wszystkich 9 pozycjach** (0 mm³).
-- Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
-  i 74° (7.)** — 0 mm³.
+  ramiona + sektor vs wspornik i rama).
+- Bolec trafia w otwór na **wszystkich 5 pozycjach** (26 / 42 / 58 / 74 / 90°)
+  — 0 mm³ na każdej.
 - Wszystkie części ≤ 180 mm (`Rama` ma dokładnie **180 × 180** mm — drukować na
   boku; jeśli slicer marudzi, zejdę o 1 mm).
-- `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
+- `podglad.png` — render 4 widoków; `wymiary.png` — rysunek z kodami; `luzy.png` — przekroje czopów.
 
 ## 7. BOM
 
