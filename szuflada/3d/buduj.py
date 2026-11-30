@@ -175,6 +175,24 @@ def make_arm(sector=False):
 HYE = P["ramie"]["hub_y"][0] + 0.2    # czoło pierscienia: 0,2 mm w łożysko
 
 
+def hex_prism(af, y0, y1, cx, cz):
+    """Szesciokat o rozmiarze pod klucz `af`, os wzdluz Y."""
+    rr = af / math.sqrt(3.0)
+    pts = [V(cx + rr * math.cos(math.radians(60 * i)), y0,
+             cz + rr * math.sin(math.radians(60 * i))) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(V(0, y1 - y0, 0))
+
+
+def make_keeper():
+    """Prostokatna plytka zabezpieczajaca walek - 2 x M3, w srodku szesciokat."""
+    k = P["baza"]["keeper"]
+    b = box(-k["w"] / 2, k["w"] / 2, 0, k["t"], -k["h"] / 2, k["h"] / 2)
+    b = sub(b, hex_prism(k["hex"], -1, k["t"] + 1, 0, 0))
+    for sx in (-k["x"], k["x"]):
+        b = sub(b, cyl_y(k["d3"] / 2, sx, 0, -1, k["t"] + 1))
+    return b
+
+
 def ring_boss(px, pz, y0, y1):
     """Pierscien opierajacy sie tylko o pierscien wewnetrzny lozyska (OD 14,5)."""
     return sub(cyl_y(7.25, px, pz, y0, y1), cyl_y(6.25, px, pz, y0 - 1, y1 + 1))
@@ -207,6 +225,10 @@ def make_frame():
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
+        k = b["keeper"]
+        for sx in (-k["x"], k["x"]):
+            f = sub(f, [cyl_y(k["d"] / 2, px + sx, pz, yl0 - 1, yl0 + k["gleb"]),
+                        cyl_y(k["d"] / 2, px + sx, pz, yr1 - k["gleb"], yr1 + 1)])
         # czopy dystansowe: tylko pierscien wewnetrzny lozyska
         f = fuse(f, [ring_boss(px, pz, yl1, HYE),
                      ring_boss(px, pz, -HYE, yr0)])
@@ -237,6 +259,10 @@ def make_bracket():
     for px in (0.0, p["dx"]):
         b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
+        k = P["baza"]["keeper"]
+        for sx in (-k["x"], k["x"]):
+            b = sub(b, [cyl_y(k["d"] / 2, px + sx, 0, yl0 - 1, yl0 + k["gleb"]),
+                        cyl_y(k["d"] / 2, px + sx, 0, yr1 - k["gleb"], yr1 + 1)])
         b = fuse(b, [ring_boss(px, 0, yl1, HYE),
                      ring_boss(px, 0, -HYE, yr0)])
 
@@ -291,6 +317,7 @@ def main():
     groups = {}
     for key, label in (("RAMA", "RAMA"), ("RAMIONA", "RAMIONA"),
                        ("PLATFORMA", "PLATFORMA"), ("BLOKADA", "BLOKADA"),
+                       ("ZABEZPIECZENIA", "ZABEZPIECZENIA"),
                        ("LOZYSKA", "LOZYSKA"), ("SRUBY", "SRUBY")):
         g = doc.addObject("App::DocumentObjectGroup", key)
         g.Label = label
@@ -338,6 +365,15 @@ def main():
 
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))
+
+    # ---------- plytki zabezpieczajace walki (8 szt.) ----------
+    keep = make_keeper()
+    for tag, pt in (("A", A), ("B", Bp), ("C", C), ("D", D)):
+        for side, sy in (("L", -90.0), ("P", 90.0)):
+            kp = keep.copy()
+            kp = place(kp, (pt.x, sy if side == "P" else sy - 8.0, pt.z))
+            add(f"Keeper_{tag}{side}", kp, (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA",
+                printable=True)
 
     # ---------- blokada: bolec w ramie przy czopie A ----------
     add("Bolec", make_pin(PX, PZ), (0.80, 0.20, 0.20, 1.0), "BLOKADA")

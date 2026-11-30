@@ -33,6 +33,9 @@ P = {
         "insert_y": 65.0,                   # 25 mm od bocznej krawedzi
         "insert_d": 6.2,                    # otwor pod insert M4
         "insert_gleb": 7.5,
+        # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
+        "keeper": {"w": 50.0, "h": 26.0, "t": 8.0, "hex": 19.6,
+                   "x": 16.5, "d3": 3.4, "d": 4.2, "gleb": 5.7},
     },
 
     # --- platforma (wspornik pod deske uzytkownika) ---
@@ -47,6 +50,9 @@ P = {
         "sruby2": 100.0,           # kwadrat wewnetrzny - na przekatnych 130
         "insert_d": 6.2,           # gniazda pod inserty M4 (od spodu)
         "insert_gleb": 7.5,
+        # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
+        "keeper": {"w": 50.0, "h": 26.0, "t": 8.0, "hex": 19.6,
+                   "x": 16.5, "d3": 3.4, "d": 4.2, "gleb": 5.7},
     },
 
     # --- mocowanie na prowadnicach PK-L-H45-300-B (plasko, u gory) ---

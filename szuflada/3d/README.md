@@ -46,6 +46,10 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   krawędzią ścian, 22,5 mm nad płytą (5,0 mm pod tulejami). **8 gniazd pod
   inserty M4** (Ø6,2 × 7,5, wiercone **od spodu**): kwadrat **130 × 130**
   (25 mm od krawędzi) + kwadrat **100 × 100** na jego przekątnych.
+- **Zabezpieczenie wałków:** na zewnętrznej stronie każdej ściany (rama i wspornik,
+  przy każdym czopie) są **2 gniazda M3** (Ø4,2 × 5,7) i **prostokątna płytka
+  50 × 26 × 8** z sześciokątem 19,6 A/F — nakrętka M12 wchodzi w ten sześciokąt
+  i nie może się odkręcić. Płytek jest **8** (4 czopy × 2 strony).
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -86,10 +90,11 @@ dojść do otworu w ramieniu.
 | `Ramie_A` | 1 | 157 × 152 × 75 | **na płasko** (sektor ±35° wokół osi) | 528 cm³ |
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
-| `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 513 cm³ |
+| `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 512 cm³ |
+| `Keeper` | 8 | 50 × 26 × 8 | płasko (sześciokąt do góry) | 7,6 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **2,05 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **2,11 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
@@ -168,5 +173,7 @@ python3 sprawdz.py
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Insert M4 do druku (wspornik ↔ deska) | 8 |
 | Śruba M4 (deska ↔ insert) | 8 |
+| Insert M3 do druku (płytki zabezpieczające) | 16 |
+| Wkręt M3 × 16 (płytka → insert) | 16 |
 | Insert M4 do druku (rama → blat) | 6 |
 | Śruba M4 (blat → insert) | 6 |
