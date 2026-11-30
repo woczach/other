@@ -25,8 +25,8 @@ P = {
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-15.0, 150.0),
         "y": (-88.0, 88.0),
-        "z": (-87.0, 0.0),
-        "stopka": (-8.0, 0.0),
+        "z": (-87.5, -44.5),     # niska rama: 35 mm na czopy + 8 mm plyta
+        "stopka": (-52.5, -44.5), # plyta laczaca sciany nad czopami
         "sruba_stol": 4.5,
     },
 
@@ -42,17 +42,17 @@ P = {
         "sruba_deska": 5.5,
     },
 
-    # --- mocowanie na prowadnicach PK-L-H45-300-B (na sztorc) ---
+    # --- mocowanie na prowadnicach PK-L-H45-300-B (plasko, u gory) ---
     "slizgi": {
-        "y": (88.0, 99.3),        # prowadnica 11,3 mm (na sztorc)
-        "z": (-50.3, -5.0),       # wysokosc 45,3 mm, 5 mm pod blatem
-        "x": (-103.8, 195.0),     # dlugosc 300 mm
-        "wsp_x": (-20.0, 145.0),  # katownik do blatu (165 mm)
-        "wsp_y": (99.3, 107.3),   # plyta katownika (8 mm)
-        "flans_y": (95.0, 115.0), # stopka katownika
-        "flans_z": (-5.0, 0.0),
-        "sruba_x": (5.0, 67.5, 130.0),
-        "m4": 4.5, "m4_w": 3.6, "drewno": 4.5,
+        "y": (61.5, 106.5),       # 45,3 mm szerokosci (plasko)
+        "z": (-14.3, -3.0),       # 11,3 mm wysokosci + 3 mm plyta
+        "x": (-103.8, 195.0),     # 300 mm
+        "plyta_x": (-20.0, 145.0),
+        "plyta_y": (49.0, 119.0),
+        "plyta_z": (-3.0, 0.0),
+        "ucho_x": (0.0, 48.0),    # slupki/uszka ramy
+        "ucho_z": (-12.7, -8.7),
+        "pin_y": 84.0,
     },
 
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---

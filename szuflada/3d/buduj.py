@@ -172,8 +172,27 @@ def make_arm(sector=False):
     return arm
 
 
+def make_slide(y0, y1):
+    """Uproszczony model prowadnicy (kanal C + dolna scianka) plasko."""
+    s = P["slizgi"]
+    x0, x1 = s["x"]
+    z0, z1 = s["z"]
+    t = 1.2
+    b = box(x0, x1, y0, y1, z1 - t, z1)
+    b = fuse(b, [box(x0, x1, y0, y0 + t, z0, z1 - t),
+                 box(x0, x1, y1 - t, y1, z0, z1 - t)])
+    dw0, dw1 = z1 - 3.7, z1 - 5.7
+    b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
+    yc = (y0 + y1) / 2
+    for x in s["ucho_x"]:
+        for yy in (yc - 9.0, yc + 9.0):
+            b = sub(b, cyl_z(2.25, x + 6, yy, z1 - t - 1, z1 + 1))
+        b = sub(b, cyl_z(3.0, x + 6, yc, dw1 - 1, dw0 + 1))
+    return b
+
+
 def make_frame():
-    """Rama: dwie sciany boczne z otworami na sworznie + stopka do stolu."""
+    """Niska rama: dwie sciany tylko wokol czopow + slupki z uszkami do prowadnic."""
     b = P["baza"]
     x0, x1 = b["x"]
     y0, y1 = b["y"]
@@ -186,15 +205,37 @@ def make_frame():
         box(x0, x1, yr0, yr1, z0, z1),
         box(x0 + 5, x1 - 5, y0, y1, fz0, fz1),
     ])
-    f = sub(f, [box(x0 + 22, x1 - 12, yl0 - 1, yl1 + 1, -58, -18),
-                box(x0 + 22, x1 - 12, yr0 - 1, yr1 + 1, -58, -18)])
+
+    # slupki + uszka do prowadnic (tylko gora)
+    s = P["slizgi"]
+    for sx in s["ucho_x"]:
+        for yy in (yl0, yr0):
+            f = fuse(f, box(sx, sx + 12, yy, yy + 8, z1, s["ucho_z"][0]))
+            f = fuse(f, box(sx - 4, sx + 20, yy, yy + 8,
+                            s["ucho_z"][0], s["ucho_z"][1]))
+            f = sub(f, cyl_z(2.25, sx + 6, yy + 4,
+                             s["ucho_z"][0] - 1, s["ucho_z"][1] + 1))
+
     for px, pz in (b["A"], b["B"]):
         f = sub(f, [cyl_y(6.25, px, pz, yl0 - 1, yl1 + 1),
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
-    for sx in (x0 + 20, (x0 + x1) / 2, x1 - 20):
-        for sy in (y0 + 20, y1 - 20):
-            f = sub(f, cyl_z(b["sruba_stol"] / 2, sx, sy, fz0 - 1, fz1 + 1))
     return f
+
+
+def make_desk_plate():
+    """Plyta pod blat: prowadnica na pinach, 4 wkrety na krawedziach."""
+    s = P["slizgi"]
+    x0, x1 = s["plyta_x"]
+    y0, y1 = s["plyta_y"]
+    z0, z1 = s["plyta_z"]
+    b = box(x0, x1, y0, y1, z0, z1)
+    for x in s["ucho_x"]:
+        for yy in (s["pin_y"] - 9.0, s["pin_y"] + 9.0):
+            b = sub(b, cyl_z(2.25, x + 6, yy, z0 - 1, z1 + 1))
+            b = fuse(b, cyl_z(2.0, x + 6, yy, z0 - 3.0, z0))
+        for yy in (y0 + 5.0, y1 - 5.0):
+            b = sub(b, cyl_z(2.25, x + 6, yy, z0 - 1, z1 + 1))
+    return b
 
 
 def make_bracket():
@@ -329,14 +370,8 @@ def main():
 
     # ---------- rama ----------
     frame = make_frame()
-    # otwory na sruby prowadnic (na sztorc, po bokach)
-    s = P["slizgi"]
-    zsr = (s["z"][0] + s["z"][1]) / 2
-    for px in s["sruba_x"]:
-        for yy0, yy1 in ((-88.0, -80.0), (80.0, 88.0)):
-            frame = sub(frame, cyl_y(s["m4_w"] / 2, px, zsr, yy0 - 1, yy1 + 1))
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
-    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 10.0, -87.0))
+    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 10.0, P["baza"]["z"][0]))
     frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
     frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 90.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
@@ -347,21 +382,18 @@ def main():
     add("Ramie_B", make_arm(), (0.75, 0.62, 0.38, 1.0), "RAMIONA",
         pos=(Bp.x, 0, Bp.z), rotation=rot)
 
-    # ---------- platforma ----------
+    # ---------- platforma + prowadnice ----------
+    s = P["slizgi"]
     for tag, sy in (("L", -1), ("P", 1)):
-        sy0, sy1 = s["y"]
-        yy0, yy1 = (sy * sy1, sy * sy0) if sy > 0 else (-sy1, -sy0)
-        add(f"Prowadnica_{tag}", box(s["x"][0], s["x"][1], yy0, yy1,
-                                     s["z"][0], s["z"][1]),
+        y0, y1 = s["y"]
+        z0, z1 = s["z"]
+        yy0, yy1 = (y0, y1) if sy > 0 else (-y1, -y0)
+        add(f"Prowadnica_{tag}", make_slide(yy0, yy1),
             (0.60, 0.62, 0.65, 1.0), "SLIZGI", printable=False)
-        by0, by1 = s["wsp_y"]
-        fy0, fy1 = s["flans_y"]
+        pl = make_desk_plate()
         if sy < 0:
-            by0, by1, fy0, fy1 = -by1, -by0, -fy1, -fy0
-        bkt = make_slide_bracket()
-        if sy < 0:
-            bkt = bkt.mirror(App.Vector(0, 0, 0), App.Vector(0, 1, 0))
-        add(f"Katownik_{tag}", bkt, (0.55, 0.60, 0.66, 1.0), "SLIZGI")
+            pl = pl.mirror(App.Vector(0, 0, 0), App.Vector(0, 1, 0))
+        add(f"Plyta_slizgu_{tag}", pl, (0.55, 0.60, 0.66, 1.0), "SLIZGI")
 
     add("Wspornik", make_bracket(), (0.62, 0.70, 0.78, 1.0), "PLATFORMA",
         pos=(C.x, 0, C.z))
