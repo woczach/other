@@ -24,9 +24,10 @@ P = {
         "A": (0.0, -30.0), "B": (135.0, -30.0),
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-15.0, 150.0),
-        "y": (-88.0, 88.0),
+        "y": (-90.0, 90.0),
+        "sciana": 10.0,          # grubosc scian ramy
         "z": (-47.5, -12.5),     # niska rama: tylko obejma czopow
-        "stopka": (-55.5, -47.5), # plyta laczaca sciany pod czopami
+        "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
         "sruba_stol": 4.5,
     },
 
@@ -47,8 +48,8 @@ P = {
         "y": (61.5, 106.5),       # 45,3 mm szerokosci (plasko)
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
-        "ucho_x": (0.0, 48.0),    # slupki/uszka ramy
-        "ucho_z": (-15.3, -11.3),
+        "ucho_x": (48.0, 92.0),   # uszka do prowadnic (do wewnatrz)
+        "ucho_z": (-9.7, -5.7),
         "pin_y": 84.0,
     },
 

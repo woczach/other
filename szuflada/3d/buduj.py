@@ -185,7 +185,7 @@ def make_slide(y0, y1):
     b = fuse(b, box(x0, x1, y0, y1, dw1, dw0))
     yc = (y0 + y1) / 2
     for x in s["ucho_x"]:
-        b = sub(b, cyl_z(3.0, x + 6, yc, dw1 - 1, dw0 + 1))
+        b = sub(b, cyl_z(3.0, x + 10, yc - math.copysign(9.6, yc), dw1 - 1, dw0 + 1))
     # otwory do wkretow w blat (istniejace w prowadnicy)
     for xx, yy in ((-63.0, yc - 9.0), (-63.0, yc + 9.0), (66.0, yc), (189.0, yc)):
         b = sub(b, cyl_z(2.25, xx, yy, z1 - t - 1, z1 + 1))
@@ -199,21 +199,23 @@ def make_frame():
     y0, y1 = b["y"]
     z0, z1 = b["z"]
     fz0, fz1 = b["stopka"]
-    yl0, yl1 = y0, y0 + 8.0
-    yr0, yr1 = y1 - 8.0, y1
+    w = b.get("sciana", 8.0)
+    yl0, yl1 = y0, y0 + w
+    yr0, yr1 = y1 - w, y1
 
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
-        box(92.0, 117.0, y0, y1, -53.0, -47.5),  # mostek miedzy scianami
+        box(92.0, 117.0, y0, y1, fz0, fz1),  # mostek miedzy scianami (10 mm)
     ])
 
     # slupki + uszka do prowadnic (tylko gora)
     s = P["slizgi"]
     for sx in s["ucho_x"]:
-        for yy in (yl0, yr0):
-            f = fuse(f, box(sx - 4, sx + 20, yy, yy + 8,
+        for y0t, y1t in ((63.0, 80.0), (-80.0, -63.0)):
+            f = fuse(f, box(sx, sx + 20, y0t, y1t,
                             s["ucho_z"][0], s["ucho_z"][1]))
-            f = sub(f, cyl_z(2.25, sx + 6, yy + 4,
+            yh = 74.4 if y0t > 0 else -74.4
+            f = sub(f, cyl_z(2.25, sx + 10, yh,
                              s["ucho_z"][0] - 1, s["ucho_z"][1] + 1))
 
     for px, pz in (b["A"], b["B"]):
