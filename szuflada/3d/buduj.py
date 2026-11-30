@@ -240,21 +240,15 @@ def make_bracket():
         b = fuse(b, [ring_boss(px, 0, yl1, HYE),
                      ring_boss(px, 0, -HYE, yr0)])
 
-    # 4 sruby do blatu (od spodu): Ø5,5 + stozek na leb
+    # gniazda pod inserty M4, wiercone OD SPODU (tam lezy blat):
+    # kwadrat 130 (25 mm od krawedzi) + kwadrat 100 na jego przekatnych
     cx = (x0 + x1) / 2
-    r = p["sruby"] / 2
-    for sx in (cx - r, cx + r):
-        for sy in (-r, r):
-            b = sub(b, cyl_z(p["sruba_deska"] / 2, sx, sy, pz0 - 1, pz1 + 1))
-            # stozek na leb z obu stron - wkrecanie z tej strony, z ktorej trzeba
-            b = sub(b, Part.makeCone(p["podfrez"] / 2 + 0.1,
-                                     p["sruba_deska"] / 2,
-                                     p["podfrez_h"] + 0.1,
-                                     V(sx, sy, pz0 - 0.1)))
-            b = sub(b, Part.makeCone(p["sruba_deska"] / 2,
-                                     p["podfrez"] / 2 + 0.1,
-                                     p["podfrez_h"] + 0.1,
-                                     V(sx, sy, pz1 - p["podfrez_h"])))
+    for sq in (p["sruby"], p["sruby2"]):
+        r = sq / 2
+        for sx in (cx - r, cx + r):
+            for sy in (-r, r):
+                b = sub(b, cyl_z(p["insert_d"] / 2, sx, sy,
+                                 pz0 - 1.0, pz0 + p["insert_gleb"]))
     return b
 
 

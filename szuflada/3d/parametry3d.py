@@ -43,10 +43,10 @@ P = {
         "sciana": 10.0,            # sciany jak w ramie
         "z": (-23.0, 19.8),        # sciany (gora 19,8 nad czopem)
         "plyta_z": (-33.8, -22.5), # plyta 11,3 mm na dole, 5 mm pod tulejami
-        "sruby": 130.0,            # kwadrat 130 x 130 do blatu (25 mm od krawedzi)
-        "sruba_deska": 5.5,        # M5 od spodu
-        "podfrez": 11.0,
-        "podfrez_h": 2.75,
+        "sruby": 130.0,            # kwadrat zewnetrzny (25 mm od krawedzi)
+        "sruby2": 100.0,           # kwadrat wewnetrzny - na przekatnych 130
+        "insert_d": 6.2,           # gniazda pod inserty M4 (od spodu)
+        "insert_gleb": 7.5,
     },
 
     # --- mocowanie na prowadnicach PK-L-H45-300-B (plasko, u gory) ---

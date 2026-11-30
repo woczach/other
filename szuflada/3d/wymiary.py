@@ -165,15 +165,19 @@ for px in (0, pl["dx"]):
     for dx, dz in ((15, 0), (0, 15)):
         axB.add_line(Line2D([px - dx, px + dx], [-dz, dz], color=C_HID,
                             lw=0.5, ls=(0, (9, 2, 2, 2)), zorder=6))
-for sx in (cx - R, cx + R):
-    for sy in (-R, R):
-        axB.add_patch(Circle((sx, sy), 5.5, fill=False, ec=C_RED, lw=0.8,
-                             ls=(0, (3, 2)), zorder=8))
-        axB.add_patch(Circle((sx, sy), 2.75, facecolor=C_RED, edgecolor="none", zorder=9))
+R2 = pl["sruby2"] / 2
+for dy in (-1, 1):
+    axB.add_line(Line2D([cx - R, cx + R], [dy * R, -dy * R], color=C_RED,
+                        lw=0.5, ls=(0, (8, 3)), zorder=5, alpha=0.6))
+for sqR in (R, R2):
+    for sx in (cx - sqR, cx + sqR):
+        for sy in (-sqR, sqR):
+            axB.add_patch(Circle((sx, sy), 3.1, facecolor=C_RED,
+                                 edgecolor="#5a120e", lw=0.6, zorder=9))
 
 dim_h(axB, -30, 150, -114, "180", code="W1", ext=[(-30, -90), (150, -90)])
 dim_v(axB, -90, 90, -66, "180", code="W2", ext=[(-90, -30), (90, -30)])
-dim_h(axB, 0, pl["dx"], -64, "135", code="W4", ext=[(0, -13), (pl["dx"], -13)])
+dim_h(axB, 0, pl["dx"], 10, "135", code="W4", ext=[(0, 13), (pl["dx"], 13)])
 dim_v(axB, 80, 90, 182, "10", code="W3", ext=[(80, 150), (90, 150)], dx=1.1,
       left=False)
 lead(axB, "W5  Ø35", (5, 5), (-78, -6), rad=0.2)
@@ -183,12 +187,16 @@ dim_h(axB, cx - R, cx + R, -104, f"{2*R:.0f}", code="S6", color=C_RED,
       ext=[(cx - R, -R - 5.5), (cx + R, -R - 5.5)], dy=1.0, up=True)
 dim_v(axB, -R, R, -42, f"{2*R:.0f}", code="S6", color=C_RED,
       ext=[(-R, cx - R - 5.5), (R, cx - R - 5.5)], dx=1.1, left=True)
+dim_h(axB, cx - R2, cx + R2, -R2 - 10, f"{2*R2:.0f}", code="S7", color=C_RED,
+      ext=[(cx - R2, -R2 - 5.5), (cx + R2, -R2 - 5.5)], dy=1.0, up=True)
+dim_v(axB, -R2, R2, cx + 12, f"{2*R2:.0f}", code="S7", color=C_RED,
+      ext=[(-R2, cx + R2 + 5.5), (R2, cx + R2 + 5.5)], dx=1.1, left=False)
 dim_h(axB, -30, cx - R, 106, "25", color=C_RED, ext=[(-30, 90), (cx - R, R + 5.5)],
       dy=-1.0, up=False)
 dim_h(axB, cx + R, 150, 106, "25", color=C_RED, ext=[(cx + R, R + 5.5), (150, 90)],
       dy=-1.0, up=False)
 axB.text(cx, 116, "S7 — 25 od krawędzi", fontsize=8.6, ha="center", color=C_RED)
-lead(axB, "S6  4 × M5\nØ5,5 + stożek Ø11", (cx - R + 3, R + 3), (16, 44),
+lead(axB, "S5  8 × insert M4\nØ6,2 × 7,5 od spodu", (cx - R + 3, R + 3), (8, 40),
      rad=0.1, fs=7.8, color=C_RED)
 
 code_tag(axB, -82, 124, "B — WIDOK Z GÓRY: WSPORNIK (dolna brama)", ha="left", fs=10.0)
@@ -265,10 +273,10 @@ ROWS = [
     ("S2", "rzędy od przedniej krawędzi", "35 · 51 · 131"),
     ("S3", "rząd Y (szerokość)", "±65 (130)"),
     ("S4", "od bocznej krawędzi", "25"),
-    ("S5", "M5 wspornik → blat", "4 szt. · Ø5,5"),
-    ("S6", "kwadrat S5", "130 × 130"),
-    ("S7", "S5 od krawędzi płyty", "25 (każda)"),
-    ("S8", "stożek na łeb", "Ø11 × 2,75, 2 strony"),
+    ("S5", "insert M4 we wsporniku (od spodu)", "8 szt. · Ø6,2 × 7,5"),
+    ("S6", "kwadrat zewnętrzny", "130 × 130"),
+    ("S7", "kwadrat wewnętrzny (na przekątnych)", "100 × 100"),
+    ("S8", "od krawędzi płyty", "25"),
     ("H", "RAMA", ""),
     ("R1", "szerokość", "180"),
     ("R2", "głębokość", "180"),

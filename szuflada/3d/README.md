@@ -2,7 +2,7 @@
 
 Model FreeCAD 1.1 pod druk na **Bambu A1 mini (180 × 180 × 180)**.
 Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
-**własną deskę** — 4 × M5 od spodu, w kwadracie **140 × 140**.
+**własną deskę** — 8 insertów **M4** od spodu (kwadraty **130** i **100**).
 
 ```
 3d/
@@ -43,8 +43,9 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
   Dzięki temu ramię nie jeździ wzdłuż czopa, a obraca się bez tarcia o ściany.
 - **Dolna brama (Wspornik) = lustro ramy:** dwie ściany **10 mm** + **jedna
   płyta 11,3 mm na dole**, 180 × 180, bez trapezu. Czopy 19,8 mm pod górną
-  krawędzią ścian, 22,5 mm nad płytą (5,0 mm pod tulejami). **4 × M5** w kwadracie **140 × 140**
-  (Ø5,5 + stożek) — blat przykręcany **od spodu**, leży na płycie między ścianami.
+  krawędzią ścian, 22,5 mm nad płytą (5,0 mm pod tulejami). **8 gniazd pod
+  inserty M4** (Ø6,2 × 7,5, wiercone **od spodu**): kwadrat **130 × 130**
+  (25 mm od krawędzi) + kwadrat **100 × 100** na jego przekątnych.
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
   **bez żadnego kółka**.
@@ -109,8 +110,8 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
    łożyska na siłę, bo pierścień pęknie.
 3. **Ramiona** na sworzniach Ø12: sworzeń przez ścianę ramy, łożysko, tuleję
    ramienia, drugie łożysko i drugą ścianę.
-4. **Wspornik** na końcach ramion, potem **Twoja deska** — 4 × M5 od spodu
-   (przez otwory Ø5,5 z podfrezowaniem), kwadrat 140 × 140.
+4. **Wspornik** na końcach ramion, potem **Twoja deska** — wkręcana od spodu
+   w 8 insertów M4 (kwadraty 130 i 100).
 5. **Bolec** w wykuszu ramy (pod dolną krawędzią ściany, przy czopie A) —
    sprężyna dociska, uchwyt wyciąga.
    Sektor jest już częścią ramienia — nie ma nic do dokręcania ani ustawiania.
@@ -165,6 +166,7 @@ python3 sprawdz.py
 | Łożysko 6801-2RS | 8 (+2 zapas) |
 | Sworzeń Ø12 × 190 + nakrętki | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
-| Śruba M5 (deska ↔ płyta wspornika, od spodu) | 4 |
+| Insert M4 do druku (wspornik ↔ deska) | 8 |
+| Śruba M4 (deska ↔ insert) | 8 |
 | Insert M4 do druku (rama → blat) | 6 |
 | Śruba M4 (blat → insert) | 6 |
