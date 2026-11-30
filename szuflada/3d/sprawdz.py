@@ -69,7 +69,9 @@ for ang in range(int(KMIN), int(KMAX) + 1, 8):
 print("\n=== ramiona + sektor vs reszta, wybrane polozenia ===")
 arm_s, arm_p = B.make_arm(sector=True), B.make_arm()
 pin = sh("Bolec")
-for ang in (KMIN, 34, 50, 58, 74, 90):
+POZ = [P["baza"]["kat_min"] + i * P["blokada"]["kat_step"]
+       for i in range(P["blokada"]["liczba"])]
+for ang in POZ:
     rot = App.Rotation(App.Vector(0, 1, 0), ang)
     p = pose(ang)
     dC = p - C0

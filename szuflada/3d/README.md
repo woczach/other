@@ -27,7 +27,7 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
 - W belce **3 otwory odchudzające przez wysokość** (stadium 26 × 60) — 19% mniej
   materiału, widoczne z góry i od dołu.
 - **Blokada: sektor indeksujący zintegrowany z tylnym ramieniem A** + bolec
-  w ramie. Sektor ma **9 otworów Ø6 na R60** (wypalone w ramieniu), bolec Ø6
+  w ramie. Sektor ma **5 otworów Ø10 na R60** (wypalone w ramieniu), bolec Ø6
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
@@ -78,12 +78,12 @@ dojść do otworu w ramieniu.
 | skok pionowy | **68,5 mm** |
 | wysuw (przód–tył) | **109,7 mm** |
 | blat (z deską 18 mm) | **103 → 172 mm pod spodem blatu** |
-| pozycje | **9** (co 8°) |
-| krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
+| pozycje | **5** (co 16°) |
+| krok | **28,2 mm (góra) … 4,7 mm (dół)**, średnio 17,1 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
-| bolec Ø6 | ścinanie 4,8 MPa |
+| bolec Ø10 | ścinanie 1,7 MPa |
 | bolec (punkt) | A + R60 pod kątem **−58°** |
-| sektor (lokalnie) | **−35° … +35°** (symetryczny do osi ramienia) |
+| sektor (lokalnie) | **−40° … +40°** (symetryczny do osi ramienia) |
 
 ## 3. Części do druku
 
@@ -173,7 +173,7 @@ python3 sprawdz.py
 |---|---|
 | Łożysko 6801-2RS | 8 (+2 zapas) |
 | Pręt Ø12 h6 × 180 (na 4 wałki: 72 cm) | 4 |
-| Bolec Ø6 + sprężyna + uchwyt | 1 |
+| Bolec Ø10 + sprężyna + uchwyt (Ø20) | 1 |
 | Insert M4 do druku (wspornik ↔ deska) | 8 |
 | Śruba M4 (deska ↔ insert) | 8 |
 | Insert M3 do druku (płytki zabezpieczające) | 8 |

@@ -69,14 +69,14 @@ P = {
 
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
-        "r_out": 65.0,           # promien zewnetrzny sektora
+        "r_out": 68.0,           # promien zewnetrzny sektora (grubszy)
         "y": (58.0, 76.0),       # sektor rowno z koncem tulei
-        "otwor": 6.0,            # otwory indeksujace
+        "otwor": 10.0,           # otwory indeksujace - grube
         "r_holes": 60.0,
-        "liczba": 9,
-        "kat_start": -32.0,      # 9 otworow co 8 st., srodkowy na osi ramienia
-        "kat_step": 8.0,
-        "sektor": (-35.0, 35.0), # plyta symetryczna wzgledem osi ramienia
+        "liczba": 5,
+        "kat_start": -32.0,      # 5 otworow co 16 st., srodkowy na osi ramienia
+        "kat_step": 16.0,
+        "sektor": (-40.0, 40.0), # plyta symetryczna wzgledem osi ramienia
         "pin_kat": -58.0,        # kierunek bolca od czopa A
         "pin_baza": "A",
     },

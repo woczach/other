@@ -283,13 +283,13 @@ def make_bracket():
 
 
 def make_pin(px, pz):
-    return fuse(cyl_y(3.0, px, pz, 62.0, 97.0),
-                cyl_y(8.0, px, pz, 97.0, 104.0))
+    return fuse(cyl_y(5.0, px, pz, 62.0, 97.0),
+                cyl_y(10.0, px, pz, 97.0, 104.0))
 
 
 def make_spring(px, pz):
-    return sub(cyl_y(5.4, px, pz, 89.0, 97.0),
-               cyl_y(4.2, px, pz, 88.0, 98.0))
+    return sub(cyl_y(7.0, px, pz, 90.0, 97.0),
+               cyl_y(5.6, px, pz, 89.0, 98.0))
 
 
 def make_bolt(length, head_d=19.0, head_h=5.0, shaft_d=12.0):
@@ -358,7 +358,7 @@ def main():
         V(PX + 16.0, 80.0, PZ - 10.0), V(PX - 16.0, 80.0, PZ - 10.0),
         V(PX - 22.0, 80.0, -60.0)])
     frame = fuse(frame, Part.Face(poly).extrude(V(0, 10, 0)))
-    frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 91.0))
+    frame = sub(frame, cyl_y(5.1, PX, PZ, 75.0, 91.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
     # ---------- ramiona ----------
