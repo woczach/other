@@ -29,8 +29,9 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
   wchodzi w nie z boku. Sektor jest **symetryczny względem osi ramienia** —
   środkowy otwór leży dokładnie na osi belki. **Bez tarczy, bez wkrętów
   dociskowych, bez poślizgu.**
-- **Rama niska: 43 mm** — tylko obejma czopów (tuleje Ø35 mieszczą się w środku),
-  u góry 4 słupki z uszkami do prowadnic. Czopy **70 mm pod blatem**.
+- **Rama niska: 35 mm** — tylko obejma czopów (tuleje Ø35 mieszczą się w środku),
+  uszka do prowadnic bezpośrednio na górnej krawędzi, mostek między ścianami.
+  Czopy **30 mm pod blatem**.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
 ### Dlaczego sektor w ramieniu, a nie tarcza na tulei
@@ -48,7 +49,7 @@ dojść do otworu w ramieniu.
 
 | | |
 |---|---|
-| A / B | (0, −70) / (135, −70) |
+| A / B | (0, −30) / (135, −30) |
 | L | 122 mm |
 | kąt | **26° … 90°** (ramię pionowo na dole) |
 | skok pionowy | **68,5 mm** |
@@ -67,12 +68,12 @@ dojść do otworu w ramieniu.
 |---|---|---|---|---|
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
-| `Rama` | 1 | 165 × 176 × 125 | na płasko ścianą | 334 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 110 | na płasko ścianą | 193 cm³ |
+| `Rama` | 1 | 165 × 176 × 80 | na płasko ścianą | 123 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 150 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,65 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,40 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
@@ -114,8 +115,9 @@ Prowadnice leżą **płasko** bezpośrednio pod blatem (45,3 mm w poziomie,
   (przewiercić Ø6 w ściance, **nie w bieżni kul**),
 - wysuw **296 mm**; 2 prowadnice zostają w zapasie.
 
-Rama jest niska — **43 mm** (tylko obejma czopów) + 2 słupki do uszek.
-Czopy zostają 70 mm pod blatem, więc blat **35–104 mm** — bez zmian.
+Rama jest niska — **35 mm** (tylko obejma czopów), bez żadnych słupków/dystansów —
+uszka siedzą bezpośrednio na jej górnej krawędzi. Czopy są **30 mm pod blatem**,
+a wspornik deski podnosi blat o 30 mm, więc blat **35–104 mm** — bez zmian.
 
 ## 5. Edycja
 
@@ -134,7 +136,7 @@ python3 sprawdz.py
 - Bolec trafia w otwór na **wszystkich 9 pozycjach** (0 mm³).
 - Bolec trafia w otwór przy **26° (1.), 50° (środkowy, na osi ramienia)
   i 74° (7.)** — 0 mm³.
-- Wszystkie części ≤ 180 mm (największa: `Rama` 165 × 176 × 125).
+- Wszystkie części ≤ 180 mm (największa: `Wspornik` 175 × 176, `Rama` 165 × 176).
 - Prowadnice i kątowniki sprawdzone w pozycji montażowej — **0 kolizji**.
 - `podglad.png` — render; `kinematyka.png` — sektor i bolec w 3 położeniach.
 

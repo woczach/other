@@ -204,14 +204,13 @@ def make_frame():
 
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
-        box(x0 + 5, x1 - 5, y0, y1, fz0, fz1),
+        box(92.0, 117.0, y0, y1, -53.0, -47.5),  # mostek miedzy scianami
     ])
 
     # slupki + uszka do prowadnic (tylko gora)
     s = P["slizgi"]
     for sx in s["ucho_x"]:
         for yy in (yl0, yr0):
-            f = fuse(f, box(sx, sx + 12, yy, yy + 8, z1, s["ucho_z"][0]))
             f = fuse(f, box(sx - 4, sx + 20, yy, yy + 8,
                             s["ucho_z"][0], s["ucho_z"][1]))
             f = sub(f, cyl_z(2.25, sx + 6, yy + 4,
@@ -224,52 +223,21 @@ def make_frame():
 
 
 def make_bracket():
-    """Wspornik platformy: dwie sciany (tyl skoszony pod rame) + plyta."""
+    """Wspornik platformy: dwie sciany + plyta pod deske."""
     p = P["platforma"]
     x0, x1 = p["x"]
     z0, z1 = p["z"]
     yl0, yl1 = -88.0, -80.0
     yr0, yr1 = 80.0, 88.0
 
-    # gorna krawedz sciany od tylu musi zostac ponizej ramy przy 26 st.
-    b = P["baza"]
-    kmin = math.radians(b["kat_min"])
-    zs = b["z"][0] - (b["A"][1] - P["ramie"]["L"] * math.sin(kmin))
-    xt, xs = 60.0, 95.0
-
-    prof = [V(x0, yl0, z0), V(x1, yl0, z0), V(x1, yl0, z1), V(xs, yl0, z1),
-            V(xt, yl0, zs), V(x0, yl0, zs)]
-    wl = Part.Face(Part.makePolygon(prof + [prof[0]])).extrude(V(0, yl1 - yl0, 0))
-    wr = wl.copy()
-    wr.translate(V(0, yr0 - yl0, 0))
-    bkt = fuse(wl, [wr])
-
+    b = fuse(box(x0, x1, yl0, yl1, z0, z1), [box(x0, x1, yr0, yr1, z0, z1)])
     for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
-        bkt = sub(bkt, box(75, 140, yy0 - 1, yy1 + 1, -22, 42))
-
+        b = sub(b, box(75, 140, yy0 - 1, yy1 + 1, -22, 20))
     for px in (0.0, p["dx"]):
-        bkt = sub(bkt, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
-                        cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
+        b = sub(b, [cyl_y(6.25, px, 0, yl0 - 1, yl1 + 1),
+                    cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
     for sy in (-84.0, 84.0):
-        bkt = sub(bkt, cyl_x(3.25, sy, 67.0, x1 - 12, x1 + 2))
-    return bkt
-
-
-def make_slide_bracket():
-    """Katownik do blatu pod prowadnice (na sztorc): plyta + stopka."""
-    s = P["slizgi"]
-    x0, x1 = s["wsp_x"]
-    y0, y1 = s["wsp_y"]
-    z0, z1 = s["z"]
-    fy0, fy1 = s["flans_y"]
-    fz0, fz1 = s["flans_z"]
-
-    b = box(x0, x1, y0, y1, z0, z1)
-    b = fuse(b, box(x0, x1, fy0, fy1, fz0, fz1))
-    zc = (z0 + z1) / 2
-    for x in s["sruba_x"]:
-        b = sub(b, cyl_y(s["m4_w"] / 2, x, zc, y0 - 1, y1 + 1))
-        b = sub(b, cyl_z(s["drewno"] / 2, x, (fy0 + fy1) / 2, fz0 - 1, fz1 + 1))
+        b = sub(b, cyl_x(3.25, sy, 27.0, x1 - 12, x1 + 2))
     return b
 
 

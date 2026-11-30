@@ -21,12 +21,12 @@ P = {
 
     # --- baza ---
     "baza": {
-        "A": (0.0, -70.0), "B": (135.0, -70.0),
+        "A": (0.0, -30.0), "B": (135.0, -30.0),
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-15.0, 150.0),
         "y": (-88.0, 88.0),
-        "z": (-87.5, -44.5),     # niska rama: 35 mm na czopy + 8 mm plyta
-        "stopka": (-52.5, -44.5), # plyta laczaca sciany nad czopami
+        "z": (-47.5, -12.5),     # niska rama: tylko obejma czopow
+        "stopka": (-55.5, -47.5), # plyta laczaca sciany pod czopami
         "sruba_stol": 4.5,
     },
 
@@ -34,9 +34,9 @@ P = {
     "platforma": {
         "dx": 135.0,
         "x": (-8.0, 167.0),
-        "z": (-40.0, 70.0),
+        "z": (-40.0, 30.0),
         "plyta_x": (167.0, 235.0),       # osobna plyta pod deske
-        "plyta_z": (64.0, 70.0),
+        "plyta_z": (24.0, 30.0),
         "sruby_x": (185.0, 220.0),       # 4 sruby do deski
         "sruby_y": (-50.0, 50.0),
         "sruba_deska": 5.5,
@@ -48,7 +48,7 @@ P = {
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
         "ucho_x": (0.0, 48.0),    # slupki/uszka ramy
-        "ucho_z": (-9.7, -5.7),
+        "ucho_z": (-15.3, -11.3),
         "pin_y": 84.0,
     },
 

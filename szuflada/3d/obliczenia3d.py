@@ -44,7 +44,7 @@ for i in range(n):
     ph = math.radians(ang)
     c = C(ph)
     step = abs(L * (math.sin(ph + DEG) - math.sin(ph)))
-    print(f"{ang:6.1f} {c[1] + 88:9.1f} {c[0]:8.1f} {pin_force(ph, WTO):7.1f}"
+    print(f"{ang:6.1f} {c[1] + 48:9.1f} {c[0]:8.1f} {pin_force(ph, WTO):7.1f}"
           f" {step:7.1f}")
 
 lo = math.radians(BAZ["kat_min"])
