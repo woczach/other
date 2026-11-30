@@ -129,9 +129,9 @@ dim_h(axA, 0, 135, -56, "135", code="R4", ext=[(0, ZA - 13), (135, ZA - 13)])
 dim_h(axA, -30, 0, -98, "30", code="R5", ext=[(-30, -90), (0, ZA - 13)])
 dim_h(axA, 135, 150, -98, "15", code="R6", ext=[(135, ZA - 13), (150, -90)])
 dim_h(axA, 115, 150, 46, "35", ext=[(115, 65), (150, 89)], dy=0.8, color=C_RED)
-dim_h(axA, 100, 150, 36, "50", ext=[(100, 65), (150, 89)], dy=0.8, color=C_RED)
-dim_h(axA, 20, 150, 26, "130", ext=[(20, 65), (150, 89)], dy=0.8, color=C_RED)
-axA.text(83, 15, "S2 — od przedniej krawędzi (35 · 50 · 130)", fontsize=8.8,
+dim_h(axA, 99, 150, 36, "51", ext=[(99, 65), (150, 89)], dy=0.8, color=C_RED)
+dim_h(axA, 19, 150, 26, "131", ext=[(19, 65), (150, 89)], dy=0.8, color=C_RED)
+axA.text(83, 15, "S2 — od przedniej krawędzi (35 · 51 · 131)", fontsize=8.8,
          ha="center", color=C_RED)
 dim_v(axA, 65, -65, 170, "130", code="S3", ext=[(65, 152), (-65, 152)], color=C_RED)
 dim_v(axA, 65, 90, 154, "25", code="S4", ext=[(65, 150), (90, 150)],
@@ -262,7 +262,7 @@ axT.set_ylim(0, 1)
 ROWS = [
     ("H", "ŚRUBY", ""),
     ("S1", "insert M4 w ramie (od góry)", "6 szt. · Ø6,2 × 7,5"),
-    ("S2", "rzędy od przedniej krawędzi", "35 · 50 · 130"),
+    ("S2", "rzędy od przedniej krawędzi", "35 · 51 · 131"),
     ("S3", "rząd Y (szerokość)", "±65 (130)"),
     ("S4", "od bocznej krawędzi", "25"),
     ("S5", "M5 wspornik → blat", "4 szt. · Ø5,5"),

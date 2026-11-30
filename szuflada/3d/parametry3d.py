@@ -29,7 +29,7 @@ P = {
         "z": (-65.1, -22.0),     # sciany pod wielka plyta
         "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
         # inserty M4 w gornej plycie (od gory), mierzone od PRZEDNIEJ krawedzi
-        "insert_x": (20.0, 100.0, 115.0),   # 130 / 50 / 35 od przodu
+        "insert_x": (19.0, 99.0, 115.0),    # 131 / 51 / 35 od przodu
         "insert_y": 65.0,                   # 25 mm od bocznej krawedzi
         "insert_d": 6.2,                    # otwor pod insert M4
         "insert_gleb": 7.5,

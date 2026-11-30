@@ -127,7 +127,7 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 Prowadnice **wypadły z projektu** — rama wisi bezpośrednio pod blatem.
 
 - **rama do blatu:** **6 insertów M4** wtopionych od góry w płytę ramy —
-  gniazda **Ø6,2 × 7,5** (zostaje 2,5 mm materiału). Rzędy **35 / 50 / 130 mm
+  gniazda **Ø6,2 × 7,5** (zostaje 2,5 mm materiału). Rzędy **35 / 51 / 131 mm
   od przedniej krawędzi**, w dwóch rzędach **y = ±65** (25 mm od boku).
   Śruba M4 wchodzi od góry (przez blat) w insert.
 - nic nie jeździ w poziomie — cały mechanizm jest przykręcony na stałe,
