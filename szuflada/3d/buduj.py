@@ -237,7 +237,10 @@ def make_bracket():
     yl0, yl1 = -88.0, -80.0
     yr0, yr1 = 80.0, 88.0
 
-    b = fuse(box(x0, x1, yl0, yl1, z0, z1), [box(x0, x1, yr0, yr1, z0, z1)])
+    b = fuse(box(x0, x1, yl0, yl1, z0, z1), [
+        box(x0, x1, yr0, yr1, z0, z1),
+        box(0.0, 12.0, yl0, yr1, -40.0, -25.0),  # poprzeczka pod czopem A
+    ])
     for yy0, yy1 in ((yl0, yl1), (yr0, yr1)):
         b = sub(b, box(75, 140, yy0 - 1, yy1 + 1, -22, 20))
     for px in (0.0, p["dx"]):

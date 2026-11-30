@@ -70,12 +70,14 @@ dojść do otworu w ramieniu.
 | `Ramie_A` | 1 | 157 × 160 × 78 | **na płasko** (sektor ±35° wokół osi) | 545 cm³ |
 | `Ramie_B` | 1 | 157 × 160 × 35 | tuleją do góry (jak dotąd) | 505 cm³ |
 | `Rama` | 1 | 165 × 180 × 85 | na płasko ścianą | 279 cm³ |
-| `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 150 cm³ |
+| `Wspornik` | 1 | 175 × 176 × 70 | na płasko ścianą | 178 cm³ |
 | `Plyta_deski` | 1 | 68 × 176 × 6 | płasko | 71 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
-Razem ok. **1,55 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+Razem ok. **1,58 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
 **~0,4–0,5 kg** filamentu.
+
+Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
 
 **Ramie_A** — **na płasko**, ale sektor jest teraz symetryczny, więc schodzi
 **21 mm pod belkę**: sektor jest szerszy (±35°), więc schodzi niżej — pod belką
