@@ -327,9 +327,14 @@ def main():
     # ---------- rama ----------
     frame = make_frame()
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
-    frame = fuse(frame, box(PX - 12.0, PX + 12.0, 76.0, 88.0, PZ + 5.0, -40.0))
-    frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 88.0))
-    frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 90.0))
+    # trapezowy jezor pod bolec (zamiast prostokata + kolka)
+    poly = Part.makePolygon([
+        V(PX - 18.0, 80.0, -55.0), V(PX + 18.0, 80.0, -55.0),
+        V(PX + 9.8, 80.0, PZ + 8.0), V(PX - 9.8, 80.0, PZ + 8.0),
+        V(PX - 18.0, 80.0, -55.0)])
+    frame = fuse(frame, Part.Face(poly).extrude(V(0, 10, 0)))
+    frame = fuse(frame, cyl_y(10.0, PX, PZ, 76.0, 90.0))
+    frame = sub(frame, cyl_y(3.1, PX, PZ, 75.0, 91.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
     # ---------- ramiona ----------

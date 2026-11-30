@@ -32,6 +32,8 @@ Mechanizm wisi pod blatem; do wspornika przykręcasz **własną deskę** —
 - **Rama = dwie ściany boczne 10 mm + JEDNA WIELKA PŁYTA 11 mm** u góry, która
   łączy wszystko (bez ściany tylnej, bez uszek — płyta ma pełną grubość w miejscu
   śrub). Jeden wydruk, jedna bryła. Czopy **40 mm pod blatem**.
+- **Oprawa bolca** to trapezowy jezor (18 mm u ściany → 9,8 mm) z zaokrąglonym
+  końcem Ø20 — bolec siedzi w nim, bez prostokąta i osobnego kółka.
 - Łożyska **6801-2RS 12×21×5**: 8 szt. (po 2 na każdy czop) + **2 zapasowe**.
 
 ### Dlaczego sektor w ramieniu, a nie tarcza na tulei
@@ -59,7 +61,7 @@ dojść do otworu w ramieniu.
 | krok | **14,7 mm (góra) … 1,2 mm (dół)**, średnio 8,6 |
 | siła na bolcu | **73 N / 274 N** (ręce 150 N) |
 | bolec Ø6 | ścinanie 4,8 MPa |
-| bolec (punkt) | A + R60 pod kątem **−58°** = (31,8; −120,9) |
+| bolec (punkt) | A + R60 pod kątem **−58°** |
 | sektor (lokalnie) | **−35° … +35°** (symetryczny do osi ramienia) |
 
 ## 3. Części do druku
