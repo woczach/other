@@ -34,8 +34,9 @@ P = {
         "insert_d": 6.2,                    # otwor pod insert M4
         "insert_gleb": 7.5,
         # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
-        "keeper": {"w": 50.0, "h": 26.0, "t": 4.0,
-                   "x": 16.5, "d3": 3.4, "d": 4.2, "gleb": 5.7},
+        # plytka: 2 x M3 po 10 mm od powierzchni walka (16 mm od osi)
+        "keeper": {"w": 44.0, "h": 24.0, "t": 4.0,
+                   "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7},
         "sworzen": 180.0,        # pret Ø12, obciety na rowno ze scianami
     },
 
@@ -52,8 +53,9 @@ P = {
         "insert_d": 6.2,           # gniazda pod inserty M4 (od spodu)
         "insert_gleb": 7.5,
         # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
-        "keeper": {"w": 50.0, "h": 26.0, "t": 4.0,
-                   "x": 16.5, "d3": 3.4, "d": 4.2, "gleb": 5.7},
+        # plytka: 2 x M3 po 10 mm od powierzchni walka (16 mm od osi)
+        "keeper": {"w": 44.0, "h": 24.0, "t": 4.0,
+                   "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7},
         "sworzen": 180.0,        # pret Ø12, obciety na rowno ze scianami
     },
 

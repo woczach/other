@@ -49,7 +49,8 @@ Mechanizm wisi pod blatem; do **dolnej bramy** (platformy) przykręcasz
 - **Zabezpieczenie wałków:** wałek to **zwykły pręt Ø12** przycięty **na równo
   ze ścianami (180 mm)**, bez łba i bez nakrętki. Na zewnętrznej stronie każdej
   ściany (rama i wspornik, przy każdym czopie) są **2 gniazda M3** (Ø4,2 × 5,7),
-  a na nich **płaska płytka 50 × 26 × 4**, która zamyka koniec wałka.
+  a na nich **płaska płytka 44 × 24 × 4**, która zamyka koniec wałka.
+  Śruby są **10 mm od powierzchni wałka** (16 mm od osi).
   Płytek jest **8** (4 czopy × 2 strony).
 - **Oprawa bolca** to **jeden trapez** (44 mm u ściany → 32 mm na dole), który
   pochłania całe mocowanie bolca — bolec siedzi w otworze w tym trapezie,
@@ -92,7 +93,7 @@ dojść do otworu w ramieniu.
 | `Ramie_B` | 1 | 157 × 152 × 35 | tuleją do góry (jak dotąd) | 492 cm³ |
 | `Rama` | 1 | 180 × 180 × 95 | na płasko ścianą | 532 cm³ |
 | `Wspornik` | 1 | 180 × 180 × 54 | na płasko ścianą | 512 cm³ |
-| `Keeper` | 8 | 50 × 26 × 4 | płasko | 5,1 cm³ |
+| `Keeper` | 8 | 44 × 24 × 4 | płasko | 4,0 cm³ |
 | `Bolec` | 1 | Ø6 × 42 + uchwyt | — (stal) | — |
 
 Razem ok. **2,09 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
