@@ -345,8 +345,9 @@ def main():
 
     # ---------- lozyska (2 na kazdy czop, w ramieniu) ----------
     bearing = make_bearing()
-    yb = (P["ramie"]["hub_y"][0] + P["lozysko"]["B"] / 2 + P["lozysko"]["zapas"] / 2,
-          P["ramie"]["hub_y"][1] - P["lozysko"]["B"] / 2 - P["lozysko"]["zapas"] / 2)
+    # lozysko liczone od y=0 do B, wiec lewa strona startuje na -76, prawa na 71
+    yb = (P["ramie"]["hub_y"][0],
+          P["ramie"]["hub_y"][1] - P["lozysko"]["B"])
     joints = [(A, A), (A, C), (Bp, Bp), (Bp, D)]
     pos_list = []
     for _, pt in joints:
@@ -358,8 +359,10 @@ def main():
 
     # ---------- sworznie Ø12 ----------
     for tag, pt in (("A", A), ("C", C), ("B", Bp), ("D", D)):
-        sh = make_bolt(176.0, head_h=5.0)
-        sh = place(sh, (pt.x, -88.0, pt.z))
+        # walek Ø12: leb Ø19 przy zewnetrznej scianie (-90), drugi koniec
+        # wystaje 15 mm na nakretke M12 + podkladke
+        sh = make_bolt(195.0, head_h=5.0)
+        sh = place(sh, (pt.x, -90.0, pt.z))
         add(f"Sworzen_{tag}", sh, (0.55, 0.55, 0.58, 1.0), "SRUBY",
             printable=False)
 

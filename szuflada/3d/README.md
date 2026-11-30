@@ -164,7 +164,7 @@ python3 sprawdz.py
 | element | ilość |
 |---|---|
 | Łożysko 6801-2RS | 8 (+2 zapas) |
-| Sworzeń Ø12 × 190 + nakrętki | 4 |
+| Wałek Ø12 h6 × 195 + nakrętka M12 + podkładka Ø19 | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Insert M4 do druku (wspornik ↔ deska) | 8 |
 | Śruba M4 (deska ↔ insert) | 8 |
