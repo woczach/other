@@ -28,7 +28,11 @@ P = {
         "sciana": 10.0,          # grubosc scian ramy
         "z": (-65.1, -22.0),     # sciany pod wielka plyta
         "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
-        "sruba_stol": 4.5,
+        # inserty M4 w gornej plycie (od gory), mierzone od PRZEDNIEJ krawedzi
+        "insert_x": (20.0, 100.0, 115.0),   # 130 / 50 / 35 od przodu
+        "insert_y": 65.0,                   # 25 mm od bocznej krawedzi
+        "insert_d": 6.2,                    # otwor pod insert M4
+        "insert_gleb": 7.5,
     },
 
     # --- platforma (wspornik pod deske uzytkownika) ---
@@ -39,7 +43,7 @@ P = {
         "sciana": 10.0,            # sciany jak w ramie
         "z": (-23.0, 19.8),        # sciany (gora 19,8 nad czopem)
         "plyta_z": (-33.8, -22.5), # plyta 11,3 mm na dole, 5 mm pod tulejami
-        "sruby": 140.0,            # kwadrat 140 x 140 do blatu
+        "sruby": 130.0,            # kwadrat 130 x 130 do blatu (25 mm od krawedzi)
         "sruba_deska": 5.5,        # M5 od spodu
         "podfrez": 11.0,
         "podfrez_h": 2.75,
@@ -50,8 +54,6 @@ P = {
         "y": (61.5, 106.5),       # 45,3 mm szerokosci (plasko)
         "z": (-11.3, 0.0),        # 11,3 mm, bezposrednio pod blatem
         "x": (-103.8, 195.0),     # 300 mm
-        "sruba_x": (10.0, 55.0, 100.0, 140.0),  # M4 w listwie
-        "sruba_y": 85.0,                        # M4 (5 mm od krawedzi)
         "pin_y": 84.0,
     },
 

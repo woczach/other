@@ -126,9 +126,10 @@ Otwory Ø6 w sektorze są przelotowe przez 14 mm — czyste.
 
 Prowadnice **wypadły z projektu** — rama wisi bezpośrednio pod blatem.
 
-- **rama do blatu:** 8 × M4×20 od dołu przez wielką płytę (11 mm) — otwory
-  **Ø4,5** w rozstawie x = 10/55/100/140, y = ±74,4. Główki chowają się pod
-  płytą, dostęp swobodny; do drewna wystarczą wkręty 5×25.
+- **rama do blatu:** **6 insertów M4** wtopionych od góry w płytę ramy —
+  gniazda **Ø6,2 × 7,5** (zostaje 2,5 mm materiału). Rzędy **35 / 50 / 130 mm
+  od przedniej krawędzi**, w dwóch rzędach **y = ±65** (25 mm od boku).
+  Śruba M4 wchodzi od góry (przez blat) w insert.
 - nic nie jeździ w poziomie — cały mechanizm jest przykręcony na stałe,
   a blat klawiatury podnosisz ramionami.
 
@@ -165,4 +166,5 @@ python3 sprawdz.py
 | Sworzeń Ø12 × 190 + nakrętki | 4 |
 | Bolec Ø6 + sprężyna + uchwyt | 1 |
 | Śruba M5 (deska ↔ płyta wspornika, od spodu) | 4 |
-| M4×20 lub wkręt 5×25 (płyta ramy → blat) | 8 |
+| Insert M4 do druku (rama → blat) | 6 |
+| Śruba M4 (blat → insert) | 6 |

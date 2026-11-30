@@ -197,9 +197,11 @@ def make_frame():
         box(x0, x1, yr0, yr1, z0, z1),
     ])
     top = box(x0, x1, y0, y1, -22.5, -11.5)
-    for x in s["sruba_x"]:
-        for yy in (74.4, -74.4):
-            top = sub(top, cyl_z(2.25, x, yy, -23.5, -10.5))
+    # gniazda pod inserty M4, wiercone od gory (przelot 7,5 mm w 11 mm plyty)
+    for x in b["insert_x"]:
+        for yy in (b["insert_y"], -b["insert_y"]):
+            top = sub(top, cyl_z(b["insert_d"] / 2, x, yy,
+                                 -11.5 - b["insert_gleb"], -10.5))
     f = fuse(f, top)
 
     for px, pz in (b["A"], b["B"]):

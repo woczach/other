@@ -118,35 +118,34 @@ for px in (0, b["B"][0]):
     for dx, dz in ((15, 0), (0, 15)):
         axA.add_line(Line2D([px - dx, px + dx], [ZA - dz, ZA + dz], color=C_HID,
                             lw=0.5, ls=(0, (9, 2, 2, 2)), zorder=6))
-for sx in (10, 55, 100, 140):
-    for sy in (74.4, -74.4):
-        axA.add_patch(Circle((sx, sy), 2.25, facecolor=C_RED, edgecolor="none", zorder=9))
+for sx in b["insert_x"]:
+    for sy in (b["insert_y"], -b["insert_y"]):
+        axA.add_patch(Circle((sx, sy), 3.1, facecolor=C_RED, edgecolor="#5a120e",
+                             lw=0.6, zorder=9))
 
 dim_h(axA, -30, 150, -114, "180", code="R1", ext=[(-30, -90), (150, -90)])
 dim_v(axA, -90, 90, -52, "180", code="R2", ext=[(-90, -30), (90, -30)])
-dim_h(axA, 0, 135, -64, "135", code="R4", ext=[(0, ZA - 13), (135, ZA - 13)])
+dim_h(axA, 0, 135, -56, "135", code="R4", ext=[(0, ZA - 13), (135, ZA - 13)])
 dim_h(axA, -30, 0, -98, "30", code="R5", ext=[(-30, -90), (0, ZA - 13)])
 dim_h(axA, 135, 150, -98, "15", code="R6", ext=[(135, ZA - 13), (150, -90)])
-for x1, x2, lab in ((-30, 10, "40"), (10, 55, "45"), (55, 100, "45"),
-                    (100, 140, "40"), (140, 150, "10")):
-    dim_h(axA, x1, x2, 106, lab, ext=[(x1, 90), (x2, 90)], dy=-1.0, up=False,
-          color=C_RED)
-axA.text(52, 116, "S2 — rozstaw X", fontsize=8.6, ha="center", color=C_RED)
-axA.text(-12, 116, "S5", fontsize=8.2, ha="center", color=C_RED)
-axA.text(146, 116, "S5", fontsize=8.2, ha="center", color=C_RED)
-dim_v(axA, 74.4, -74.4, 174, "148,8", code="S3", ext=[(74.4, 152), (-74.4, 152)],
-      color=C_RED)
-dim_v(axA, 74.4, 80, 156, "5,6", code="S4", ext=[(74.4, 150), (80, 150)],
-      dx=1.2, left=False, fs=7.4, color=C_RED)
-dim_v(axA, 80, 90, 188, "10", code="R3", ext=[(80, 152), (90, 152)], dx=1.2,
+dim_h(axA, 115, 150, 46, "35", ext=[(115, 65), (150, 89)], dy=0.8, color=C_RED)
+dim_h(axA, 100, 150, 36, "50", ext=[(100, 65), (150, 89)], dy=0.8, color=C_RED)
+dim_h(axA, 20, 150, 26, "130", ext=[(20, 65), (150, 89)], dy=0.8, color=C_RED)
+axA.text(83, 15, "S2 — od przedniej krawędzi (35 · 50 · 130)", fontsize=8.8,
+         ha="center", color=C_RED)
+dim_v(axA, 65, -65, 170, "130", code="S3", ext=[(65, 152), (-65, 152)], color=C_RED)
+dim_v(axA, 65, 90, 154, "25", code="S4", ext=[(65, 150), (90, 150)],
+      dx=1.2, left=False, fs=7.6, color=C_RED)
+dim_v(axA, 80, 90, 184, "10", code="R3", ext=[(80, 152), (90, 152)], dx=1.2,
       left=False)
 
 lead(axA, "R7  Ø35", (-9.5, ZA + 9.5), (-78, -6), rad=0.2)
 lead(axA, "R8  Ø12,5", (4.4, ZA + 4.4), (-78, -26), rad=-0.1)
-lead(axA, "R9  trapez 44 → 32", (PX + 18, 86), (84, 66), rad=0.0, fs=7.8)
+lead(axA, "R9  trapez 44 → 32", (PX + 18, 86), (66, 74), rad=0.0, fs=7.6)
 lead(axA, "R10  bolec\nR60, −58° (pod płytą)", (PX, 90), (PX - 4, 34), rad=0.0,
      fs=7.6)
-lead(axA, "S1  8 × M4  Ø4,5", (10, 74.4), (-70, 56), rad=0.2, fs=7.8, color=C_RED)
+lead(axA, "S1  6 × insert M4\nØ6,2 × 7,5 od góry", (20, 65), (-74, 56), rad=0.2,
+     fs=7.6, color=C_RED)
 
 code_tag(axA, -82, 124, "A — WIDOK Z GÓRY: RAMA (górna brama)", ha="left", fs=10.0)
 
@@ -180,15 +179,15 @@ dim_v(axB, 80, 90, 182, "10", code="W3", ext=[(80, 150), (90, 150)], dx=1.1,
 lead(axB, "W5  Ø35", (5, 5), (-78, -6), rad=0.2)
 lead(axB, "W6  Ø12,5", (4.4, -4.4), (-78, -26), rad=-0.1)
 
-dim_h(axB, cx - R, cx + R, -104, "140", code="S7", color=C_RED,
+dim_h(axB, cx - R, cx + R, -104, f"{2*R:.0f}", code="S6", color=C_RED,
       ext=[(cx - R, -R - 5.5), (cx + R, -R - 5.5)], dy=1.0, up=True)
-dim_v(axB, -R, R, -42, "140", code="S7", color=C_RED,
+dim_v(axB, -R, R, -42, f"{2*R:.0f}", code="S6", color=C_RED,
       ext=[(-R, cx - R - 5.5), (R, cx - R - 5.5)], dx=1.1, left=True)
-dim_h(axB, -30, cx - R, 106, "20", color=C_RED, ext=[(-30, 90), (cx - R, R + 5.5)],
+dim_h(axB, -30, cx - R, 106, "25", color=C_RED, ext=[(-30, 90), (cx - R, R + 5.5)],
       dy=-1.0, up=False)
-dim_h(axB, cx + R, 150, 106, "20", color=C_RED, ext=[(cx + R, R + 5.5), (150, 90)],
+dim_h(axB, cx + R, 150, 106, "25", color=C_RED, ext=[(cx + R, R + 5.5), (150, 90)],
       dy=-1.0, up=False)
-axB.text(cx, 116, "S8 — 20 od krawędzi", fontsize=8.6, ha="center", color=C_RED)
+axB.text(cx, 116, "S7 — 25 od krawędzi", fontsize=8.6, ha="center", color=C_RED)
 lead(axB, "S6  4 × M5\nØ5,5 + stożek Ø11", (cx - R + 3, R + 3), (16, 44),
      rad=0.1, fs=7.8, color=C_RED)
 
@@ -262,15 +261,14 @@ axT.set_ylim(0, 1)
 
 ROWS = [
     ("H", "ŚRUBY", ""),
-    ("S1", "M4 rama → blat", "8 szt. · Ø4,5"),
-    ("S2", "rozstaw X", "10 · 55 · 100 · 140"),
-    ("S3", "rząd Y", "±74,4 (148,8)"),
-    ("S4", "S1 od ściany bocznej", "5,6"),
-    ("S5", "S1 od krawędzi", "40 tył · 10 przód"),
-    ("S6", "M5 wspornik → blat", "4 szt. · Ø5,5"),
-    ("S7", "kwadrat S6", "140 × 140"),
-    ("S8", "S6 od krawędzi", "20 (każda)"),
-    ("S9", "stożek na łeb", "Ø11 × 2,75, 2 strony"),
+    ("S1", "insert M4 w ramie (od góry)", "6 szt. · Ø6,2 × 7,5"),
+    ("S2", "rzędy od przedniej krawędzi", "35 · 50 · 130"),
+    ("S3", "rząd Y (szerokość)", "±65 (130)"),
+    ("S4", "od bocznej krawędzi", "25"),
+    ("S5", "M5 wspornik → blat", "4 szt. · Ø5,5"),
+    ("S6", "kwadrat S5", "130 × 130"),
+    ("S7", "S5 od krawędzi płyty", "25 (każda)"),
+    ("S8", "stożek na łeb", "Ø11 × 2,75, 2 strony"),
     ("H", "RAMA", ""),
     ("R1", "szerokość", "180"),
     ("R2", "głębokość", "180"),
