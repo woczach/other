@@ -44,10 +44,6 @@ def cyl_z(r, x, y, z0, z1):
     return Part.makeCylinder(r, abs(z1 - z0), V(x, y, min(z0, z1)), V(0, 0, 1))
 
 
-def cyl_x(r, y, z, x0, x1):
-    return Part.makeCylinder(r, abs(x1 - x0), V(min(x0, x1), y, z), V(1, 0, 0))
-
-
 def sub(shape, tools):
     if not isinstance(tools, (list, tuple)):
         tools = [tools]
@@ -133,32 +129,57 @@ def make_sector():
     return sec
 
 
+def rod(p1, p2, r):
+    """Pret okragly (r) miedzy dwoma punktami."""
+    a, b = App.Vector(p1), App.Vector(p2)
+    d = b - a
+    return Part.makeCylinder(r, d.Length, a, d.normalize())
+
+
 def make_arm(sector=False):
-    """Ramie: pelny profil zaokraglony 120 x h (R9) + tuleja Ø35 na koncach."""
+    """Ramie: kratownica 4 x pas 8x8 + krzyzulce Ø6 + ramki + tuleje Ø30."""
     r = P["ramie"]
-    L, W, H, rc = r["L"], r["w"], r["h"], r["rc"]
+    L = r["L"]
     hy0, hy1 = r["hub_y"]
+    py, pz = r["pas_y"], r["pas_z"]
+    c, d, bays = r["pas"], r["skos"], r["pola"]
+    mid = int(r.get("pas_srodek", 0))
 
-    a = box(0, L, -(W / 2 - rc), W / 2 - rc, -H / 2, H / 2)
-    b = box(0, L, -W / 2, W / 2, -(H / 2 - rc), H / 2 - rc)
-    corners = []
-    for y in (-(W / 2 - rc), W / 2 - rc):
-        for z in (-(H / 2 - rc), H / 2 - rc):
-            corners.append(cyl_x(rc, y, z, 0, L))
-    arm = fuse(a, [b] + corners)
+    arm = fuse(cyl_y(r["hub_d"] / 2, 0, 0, hy0, hy1),
+               cyl_y(r["hub_d"] / 2, L, 0, hy0, hy1))
 
-    for x in (0.0, L):
-        arm = fuse(arm, cyl_y(r["hub_d"] / 2, x, 0, hy0, hy1))
+    # 4 pasy
+    for sy in (-1.0, 1.0):
+        for sz in (-1.0, 1.0):
+            arm = fuse(arm, box(0, L, sy * py - c / 2, sy * py + c / 2,
+                                sz * pz - c / 2, sz * pz + c / 2))
 
-    # 3 otwory odchudzajace przez Z (widoczne z gory/dolu), stadium 26 x 60
-    w2, ry = 26.0 / 2, 60.0 / 2
-    for x0 in (22.0, 61.0, 100.0):
-        hz = H / 2 + 2
-        hole = box(x0 - w2, x0 + w2, -(ry - w2), ry - w2, -hz, hz)
-        hole = fuse(hole, [cyl_z(w2, x0, -(ry - w2), -hz, hz),
-                           cyl_z(w2, x0, ry - w2, -hz, hz)])
-        arm = sub(arm, hole)
+    # dodatkowa para pasow na y=0 (srodek szerokosci, gora i dol)
+    if mid:
+        for sz in (-1.0, 1.0):
+            arm = fuse(arm, box(0, L, -c / 2, c / 2,
+                                sz * pz - c / 2, sz * pz + c / 2))
 
+    # ramki miedzy polami (prety Y i Z)
+    for i in range(1, bays):
+        xm = L * i / bays
+        for sz in (-1.0, 1.0):
+            arm = fuse(arm, rod((xm, -py, sz * pz), (xm, py, sz * pz), d / 2))
+        for sy in (-1.0, 1.0):
+            arm = fuse(arm, rod((xm, sy * py, -pz), (xm, sy * py, pz), d / 2))
+
+    # krzyzulce: po jednym na pole na kazdej ze scian, naprzemiennie
+    for i in range(bays):
+        x0, x1 = L * i / bays, L * (i + 1) / bays
+        s = 1.0 if i % 2 == 0 else -1.0
+        for sz in (-1.0, 1.0):
+            arm = fuse(arm, rod((x0, s * py, sz * pz), (x1, -s * py, sz * pz),
+                                d / 2))
+        for sy in (-1.0, 1.0):
+            arm = fuse(arm, rod((x0, sy * py, -s * pz), (x1, sy * py, s * pz),
+                                d / 2))
+
+    # kieszenie lozysk + otwor czopa
     Dp = P["lozysko"]["D"] + P["lozysko"]["luz"]
     hp = P["lozysko"]["B"] + P["lozysko"]["zapas"]
     for x in (0.0, L):
@@ -214,16 +235,16 @@ def make_frame():
     yl0, yl1 = y0, y0 + w
     yr0, yr1 = y1 - w, y1
 
-    # rama = dwie sciany + JEDNA WIELKA PLYTA (10 mm) u gory
+    # rama = dwie sciany (6 mm) + JEDNA WIELKA PLYTA (7,5 mm) u gory
     f = fuse(box(x0, x1, yl0, yl1, z0, z1), [
         box(x0, x1, yr0, yr1, z0, z1),
     ])
-    top = box(x0, x1, y0, y1, -22.5, -11.5)
-    # gniazda pod inserty M4, wiercone od gory (przelot 7,5 mm w 11 mm plyty)
+    pz0, pz1 = b["plyta_z"]
+    top = box(x0, x1, y0, y1, pz0, pz1)
+    # gniazda pod inserty M4, wiercone od gory NA WYLOT (7,5 mm plyty)
     for x in b["insert_x"]:
         for yy in (b["insert_y"], -b["insert_y"]):
-            top = sub(top, cyl_z(b["insert_d"] / 2, x, yy,
-                                 -11.5 - b["insert_gleb"], -10.5))
+            top = sub(top, cyl_z(b["insert_d"] / 2, x, yy, pz0 - 1.0, pz1 + 1.0))
     f = fuse(f, top)
 
     for px, pz in (b["A"], b["B"]):
@@ -231,8 +252,13 @@ def make_frame():
                     cyl_y(6.25, px, pz, yr0 - 1, yr1 + 1)])
         k = b["keeper"]
         sgn = 1.0 if px == b["A"][0] else -1.0
-        f = sub(f, [cyl_y(k["d"] / 2, px + sgn * k["x"], pz, yl0 - 1, yl0 + k["gleb"]),
-                    cyl_y(k["d"] / 2, px + sgn * k["x"], pz, yr1 - k["gleb"], yr1 + 1)])
+        sx = px + sgn * k["x"]
+        f = sub(f, [cyl_y(k["d"] / 2, sx, pz, yl0 - 1, yl0 + k["gleb"]),
+                    cyl_y(k["d"] / 2, sx, pz, yr1 - k["gleb"], yr1 + 1)])
+        # sciana 6 mm jest za cienka na insert M3 (5,7) - od srodka dochodzi
+        # boss, ktory daje oparcie pod gniazdem
+        f = fuse(f, [cyl_y(k["boss_d"] / 2, sx, pz, yl1, yl1 + k["boss_h"]),
+                     cyl_y(k["boss_d"] / 2, sx, pz, yr0 - k["boss_h"], yr0)])
         # czopy dystansowe: tylko pierscien wewnetrzny lozyska
         f = fuse(f, [ring_boss(px, pz, yl1, HYE),
                      ring_boss(px, pz, -HYE, yr0)])
@@ -240,7 +266,7 @@ def make_frame():
 
 
 def make_bracket():
-    """Dolna brama = lustro ramy: dwie sciany 10 mm + plyta 11,3 mm na dole.
+    """Dolna brama = lustro ramy: dwie sciany 6 mm + plyta 11,3 mm na dole.
 
     Ta sama konstrukcja co gora, tylko obrocona: plyta na dole, sciany do gory,
     czopy 19,8 mm pod gorna krawedzia scian. Bez trapezu (to tylko rama).
@@ -265,12 +291,15 @@ def make_bracket():
                     cyl_y(6.25, px, 0, yr0 - 1, yr1 + 1)])
         k = P["baza"]["keeper"]
         sgn = 1.0 if px == 0.0 else -1.0
-        b = sub(b, [cyl_y(k["d"] / 2, px + sgn * k["x"], 0, yl0 - 1, yl0 + k["gleb"]),
-                    cyl_y(k["d"] / 2, px + sgn * k["x"], 0, yr1 - k["gleb"], yr1 + 1)])
+        sx = px + sgn * k["x"]
+        b = sub(b, [cyl_y(k["d"] / 2, sx, 0, yl0 - 1, yl0 + k["gleb"]),
+                    cyl_y(k["d"] / 2, sx, 0, yr1 - k["gleb"], yr1 + 1)])
+        b = fuse(b, [cyl_y(k["boss_d"] / 2, sx, 0, yl1, yl1 + k["boss_h"]),
+                     cyl_y(k["boss_d"] / 2, sx, 0, yr0 - k["boss_h"], yr0)])
         b = fuse(b, [ring_boss(px, 0, yl1, HYE),
                      ring_boss(px, 0, -HYE, yr0)])
 
-    # gniazda pod inserty M4, wiercone OD SPODU (tam lezy blat):
+    # gniazda pod inserty M4, wiercone OD SPODU NA WYLOT (7,5 mm plyty):
     # kwadrat 130 (25 mm od krawedzi) + kwadrat 100 na jego przekatnych
     cx = (x0 + x1) / 2
     for sq in (p["sruby"], p["sruby2"]):
@@ -278,18 +307,23 @@ def make_bracket():
         for sx in (cx - r, cx + r):
             for sy in (-r, r):
                 b = sub(b, cyl_z(p["insert_d"] / 2, sx, sy,
-                                 pz0 - 1.0, pz0 + p["insert_gleb"]))
+                                 pz0 - 1.0, pz1 + 1.0))
     return b
 
 
 def make_pin(px, pz):
-    return fuse(cyl_y(5.0, px, pz, 62.0, 97.0),
-                cyl_y(10.0, px, pz, 97.0, 104.0))
+    """Bolec Ø10 wchodzi w sektor od zewnatrz; rece chwytaja za uchwyt Ø20."""
+    y_out = P["baza"]["y"][1]
+    tip = P["blokada"]["y"][0] + 4.0      # 4 mm zapasu przed druga scianka sektora
+    shaft = y_out + 7.0                   # koniec pretu za sciana
+    return fuse(cyl_y(5.0, px, pz, tip, shaft),
+                cyl_y(10.0, px, pz, shaft, y_out + 14.0))
 
 
 def make_spring(px, pz):
-    return sub(cyl_y(7.0, px, pz, 90.0, 97.0),
-               cyl_y(5.6, px, pz, 89.0, 98.0))
+    y_out = P["baza"]["y"][1]
+    return sub(cyl_y(7.0, px, pz, y_out, y_out + 7.0),
+               cyl_y(5.6, px, pz, y_out - 1.0, y_out + 8.0))
 
 
 def make_bolt(length, head_d=19.0, head_h=5.0, shaft_d=12.0):
@@ -353,12 +387,14 @@ def main():
     # wykusz pod bolec (ponizej dolnej krawedzi sciany) + boss
     # trapezowy jezor pod bolec (zamiast prostokata + kolka)
     # jeden trapez, ktory pochłania oprawe bolca (zero kolka)
+    y_in = P["baza"]["y"][1] - P["baza"]["sciana"]
+    wall = P["baza"]["sciana"]
     poly = Part.makePolygon([
-        V(PX - 22.0, 80.0, -60.0), V(PX + 22.0, 80.0, -60.0),
-        V(PX + 16.0, 80.0, PZ - 10.0), V(PX - 16.0, 80.0, PZ - 10.0),
-        V(PX - 22.0, 80.0, -60.0)])
-    frame = fuse(frame, Part.Face(poly).extrude(V(0, 10, 0)))
-    frame = sub(frame, cyl_y(5.1, PX, PZ, 75.0, 91.0))
+        V(PX - 22.0, y_in, -60.0), V(PX + 22.0, y_in, -60.0),
+        V(PX + 16.0, y_in, PZ - 10.0), V(PX - 16.0, y_in, PZ - 10.0),
+        V(PX - 22.0, y_in, -60.0)])
+    frame = fuse(frame, Part.Face(poly).extrude(V(0, wall, 0)))
+    frame = sub(frame, cyl_y(5.1, PX, PZ, y_in - 5.0, P["baza"]["y"][1] + 1.0))
     add("Rama", frame, (0.55, 0.60, 0.66, 1.0), "RAMA")
 
     # ---------- ramiona ----------
@@ -372,9 +408,11 @@ def main():
 
     # ---------- plytki zabezpieczajace walki (8 szt.) ----------
     kt = P["baza"]["keeper"]["t"]
+    y0 = P["baza"]["y"][0]
+    y1 = P["baza"]["y"][1]
     kfr = make_keeper(P["baza"]["z"][0], P["baza"]["z"][1], P["baza"]["A"][1])
     kpl = make_keeper(P["platforma"]["z"][0], P["platforma"]["z"][1], 0.0)
-    for side, sy in (("L", -90.0), ("P", 90.0)):
+    for side, sy in (("L", y0), ("P", y1)):
         yy = sy if side == "P" else sy - kt
         add(f"KeeperRama_{side}", place(kfr, (0.0, yy, 0.0)),
             (0.85, 0.55, 0.25, 1.0), "ZABEZPIECZENIA", printable=True)
@@ -387,7 +425,7 @@ def main():
 
     # ---------- lozyska (2 na kazdy czop, w ramieniu) ----------
     bearing = make_bearing()
-    # lozysko liczone od y=0 do B, wiec lewa strona startuje na -76, prawa na 71
+    # lozysko liczone od y=0 do B: lewa strona od hub_y[0], prawa od hub_y[1]-B
     yb = (P["ramie"]["hub_y"][0],
           P["ramie"]["hub_y"][1] - P["lozysko"]["B"])
     joints = [(A, A), (A, C), (Bp, Bp), (Bp, D)]
@@ -401,9 +439,9 @@ def main():
 
     # ---------- sworznie Ø12 ----------
     for tag, pt in (("A", A), ("C", C), ("B", Bp), ("D", D)):
-        # pret Ø12 przyciety na rowno ze scianami (180) - zamykaja go plytki
+        # pret Ø12 przyciety na rowno ze scianami (150) - zamykaja go plytki
         sh = cyl_y(P["lozysko"]["d"] / 2, 0, 0, 0.0, P["baza"]["sworzen"])
-        sh = place(sh, (pt.x, -90.0, pt.z))
+        sh = place(sh, (pt.x, P["baza"]["y"][0], pt.z))
         add(f"Sworzen_{tag}", sh, (0.55, 0.55, 0.58, 1.0), "SRUBY",
             printable=False)
 
@@ -413,8 +451,9 @@ def main():
             ("d", P["lozysko"]["d"]), ("D", P["lozysko"]["D"]),
             ("B", P["lozysko"]["B"]),
             ("Ramie L", P["ramie"]["L"]),
-            ("Ramie szer.", P["ramie"]["w"]),
-            ("Ramie wys.", P["ramie"]["h"]),
+            ("Pas", f"4 x {P['ramie']['pas']:.0f} x {P['ramie']['pas']:.0f}"),
+            ("Krzyzulce", f"Ø{P['ramie']['skos']:.0f}"),
+            ("Pola", P["ramie"]["pola"]),
             ("Kat min", P["baza"]["kat_min"]), ("Kat max", P["baza"]["kat_max"]),
             ("Sektor otwor", P["blokada"]["otwor"]),
             ("Sektor R", P["blokada"]["r_holes"]),
@@ -457,5 +496,13 @@ def main():
     print("eksport:", ex)
 
 
-if __name__ == "__main__":
+def _is_entry():
+    """FreeCAD 1.1 uruchamia skrypt z __name__ = nazwa pliku (nie __main__)."""
+    if __name__ == "__main__":
+        return True
+    me = os.path.basename(globals().get("__file__", ""))
+    return bool(me) and os.path.basename(sys.argv[-1]) == me
+
+
+if _is_entry():
     main()

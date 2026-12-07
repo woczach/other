@@ -8,14 +8,17 @@ P = {
         "luz": 0.15, "zapas": 0.4, "liczba": 10,
     },
 
-    # --- ramie: pelny, zaokraglony profil (bez X) ---
+    # --- ramie: kratownica (4 pasy + krzyzulce, wariant A) ---
     "ramie": {
         "L": 122.0,          # czop-czop (174+56 musi byc <=180)
-        "w": 120.0,          # szerokosc (Y)
-        "h": 35.0,           # wysokosc (Z)
-        "rc": 9.0,           # promien naroznikow
-        "hub_d": 35.0,       # tuleja lozysk = wysokosc belki
-        "hub_y": (-76.0, 76.0),   # 4 mm prześwitu do ścian ramy
+        "pas": 8.0,          # przekroj pasa (kwadrat)
+        "pas_y": 40.0,       # polowa rozstawu pasow (Y)
+        "pas_z": 11.0,       # polowa rozstawu pasow (Z)
+        "skos": 6.0,         # srednica krzyzulcow i ramek
+        "pas_srodek": 1,     # dodatkowa para pasow na y=0 (gora i dol)
+        "pola": 2,           # liczba pol kratownicy
+        "hub_d": 30.0,       # tuleja lozysk
+        "hub_y": (-65.0, 65.0),   # 4 mm prześwitu do ścian 6 mm
         "otwor": 12.4,
     },
 
@@ -24,39 +27,44 @@ P = {
         "A": (0.0, -45.3), "B": (135.0, -45.3),
         "kat_min": 26.0, "kat_max": 90.0, "kat_montaz": 58.0,
         "x": (-30.0, 150.0),
-        "y": (-90.0, 90.0),
-        "sciana": 10.0,          # grubosc scian ramy
-        "z": (-65.1, -22.0),     # sciany pod wielka plyta
+        "y": (-75.0, 75.0),      # szerokosc bramy 150 mm
+        "sciana": 6.0,           # grubosc scian ramy
+        "z": (-65.1, -18.0),     # sciany (0,5 mm wchodzi w plyte)
+        "plyta_z": (-25.0, -17.5),  # plyta 7,5 mm, 5,3 nad tuleja - insert na wylot
         "stopka": (-47.5, -37.5), # mostek laczacy sciany (10 mm)
         # inserty M4 w gornej plycie (od gory), mierzone od PRZEDNIEJ krawedzi
         "insert_x": (19.0, 99.0, 115.0),    # 131 / 51 / 35 od przodu
-        "insert_y": 65.0,                   # 25 mm od bocznej krawedzi
+        "insert_y": 65.0,                   # 10 mm od bocznej krawedzi
         "insert_d": 6.2,                    # otwor pod insert M4
         "insert_gleb": 7.5,
         # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
         # wielka plytka na calej zewnetrznej scianie, 2 x M3 na kazdy czop
         # (16 mm od osi = 10 mm od powierzchni walka)
-        "keeper": {"t": 4.0, "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7},
-        "sworzen": 180.0,        # pret Ø12, obciety na rowno ze scianami
+        # sciana 6 mm -> insert M3 (5,7) nie ma oparcia, dlatego od srodka
+        # dochodzi boss Ø9 x 2 mm pod gniazdem
+        "keeper": {"t": 4.0, "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7,
+                   "boss_d": 9.0, "boss_h": 2.0},
+        "sworzen": 150.0,        # pret Ø12, obciety na rowno ze scianami
     },
 
     # --- platforma (wspornik pod deske uzytkownika) ---
     "platforma": {
         "dx": 135.0,
         "x": (-30.0, 150.0),       # lustro ramy: 180 mm
-        "y": (-90.0, 90.0),
-        "sciana": 10.0,            # sciany jak w ramie
+        "y": (-75.0, 75.0),        # szerokosc 150 mm
+        "sciana": 6.0,             # sciany jak w ramie
         "z": (-23.0, 19.8),        # sciany (gora 19,8 nad czopem)
-        "plyta_z": (-33.8, -22.5), # plyta 11,3 mm na dole, 5 mm pod tulejami
-        "sruby": 130.0,            # kwadrat zewnetrzny (25 mm od krawedzi)
+        "plyta_z": (-27.5, -20.0), # plyta 7,5 mm, 5,0 pod tuleja - insert na wylot
+        "sruby": 130.0,            # kwadrat zewnetrzny (10 mm od boku)
         "sruby2": 100.0,           # kwadrat wewnetrzny - na przekatnych 130
         "insert_d": 6.2,           # gniazda pod inserty M4 (od spodu)
         "insert_gleb": 7.5,
         # zabezpieczenie walka: plytka na zewnetrznej scianie, 2 x M3
         # wielka plytka na calej zewnetrznej scianie, 2 x M3 na kazdy czop
         # (16 mm od osi = 10 mm od powierzchni walka)
-        "keeper": {"t": 4.0, "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7},
-        "sworzen": 180.0,        # pret Ø12, obciety na rowno ze scianami
+        "keeper": {"t": 4.0, "x": 16.0, "d3": 3.4, "d": 4.2, "gleb": 5.7,
+                   "boss_d": 9.0, "boss_h": 2.0},
+        "sworzen": 150.0,        # pret Ø12, obciety na rowno ze scianami
     },
 
     # --- mocowanie na prowadnicach PK-L-H45-300-B (plasko, u gory) ---
@@ -70,7 +78,7 @@ P = {
     # --- blokada: sektor z otworami zintegrowany z tylnym ramieniem A ---
     "blokada": {
         "r_out": 68.0,           # promien zewnetrzny sektora (grubszy)
-        "y": (58.0, 76.0),       # sektor rowno z koncem tulei
+        "y": (47.0, 65.0),       # sektor rowno z koncem tulei
         "otwor": 10.0,           # otwory indeksujace - grube
         "r_holes": 60.0,
         "liczba": 5,
