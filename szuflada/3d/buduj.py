@@ -137,7 +137,7 @@ def rod(p1, p2, r):
 
 
 def make_arm(sector=False):
-    """Ramie: kratownica 4 x pas 8x8 + krzyzulce Ø6 + ramki + tuleje Ø30."""
+    """Ramie: kratownica 6 x pas 8x8 + X Ø6 w kazdym polu + tuleje Ø30."""
     r = P["ramie"]
     L = r["L"]
     hy0, hy1 = r["hub_y"]
@@ -168,16 +168,15 @@ def make_arm(sector=False):
         for sy in (-1.0, 1.0):
             arm = fuse(arm, rod((xm, sy * py, -pz), (xm, sy * py, pz), d / 2))
 
-    # krzyzulce: po jednym na pole na kazdej ze scian, naprzemiennie
+    # krzyzulce: X w kazdym polu na wszystkich 4 scianach
     for i in range(bays):
         x0, x1 = L * i / bays, L * (i + 1) / bays
-        s = 1.0 if i % 2 == 0 else -1.0
         for sz in (-1.0, 1.0):
-            arm = fuse(arm, rod((x0, s * py, sz * pz), (x1, -s * py, sz * pz),
-                                d / 2))
+            arm = fuse(arm, rod((x0, -py, sz * pz), (x1, py, sz * pz), d / 2))
+            arm = fuse(arm, rod((x0, py, sz * pz), (x1, -py, sz * pz), d / 2))
         for sy in (-1.0, 1.0):
-            arm = fuse(arm, rod((x0, sy * py, -s * pz), (x1, sy * py, s * pz),
-                                d / 2))
+            arm = fuse(arm, rod((x0, sy * py, -pz), (x1, sy * py, pz), d / 2))
+            arm = fuse(arm, rod((x0, sy * py, pz), (x1, sy * py, -pz), d / 2))
 
     # kieszenie lozysk + otwor czopa
     Dp = P["lozysko"]["D"] + P["lozysko"]["luz"]

@@ -25,7 +25,8 @@ rama + wspornik jako lustro), jedno ramię na ogniwo, blokada sektorem
 
 - **2 ramiona** (tylne i przednie), oba w osi Y = 0 — jedno ogniwo na ramię.
 - **Kratownica zamiast pełnej belki:** 4 pasy **8 × 8** na (±40, ±11) +
-  **2 pasy środkowe w osi Y = 0** (górny i dolny) + **krzyżulce Ø6**, 2 pola i ramka
+  **2 pasy środkowe w osi Y = 0** (górny i dolny) + **X z krzyżulców Ø6
+  w każdym polu na wszystkich 4 ścianach** (16 szt.), 2 pola i ramka
   w środku; tuleja **Ø30** na łożyska
   (pasy są zlicowane z tuleją w Z; w osi Y tuleja wystaje po 16 mm z każdej
   strony, tam są kieszenie łożysk). W belce ~3× mniej materiału.
@@ -96,25 +97,25 @@ dojść do otworu w ramieniu.
 
 | część | szt. | gabaryt [mm] | orientacja | objętość |
 |---|---|---|---|---|
-| `Ramie_A` | 1 | 152 × 130 × 87 | na płasko (sektor + podpory) | 251 cm³ |
-| `Ramie_B` | 1 | 152 × 130 × 30 | na płasko (1 podpora) | 203 cm³ |
+| `Ramie_A` | 1 | 152 × 130 × 87 | na płasko (sektor + podpory) | 262 cm³ |
+| `Ramie_B` | 1 | 152 × 130 × 30 | na płasko (podpory) | 214 cm³ |
 | `Rama` | 1 | 180 × 150 × 89 | na płasko ścianą | 294 cm³ |
 | `Wspornik` | 1 | 180 × 150 × 47 | na płasko ścianą | 285 cm³ |
 | `KeeperRama` | 2 | 180 × 47 × 4 | płasko | 33,8 cm³ |
 | `KeeperWsp` | 2 | 180 × 43 × 4 | płasko | 30,7 cm³ |
 | `Bolec` | 1 | Ø10 × 42 + uchwyt Ø20 | — (stal) | — |
 
-Razem ok. **1,16 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
-**~0,29–0,35 kg** filamentu.
+Razem ok. **1,18 dm³** bryły — przy 3 ściankach i 15–20% wypełnienia
+**~0,30–0,36 kg** filamentu.
 
 Wszystkie drukowane części to **pojedyncze bryły** (sprawdzone `Shape.Solids = 1`).
 
 **Ramie_A** — na płasko: dolne pasy leżą na stole, ale trzeba podeprzeć
-górne i środkowe pasy (2 + 2) oraz sektor (~26 mm). Kieszenie łożysk są
-poziome — mostek ok. 6 mm; klej to kryje.
-**Ramie_B** — na płasko: podpory pod górnymi i środkowymi pasami; albo
-na sztorc (oś ramienia pionowo) — wtedy wszystkie pasy idą pionowo
-i mostkują tylko krótkie ramki.
+górne i środkowe pasy, skosy ścian bocznych (X) i sektor (~26 mm).
+Kieszenie łożysk są poziome — mostek ok. 6 mm; klej to kryje.
+**Ramie_B** — na płasko: analogicznie; albo na sztorc (oś ramienia
+pionowo) — pasy i większość skosów idą wtedy pionowo, a mostkują tylko
+krótkie ramki.
 Otwory Ø10 w sektorze są przelotowe przez 18 mm — czyste.
 
 ## 4. Montaż
